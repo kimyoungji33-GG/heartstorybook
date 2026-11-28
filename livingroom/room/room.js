@@ -175,10 +175,13 @@ let persimmonStage = null; // null | 'carry' | 'eating'
 // 군고구마도 감 쟁반 그림과 같은 크기의 그림(carry_sweetpotato_*, eating_sweetpotato_*)으로 바꿔 써요(Claude 추가, 2026-11-20).
 let snackKind = 'persimmon';
 function snackPath(path) {
+  if (typeof path !== 'string') return path;
+  if (snackKind === 'sweetPotato') {
+    return path.replace('carry_tray_', 'carry_sweetpotato_').replace('eating_persimmon_', 'eating_sweetpotato_');
+  }
   // 유자차는 감 대신 작은 찻잔이 놓인 쟁반 그림(carry_yuzutea_*)을 써요.
-  if (snackKind === 'yuzuTea' && typeof path === 'string') return path.replace('carry_tray_', 'carry_yuzutea_').replace('eating_persimmon_', 'drink_yuzutea_');
-  if (snackKind !== 'sweetPotato' || typeof path !== 'string') return path;
-  return path.replace('carry_tray_', 'carry_sweetpotato_').replace('eating_persimmon_', 'eating_sweetpotato_');
+  if (snackKind === 'yuzuTea') return path.replace('carry_tray_', 'carry_yuzutea_').replace('eating_persimmon_', 'drink_yuzutea_');
+  return path;
 }
 function preloadSnack(art) {
   if (!art) return;
@@ -341,7 +344,7 @@ async function loadPersimmonArt(choice) {
 }
 
 function paintFrame(frameElement, imageElement, frame, scale, anchor, poseArt, fit) {
-  const image = poseArt || 'images/' + visitor.atlas + '.webp';
+  const image = poseArt || visitor.atlasSrc || 'images/' + visitor.atlas + '.webp';
   if (imageElement.getAttribute('src') !== image) imageElement.src = image;
   imageElement.style.width = (fit ? fit.width * fit.scale : poseArt ? frame.width : 1024) * scale + 'px';
   imageElement.style.height = (fit ? fit.height * fit.scale : poseArt ? frame.height : 1536) * scale + 'px';
@@ -828,34 +831,82 @@ async function loadVisitors() {
   const response = await fetch('images/avatar-frames.json?v=walk-1');
   if (!response.ok) throw new Error('아바타 그림 정보를 열 수 없어요.');
   const { visitors: choices } = await response.json();
+  // 내 컴퓨터에서만: 비공개 폴더의 영지님 아바타를 더해요(jjimjilbang-private/livingroom-me.js, Claude 11-27).
+  addExtraArt(window.roomExtraArt);
+  choices.push(...(window.roomExtraVisitors || []));
   visitor = choices.find(choice => choice.id === saved.visitor) || choices[1];
-  for (const choice of choices) {
+  // 옷 바꾸기(현주언니 평상복·행사복, Claude 11-27): hidden인 아바타는 버튼이 없고, outfit이 있는 아바타를 고르면 '옷 바꾸기' 버튼이 나와요.
+  const buttons = new Map();
+  const outfitButton = document.createElement('button');
+  outfitButton.type = 'button';
+  outfitButton.className = 'outfit-toggle';
+  const showChoice = () => {
+    for (const [id, control] of buttons) control.setAttribute('aria-pressed', String(id === (visitor.outfitOf || visitor.id)));
+    const next = visitor.outfit && choices.find(choice => choice.id === visitor.outfit.next);
+    outfitButton.hidden = !next;
+    if (next) outfitButton.textContent = '👗 ' + visitor.outfit.button;
+  };
+  const choose = choice => {
+    if (mode !== 'idle') return false;
+    if (choice !== visitor) bookshelf?.returnBook();
+    visitor = choice;
+    loadReadingArt(visitor);
+    loadPersimmonArt(visitor);
+    loadBowArt();
+    showChoice();
+    draw();
+    saveVisit();
+    return true;
+  };
+  const addButton = choice => {
+    if (choice.hidden) return;
     const button = document.createElement('button');
     button.type = 'button';
     window.roomLanguage.bind(button, choice.label);
-    button.setAttribute('aria-pressed', String(choice === visitor));
     button.addEventListener('click', () => {
-      if (mode !== 'idle') return;
-      if (choice !== visitor) bookshelf?.returnBook();
-      visitor = choice;
-      loadReadingArt(visitor);
-      loadPersimmonArt(visitor);
-      loadBowArt();
-      for (const control of visitors.children) control.setAttribute('aria-pressed', String(control === button));
-      draw();
-      saveVisit();
+      // 현주언니가 행사복을 입고 있으면 버튼을 다시 눌러도 그 옷 그대로
+      if (visitor.outfitOf === choice.id) return;
+      choose(choice);
     });
-    visitors.append(button);
-  }
+    buttons.set(choice.id, button);
+    visitors.insertBefore(button, outfitButton.isConnected ? outfitButton : null);
+  };
+  for (const choice of choices) addButton(choice);
+  outfitButton.addEventListener('click', () => {
+    const next = visitor.outfit && choices.find(choice => choice.id === visitor.outfit.next);
+    if (next) choose(next);
+  });
+  visitors.append(outfitButton);
+  // 로그인한 두 분만: 나중에 비공개 아바타를 더하는 고리(livingroom-pair.js, Claude 11-27).
+  // 그림은 잠긴 데이터베이스에서 받은 data 주소라서 공개 홈페이지에는 그림이 하나도 없어요.
+  addVisitorsLater = (list, art, pickId) => {
+    addExtraArt(art);
+    for (const choice of list || []) {
+      if (choices.some(old => old.id === choice.id)) continue;
+      choices.push(choice);
+      addButton(choice);
+    }
+    const pick = choices.find(choice => choice.id === pickId);
+    if (pick && pick !== visitor) choose(pick);
+    else showChoice();
+  };
+  showChoice();
   loadBowArt();
   loadReadingArt(visitor);
   loadPersimmonArt(visitor);
   draw();
   showState();
 }
+let addVisitorsLater = null;
+function addExtraArt(extraArt = {}) {
+  Object.assign(readingSprites, extraArt.reading);
+  Object.assign(persimmonSprites, extraArt.persimmon);
+  Object.assign(bowArt, extraArt.bow);
+  Object.assign(lapBookDefaults, extraArt.lap);
+}
 
 function loadBowArt() {
-  if (bowArt[visitor.id]) bowSprite.src = 'images/bow-' + visitor.id + '.webp';
+  if (bowArt[visitor.id]) bowSprite.src = bowArt[visitor.id].src || 'images/bow-' + visitor.id + '.webp';
   else bowSprite.removeAttribute('src');
 }
 
@@ -924,7 +975,18 @@ window.roomAvatar = {
   // 먹는 그림의 입 쪽 위치(아바타 그림 상자 기준 0~1). 호호 입김 놓을 때 씀.
   facing() { return direction; },
   // 같이 놀기(multiplayer.js)가 내 아바타 자리·종류를 읽기만 하는 함수예요(Claude 추가, 11-24).
-  snapshot() { return visitor ? { x: position.x, y: position.y, avatar: visitor.id, facing: direction, walking: mode === 'walking', path: mode === 'walking' ? walkingPath : null, floor: { back: floor.back, front: floor.front } } : null; },
+  snapshot() {
+    if (!visitor) return null;
+    // seat: 방석에 앉아 있을 때만. 앉은 자리(%)·방석 앞 서는 자리 높이(%)·보는 쪽(Claude 11-27, 두 분 함께 있기용).
+    const seat = mode === 'seated' && activeSeat ? {
+      x: activeSeat.contact.x / roomArtSize.width * 100, y: activeSeat.contact.y / roomArtSize.height * 100,
+      ay: activeSeat.approach.y, facing: activeSeat.facing,
+    } : null;
+    return { x: position.x, y: position.y, avatar: visitor.id, facing: direction, walking: mode === 'walking', path: mode === 'walking' ? walkingPath : null, floor: { back: floor.back, front: floor.front }, seat };
+  },
+  // 로그인한 두 분만 쓰는 고리(livingroom-pair.js): 비공개 아바타 더하기, 지금 할 수 있는지 알기.
+  addVisitors(list, art, pickId) { if (addVisitorsLater) addVisitorsLater(list, art, pickId); return Boolean(addVisitorsLater); },
+  roomHeight() { return roomHeight; },
 };
 
 const weatherKey = 'maeum_weather_v1';
