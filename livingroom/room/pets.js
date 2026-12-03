@@ -44,7 +44,7 @@
   }
   const ART = {
     // 지금 쓰는 고양이 그림(side, sleep)과, 새로 그리면 바꿔 쓸 그림(images/pets/모모·세미-…png).
-    momo: { walk: 'images/pets/momo-walk.png', side: 'images/momo_right.webp', sleep: 'images/momo_sleep.webp', ...newCatArt('momo') },
+    momo: { walk: 'images/pets/momo-walk.png', side: 'images/momo_right.webp', sleep: 'images/pets/momo-sleep.png', ...newCatArt('momo') },
     semi: { walk: 'images/pets/semi-walk.png', side: 'images/semi_right.webp', sleep: 'images/semi_sleep.webp', ...newCatArt('semi') },
     bori: {
       lie: 'images/pets/bori-lie.webp', sit: 'images/pets/bori-sit.webp',

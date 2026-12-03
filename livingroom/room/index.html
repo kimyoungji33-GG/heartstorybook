@@ -23,26 +23,28 @@
     }
     // 내 컴퓨터에서 열 때만 비공개 폴더의 영지님 아바타 설정을 불러와요(Claude 11-27). 인터넷 홈페이지에서는 안 불러와요.
     if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '::1', '[::1]'].includes(location.hostname)) {
-      optional.push('<script src="../../jjimjilbang-private/livingroom-me.js?v=me-2-hyunju"><\/script>');
+      optional.push('<script src="../../jjimjilbang-private/livingroom-me.js?v=me-5-firewatch-path"><\/script>');
     }
     document.write(optional.join(''));
   </script>
   <script src="navigation.js?v=cushion-floor" defer></script>
   <script src="home-features.js?v=features-2" defer></script>
-  <script src="home-text.js?v=home-text-10" defer></script>
+  <script src="home-text.js?v=home-text-14-sky" defer></script>
   <script src="kitchen.js?v=webp-1" defer></script>
   <script src="garden.js?v=webp-1" defer></script>
-  <script src="family-photo.js?v=photo-1" defer></script>
-  <script src="jjim-door.js?v=jjim-pair-2" defer></script>
-  <script src="pets.js?v=pot-open-silent-5" defer></script>
+  <script src="jjim-door.js?v=jjim-pair-3-i18n" defer></script>
+  <script src="pets.js?v=pets-momo-stretch-6" defer></script>
   <script src="fireplace.js?v=fire-3" defer></script>
   <script src="floor-cushions.js?v=grounded-1" defer></script>
-  <script src="firewatch.js?v=mute-stay-1" defer></script>
-  <script src="room.js?v=together-5-pair" defer></script>
-  <script src="yuzu-tea.js?v=tea-keep-1" defer></script>
+  <script src="firewatch.js?v=firewatch-2-fallback" defer></script>
+  <script src="starlight-send.js?v=starlight-11-sky" defer></script>
+  <script src="starlight-livingroom.js?v=starlight-3-sky" defer></script>
+  <script src="room.js?v=together-6-walk4" defer></script>
+  <script src="yuzu-tea.js?v=tea-keep-2-i18n" defer></script>
   <link rel="stylesheet" href="multiplayer.css?v=together-2">
   <script src="together-config.js?v=together-1" defer></script>
-  <script type="module" src="multiplayer.js?v=together-2"></script>
+  <script type="module" src="multiplayer.js?v=together-3-i18n"></script>
+  <script type="module" src="starlight-share.js?v=share-1"></script>
 </head>
 <body>
   <main id="experience" class="experience" aria-label="마음동화책방 새 책방" data-room-aria="마음동화책방 새 책방"
@@ -62,7 +64,7 @@
       </div>
       <output class="home-stars room-stars" data-home-stars hidden>마음 별 5개</output>
     </header>
-    <div id="stage" class="room room-width" style="--room-image: url('images/room_a_chair_03_shelf_v2.webp?v=no-basket')" aria-label="햇살이 드는 책방" data-room-aria="햇살이 드는 책방">
+    <div id="stage" class="room room-width" aria-label="햇살이 드는 책방" data-room-aria="햇살이 드는 책방">
       <img class="room-picture" src="images/room_a_chair_03_shelf_v2.webp?v=no-basket" alt="벽난로와 안락의자, 바닥 방석이 있는 책방" draggable="false"
         onerror="if(!this.dataset.retries||+this.dataset.retries<3){this.dataset.retries=(+this.dataset.retries||0)+1;var s=this.src.split('?')[0];setTimeout(()=>{this.src=s+'?retry='+this.dataset.retries+'-'+Date.now();}, 400*this.dataset.retries);}">
       <button id="kitchen-entry" class="kitchen-door kitchen-entry" type="button" data-home-text="← 부엌 가기">← 부엌 가기</button>
@@ -211,7 +213,7 @@
         <i id="seat-line"></i><i id="seat-point"></i><i id="hip-point" hidden></i><i id="book-point" hidden></i>
       </div>
       <button id="chair" class="furniture-target chair-target" type="button" aria-label="바닥 방석에 앉기"><span data-room-text="바닥 방석">바닥 방석</span></button>
-      <button id="fruit-tray" class="furniture-target fruit-tray-target" type="button" aria-label="탁자 위 감, 감 먹기"><span data-room-text="감 먹기">감 먹기</span></button>
+      <button id="fruit-tray" class="furniture-target fruit-tray-target" type="button" aria-label="탁자 위 감, 감 먹기" data-room-aria="탁자 위 감, 감 먹기"><span data-room-text="감 먹기">감 먹기</span></button>
       <button id="weather-radio" class="weather-radio" type="button" aria-haspopup="dialog" aria-controls="weather-dialog" aria-label="라디오" data-room-aria="라디오"></button>
     </div>
     <dialog id="weather-dialog" class="weather-dialog" aria-labelledby="weather-heading" aria-describedby="weather-sound-note">
@@ -369,7 +371,7 @@
     <form method="dialog"><button type="submit">닫기</button></form>
   </dialog>
   <div id="home-fade" class="home-fade" aria-hidden="true" hidden></div>
-  <script src="room-language.js?v=book-hint-1"></script>
+  <script src="room-language.js?v=book-hint-2-i18n"></script>
   <script src="family.js?v=momo-quiet-1"></script>
 </body>
 </html>

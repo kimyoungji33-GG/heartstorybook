@@ -4,7 +4,7 @@
 // - 벽난로 앞(담요 바구니가 있던 자리)에 방석 세 개를 놓아요. 창가 둥근 방석과 같은 색.
 // - 방석을 누르면 아바타가 걸어가 앉아 벽난로 불을 바라봐요(images/firewatch/firewatch-{아바타}[-right].webp).
 // - 앉아 있는 동안은 타닥타닥 불 소리만(말 없음). 방석을 다시 누르거나 다른 곳을 누르면 일어나요.
-// - 그림이 없으면 방석도 나타나지 않아요.
+// - 개인 그림을 못 찾으면 공용 기본 불멍 그림으로 대신 앉아요.
 (() => {
   const stage = document.getElementById('stage');
   if (!stage) return;
@@ -12,15 +12,21 @@
   const layout = window.roomFloorCushions;
   if (!layout) return;
   const CUSHION = layout.image;
+  const PUBLIC_IDS = new Set(['man', 'woman', 'girl', 'boy']);
   const pct = (v, total) => (v / total * 100) + '%';
   const SPOTS = layout.spots;
 
   const css = document.createElement('style');
   css.textContent = `
-    .firewatch-cushion { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; }
+    .firewatch-cushion { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; isolation: isolate; }
     .firewatch-cushion img { display: block; width: 100%; height: auto; pointer-events: none; }
+    /* 11-21: 바닥에 닿는 그림자(없으면 떠 보임) cushion-shadow */
+    .firewatch-cushion::before { content: ""; position: absolute; left: 3%; right: 3%; bottom: -2%; height: 16%; border-radius: 50%;
+      background: #2a1406b3; filter: blur(3px); pointer-events: none; z-index: -1; }
+    .firewatch-cushion img { filter: drop-shadow(0 3px 2px #3a1f0d88); }
+    .firewatch-cushion.is-taken::before { opacity: 1; }
     .firewatch-cushion.is-flipped img { transform: scaleX(-1); }
-    .firewatch-cushion:hover img, .firewatch-cushion:focus-visible img { filter: brightness(1.06); }
+    .firewatch-cushion:hover img, .firewatch-cushion:focus-visible img { filter: brightness(1.06) drop-shadow(0 3px 2px #3a1f0d88); }
     .firewatch-cushion:focus-visible { outline: 2px solid #795222; outline-offset: 2px; border-radius: 6px; }
     .firewatch-cushion.is-taken img { opacity: 0; }
     .firewatch-sitter { position: absolute; pointer-events: none; transform: translateY(-100%); opacity: 0; transition: opacity .45s ease; }
@@ -58,12 +64,29 @@
   }
 
   let sitting = null, walking = false, crackleTimer = 0;
+  function publicArt(id, look) {
+    const safeId = PUBLIC_IDS.has(id) ? id : 'woman';
+    return 'images/firewatch/firewatch-' + safeId + (look === 'right' ? '-right' : '') + '.webp';
+  }
+  function loadFirst(paths, done) {
+    const [path, ...rest] = paths;
+    if (!path) { done(null); return; }
+    const pic = new Image();
+    pic.onload = () => done(path);
+    pic.onerror = () => loadFirst(rest, done);
+    pic.src = path;
+  }
   function sitDown(spot, index) {
     const avatar = window.roomAvatar;
     if (!avatar || walking) return;
     if (sitting) stand();
     const id = avatar.visitorId?.() || 'woman';
-    const art = 'images/firewatch/firewatch-' + id + (spot.look === 'right' ? '-right' : '') + '.webp';
+    const privateArt = window.roomExtraFirewatch?.[id];
+    const preferred = privateArt
+      ? (spot.look === 'right' ? privateArt.right : privateArt.left)
+      : publicArt(id, spot.look);
+    const fallback = publicArt(privateArt?.fallbackId || id, spot.look);
+    const choices = [...new Set([preferred, fallback].filter(Boolean))];
     const box = layout.geometry(spot);
     const centerX = box.centerX / 1920 * 100;
     const bottomY = box.floorY / 1080 * 100;
@@ -73,10 +96,8 @@
     const started = avatar.approach(target, () => {
       walking = false;
       layout.allow();
-      const pic = new Image();
-      pic.onload = () => show(spot, index, art);
-      pic.onerror = () => {};
-      pic.src = art;
+      // 개인 그림이 없어도 여기서 멈추지 않고 공용 기본 앉은 그림을 써요.
+      loadFirst(choices, art => show(spot, index, art));
     }, () => { walking = false; layout.allow(); });
     if (!started) { walking = false; layout.allow(); }
   }
@@ -89,10 +110,12 @@
     sitter.style.top = pct(box.floorY + 2, 1080);
     sitter.style.width = pct(box.width, 1920);
     sitter.style.zIndex = String(box.zIndex + 1);
-    const image = document.createElement('img');
-    image.src = art;
-    image.alt = '';
-    sitter.append(image);
+    if (art) {
+      const image = document.createElement('img');
+      image.src = art;
+      image.alt = '';
+      sitter.append(image);
+    }
     stage.append(sitter);
     document.body.classList.add('is-firewatching');
     cushions[index]?.classList.add('is-taken');

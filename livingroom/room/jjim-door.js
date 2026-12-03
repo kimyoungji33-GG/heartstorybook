@@ -43,24 +43,29 @@
   const door = document.createElement('button');
   door.type = 'button';
   door.className = 'jjim-secret-door';
-  door.setAttribute('aria-label', '벽난로 위 작은 등불');
-  door.title = '작은 등불';
+  // 12-02 번역(Claude)
+  const dt = text => window.homeText ? window.homeText.t(text) : text;
+  door.dataset.homeAria = '벽난로 위 작은 등불';
+  door.setAttribute('aria-label', dt('벽난로 위 작은 등불'));
+  door.title = dt('작은 등불');
+  document.addEventListener('hometextchange', () => { door.title = dt('작은 등불'); });
   stage.append(door);
 
   const dialog = document.createElement('dialog');
   dialog.className = 'jjim-password-dialog';
   dialog.innerHTML = `
     <form method="dialog">
-      <h2>들어갈 수 있는 분만 들어올 수 있어요</h2>
+      <h2 data-home-text="들어갈 수 있는 분만 들어올 수 있어요">들어갈 수 있는 분만 들어올 수 있어요</h2>
       <p class="jjim-door-text">허용된 구글 계정으로 확인해 주세요.</p>
       <p class="jjim-password-message" role="alert" aria-live="polite"></p>
       <div class="jjim-password-actions">
-        <button type="button" data-enter>Google로 들어가기</button>
-        <button type="button" data-room hidden>찜질방으로 가기</button>
-        <button type="submit" value="close">닫기</button>
+        <button type="button" data-enter data-home-text="Google로 들어가기">Google로 들어가기</button>
+        <button type="button" data-room hidden data-home-text="찜질방으로 가기">찜질방으로 가기</button>
+        <button type="submit" value="close" data-home-text="닫기">닫기</button>
       </div>
     </form>`;
   document.body.append(dialog);
+  window.homeText?.apply(dialog);
 
   const message = dialog.querySelector('.jjim-password-message');
   const text = dialog.querySelector('.jjim-door-text');
@@ -71,7 +76,7 @@
   function showSignedIn(on) {
     enter.hidden = on;
     toRoom.hidden = !on;
-    text.textContent = on ? '거실에서 두 분이 함께 있어요. 찜질방으로 갈 수도 있어요.' : '허용된 구글 계정으로 확인해 주세요.';
+    text.textContent = dt(on ? '거실에서 두 분이 함께 있어요. 찜질방으로 갈 수도 있어요.' : '허용된 구글 계정으로 확인해 주세요.');
   }
 
   async function startPair(user) {
@@ -83,14 +88,14 @@
       showSignedIn(true);
       return true;
     } catch (error) {
-      message.textContent = '거실 함께 있기를 열지 못했어요.';
+      message.textContent = dt('거실 함께 있기를 열지 못했어요.');
       return false;
     }
   }
 
   async function tryEnter() {
     enter.disabled = true;
-    message.textContent = '구글 로그인 창을 열고 있어요.';
+    message.textContent = dt('구글 로그인 창을 열고 있어요.');
     try {
       const { signInFromDoor } = await import(AUTH_URL);
       const result = await signInFromDoor();
@@ -98,7 +103,7 @@
       message.textContent = '';
       if (await startPair(result.user)) dialog.close();
     } catch (error) {
-      message.textContent = '구글 로그인에 실패했어요.';
+      message.textContent = dt('구글 로그인에 실패했어요.');
     } finally {
       enter.disabled = false;
     }

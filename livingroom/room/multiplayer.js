@@ -84,8 +84,7 @@ function start() {
   const sayInput = document.createElement('input');
   sayInput.type = 'text';
   sayInput.maxLength = config.sayLimit;
-  sayInput.placeholder = '한 마디 (' + config.sayLimit + '자까지)';
-  sayInput.setAttribute('aria-label', '말풍선에 쓸 말');
+  sayInput.dataset.homeAria = '말풍선에 쓸 말';
   sayInput.autocomplete = 'off';
   const sayButton = button('말하기', 'mp-say-send');
   sayButton.type = 'submit';
@@ -100,19 +99,30 @@ function start() {
   dialog.setAttribute('aria-labelledby', 'mp-dialog-title');
   dialog.innerHTML = `
     <form method="dialog" class="mp-dialog-form">
-      <h2 id="mp-dialog-title">같이 놀기</h2>
-      <p>거실에서 불릴 짧은 이름을 적어 주세요.<br>비워 두면 "손님1"처럼 붙여 드려요.</p>
-      <input id="mp-name" type="text" autocomplete="off" aria-label="이름 (8자까지)">
-      <p class="mp-dialog-small">이름과 한 마디는 같이 있는 사람에게 보여요. 실제 이름이나 연락처는 적지 말아 주세요.</p>
+      <h2 id="mp-dialog-title" data-home-text="같이 놀기">같이 놀기</h2>
+      <p><span data-home-text="거실에서 불릴 짧은 이름을 적어 주세요.">거실에서 불릴 짧은 이름을 적어 주세요.</span><br><span data-home-text='비워 두면 "손님1"처럼 붙여 드려요.'>비워 두면 "손님1"처럼 붙여 드려요.</span></p>
+      <input id="mp-name" type="text" autocomplete="off">
+      <p class="mp-dialog-small" data-home-text="이름과 한 마디는 같이 있는 사람에게 보여요. 실제 이름이나 연락처는 적지 말아 주세요.">이름과 한 마디는 같이 있는 사람에게 보여요. 실제 이름이나 연락처는 적지 말아 주세요.</p>
       <div class="mp-dialog-actions">
-        <button type="submit" value="join" class="mp-primary">들어가기</button>
-        <button type="submit" value="cancel">그만두기</button>
+        <button type="submit" value="join" class="mp-primary" data-home-text="들어가기">들어가기</button>
+        <button type="submit" value="cancel" data-home-text="그만두기">그만두기</button>
       </div>
     </form>`;
   document.body.append(dialog);
   const nameInput = dialog.querySelector('#mp-name');
   nameInput.maxLength = config.nameLimit;
-  nameInput.placeholder = config.nameLimit + '자까지';
+  // 글자 수가 들어가는 안내는 언어가 바뀔 때마다 다시 써요.
+  function localizeInputs() {
+    sayInput.placeholder = mt('한 마디 ({count}자까지)', { count: config.sayLimit });
+    sayInput.setAttribute('aria-label', mt('말풍선에 쓸 말'));
+    nameInput.placeholder = mt('{count}자까지', { count: config.nameLimit });
+    nameInput.setAttribute('aria-label', mt('이름 ({count}자까지)', { count: config.nameLimit }));
+    if (!joining) joinButton.textContent = mt('같이 놀기');
+  }
+  window.homeText?.apply(dialog);
+  window.homeText?.apply(controls);
+  localizeInputs();
+  document.addEventListener('hometextchange', localizeInputs);
 
   // ─── 화면 위 이름표·말풍선 층, 안내 ───
   const labels = document.createElement('div');
@@ -126,8 +136,8 @@ function start() {
   const myTag = makeTag();
 
   let noteTimer;
-  function showNote(text, ms = 4000) {
-    note.textContent = text;
+  function showNote(text, ms = 4000, values) {
+    note.textContent = mt(text, values);
     note.hidden = false;
     clearTimeout(noteTimer);
     noteTimer = setTimeout(() => { note.hidden = true; }, ms);
@@ -172,7 +182,7 @@ function start() {
   async function join(typedName) {
     joining = true;
     joinButton.disabled = true;
-    joinButton.textContent = '자리 찾는 중…';
+    joinButton.textContent = mt('자리 찾는 중…');
     try {
       const fb = await ensureFirebase();
       await loadVisitors();
@@ -201,7 +211,7 @@ function start() {
         return;
       }
       mySeat = seat;
-      myName = typedName || '손님' + (seat + 1);
+      myName = typedName || mt('손님') + (seat + 1);
       try { if (typedName) localStorage.setItem(nameKey, typedName); } catch {}
       await writeMe();
       joined = true;
@@ -212,7 +222,7 @@ function start() {
       sayForm.hidden = false;
       leaveButton.hidden = false;
       myTag.name.textContent = myName;
-      showNote(myName + ' 님, 같이 놀기에 들어왔어요.', 3000);
+      showNote('{name} 님, 같이 놀기에 들어왔어요.', 3000, { name: myName });
     } catch (error) {
       console.warn('[같이 놀기]', error);
       if (mySeat !== null && !joined) {
@@ -223,7 +233,7 @@ function start() {
     } finally {
       joining = false;
       joinButton.disabled = false;
-      joinButton.textContent = '같이 놀기';
+      joinButton.textContent = mt('같이 놀기');
     }
   }
 
@@ -613,11 +623,17 @@ function start() {
   }
 }
 
+// 12-02 번역(Claude): home-text.js 표로 영어·스페인어를 보여 줘요.
+function mt(text, values) {
+  return window.homeText ? window.homeText.t(text, values) : text.replace(/\{(\w+)\}/g, (m, k) => values?.[k] ?? m);
+}
+
 function button(text, className) {
   const element = document.createElement('button');
   element.type = 'button';
   element.className = className;
-  element.textContent = text;
+  element.dataset.homeText = text;
+  element.textContent = mt(text);
   return element;
 }
 

@@ -28,6 +28,8 @@
     ['햇살이 드는 책방', 'A sunlit reading room', 'Una sala de lectura soleada'],
     ['벽난로와 안락의자, 바닥 방석이 있는 책방', 'A reading room with a fireplace, armchairs, and a floor cushion', 'Una sala de lectura con chimenea, sillones y un cojín de suelo'],
     ['바닥 방석', 'Floor cushion', 'Cojín de suelo'],
+    ['감 먹기', 'Eat a persimmon', 'Comer un caqui'], // 12-02 Claude
+    ['탁자 위 감, 감 먹기', 'Persimmons on the table, eat a persimmon', 'Caquis en la mesa, comer un caqui'],
     ['작은 탁자', 'Small table', 'Mesa pequeña'],
     ['{name}에 앉기', 'Sit in {name}', 'Sentarse en {name}'],
     ['앉아 있는 {name}', 'Seated in {name}', 'Sentado en {name}'],

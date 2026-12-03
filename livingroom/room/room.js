@@ -89,42 +89,50 @@ const readingSprites = {
       stride: 'images/reading-samples/carry_walk_girl_1.webp',
       passing: 'images/reading-samples/carry_walk_girl_2.webp',
     },
+    // 12-03: 걷기 3·4번 그림이 생겨서 다른 사람처럼 4장으로 걸어요(그림이 하나라도 없으면 예전 2장).
+    walkCycle: [1, 2, 3, 4].map(step => 'images/reading-samples/carry_walk_girl_' + step + '.webp'),
     walkFrame: { width: 213, height: 373 },
   },
   boy: {
     poses: {
       carry: 'images/reading-samples/carry_stand_boy.webp',
       reading: 'images/reading-samples/reading_sit_boy_a.webp',
+      turning: 'images/reading-samples/reading_sit_boy_b.webp',
     },
     walkCycle: [1, 2, 3, 4].map(step => 'images/reading-samples/walk_boy_' + step + '.webp'),
     walkFrame: { width: 228, height: 373 },
     fit: {
       carry: { width: 820, height: 1918, scale: .198, x: -2, y: 1 },
       reading: { width: 890, height: 1767, scale: .211, x: 0, y: -1 },
+      turning: { width: 890, height: 1767, scale: .211, x: 0, y: -1 },
     },
   },
   man: {
     poses: {
       carry: 'images/reading-samples/carry_stand_man.webp',
       reading: 'images/reading-samples/reading_sit_man_a.webp',
+      turning: 'images/reading-samples/reading_sit_man_b.webp',
     },
     walkCycle: [1, 2, 3, 4].map(step => 'images/reading-samples/walk_man_' + step + '.webp'),
     walkFrame: { width: 1080, height: 2095, baseline: 2021 },
     fit: {
       carry: { width: 750, height: 2095, scale: .195, x: -5, y: 0 },
       reading: { width: 889, height: 1769, scale: .207, x: -7, y: -4 },
+      turning: { width: 889, height: 1769, scale: .207, x: -7, y: -4 },
     },
   },
   woman: {
     poses: {
       carry: 'images/reading-samples/carry_stand_woman.webp',
       reading: 'images/reading-samples/reading_sit_woman_a.webp',
+      turning: 'images/reading-samples/reading_sit_woman_b.webp',
     },
     walkCycle: [1, 2, 3, 4].map(step => 'images/reading-samples/walk_woman_' + step + '.webp'),
     walkFrame: { width: 1080, height: 2095, baseline: 2021 },
     fit: {
       carry: { width: 750, height: 2095, scale: .185, x: 4, y: -2 },
       reading: { width: 889, height: 1769, scale: .201, x: -9, y: -7 },
+      turning: { width: 889, height: 1769, scale: .201, x: -9, y: -7 },
     },
   },
 };
@@ -140,6 +148,7 @@ const persimmonSprites = {
       stride: 'images/reading-samples/carry_tray_walk_girl_1.webp',
       passing: 'images/reading-samples/carry_tray_walk_girl_2.webp',
     },
+    walkCycle: [1, 2, 3, 4].map(step => 'images/reading-samples/carry_tray_walk_girl_' + step + '.webp'),
     walkFrame: { width: 213, height: 373 },
   },
   boy: {

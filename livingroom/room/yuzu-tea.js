@@ -4,6 +4,8 @@
 (() => {
   const stage = document.getElementById('stage');
   if (!stage) return;
+  // 12-02 번역(Claude): 영어·스페인어일 때 안내·이름을 바꿔요.
+  const yt = (text, values) => window.homeText ? window.homeText.t(text, values) : text.replace(/\{(\w+)\}/g, (m, k) => values?.[k] ?? m);
 
   const STORAGE_KEY = 'maeum_yuzu_pieces_v1';
   const TESTING = typeof roomSettings !== 'undefined' && roomSettings.testing;
@@ -71,7 +73,7 @@
   jar.type = 'button';
   jar.className = 'yuzu-jar';
   jar.dataset.homeAria = '유자차 단지';
-  jar.setAttribute('aria-label', '유자차 단지');
+  jar.setAttribute('aria-label', yt('유자차 단지'));
   const jarImage = new Image();
   jarImage.alt = '';
   jarImage.draggable = false;
@@ -88,9 +90,10 @@
   function drawJar() {
     jarImage.src = ART.jars[jarStage()];
     jar.dataset.count = String(count);
-    jar.setAttribute('aria-label', `유자차 단지, 유자 ${count}개`);
+    jar.setAttribute('aria-label', yt('유자차 단지, 유자 {count}개', { count }));
   }
   drawJar();
+  document.addEventListener('hometextchange', drawJar);
 
   [...ART.jars, ART.teapot, ...ART.pieces, ...Object.values(ART.drinking), ...Object.values(ART.thanks)]
     .forEach(src => { const image = new Image(); image.src = src; });
@@ -163,7 +166,7 @@
     const notice = document.createElement('div');
     notice.className = 'yuzu-notice';
     notice.setAttribute('role', 'status');
-    notice.textContent = message;
+    notice.textContent = yt(message);
     stage.append(notice);
     noticeTimer = setTimeout(() => notice.remove(), 3000);
   }
