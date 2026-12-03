@@ -34,30 +34,25 @@
   const POT = { x: 17, y: 44 };                 // 군고구마 찜기
   const POT_APPROACH = { x: 21, y: 63 };
 
-  // 새 고양이 그림: sit(정면 앉기), side(옆으로 앉기), jump(뛰어오르기), sleep(웅크려 자기), walk-1~4(걷기 동작)
+  // 새 고양이 그림: 지금은 sleep(웅크려 자기)만 있어요. 없는 그림(앉기·옆모습·뛰기·걷기)은 부르지 않아요(12-03 영지님: 안 열리는 그림 지우기).
+  // 나중에 그림이 생기면 여기에 newSit, newSide, newJump, walk1~4 를 다시 더하면 돼요.
   function newCatArt(id) {
-    const base = 'images/pets/' + id + '-';
-    return {
-      newSit: base + 'sit.png', newSide: base + 'side.png', newJump: base + 'jump.png', newSleep: base + 'sleep.png',
-      walk1: base + 'walk-1.png', walk2: base + 'walk-2.png', walk3: base + 'walk-3.png', walk4: base + 'walk-4.png',
-    };
+    return { newSleep: 'images/pets/' + id + '-sleep.png' };
   }
   const ART = {
     // 지금 쓰는 고양이 그림(side, sleep)과, 새로 그리면 바꿔 쓸 그림(images/pets/모모·세미-…png).
-    momo: { walk: 'images/pets/momo-walk.png', side: 'images/momo_right.webp', sleep: 'images/pets/momo-sleep.png', ...newCatArt('momo') },
-    semi: { walk: 'images/pets/semi-walk.png', side: 'images/semi_right.webp', sleep: 'images/semi_sleep.webp', ...newCatArt('semi') },
+    momo: { side: 'images/momo_right.webp', sleep: 'images/pets/momo-sleep.png', ...newCatArt('momo') },
+    semi: { side: 'images/semi_right.webp', sleep: 'images/semi_sleep.webp', ...newCatArt('semi') },
     bori: {
       lie: 'images/pets/bori-lie.webp', sit: 'images/pets/bori-sit.webp',
-      run: 'images/pets/bori-run.webp', carry: 'images/pets/bori-carry.png',
+      run: 'images/pets/bori-run.webp',
       // 11-20 저녁: 있으면 씀(ChatGPT 그림 → Claude가 webp로 바꿔 넣음)
       walk1: 'images/pets/bori-walk-1.webp', walk2: 'images/pets/bori-walk-2.webp',
       walk3: 'images/pets/bori-walk-3.webp', walk4: 'images/pets/bori-walk-4.webp',
       wake: 'images/pets/bori-wake.webp',
       // bori-lean(턱 괴고 쉬기) 그림은 폴더에 보관. 나중에 이야기 나누기 낮은 방석에 둘러앉을 때 쓸 예정.
     },
-    tower: 'images/pets/cat-tower.png',            // 2층 캣타워(있으면 씀)
-    toyBasket: 'images/pets/toy-basket.png',       // 장난감 바구니(있으면 씀)
-    ball: 'images/pets/toy-ball.png', doll: 'images/pets/toy-doll.png', wand: 'images/pets/toy-wand.png',
+    // 캣타워·장난감 바구니·장난감 그림은 아직 없어서 부르지 않아요(그림이 생기면 tower, toyBasket, ball, doll, wand 를 다시 더하기).
     sweetPotato: 'images/pets/sweet-potato.webp',   // 11-20: ChatGPT 그림(원본 png 도 폴더에)
     elderEat: { grandma: 'images/pets/grandma-sweet-potato.webp', grandpa: 'images/pets/grandpa-sweet-potato.webp' },
   };
@@ -65,6 +60,7 @@
   // 그림을 불러오는 중에 다시 물어보면, 다 불러온 뒤에 알려 줘요(11-20 고침: 공개판에서 찜기가 계속 숨어 있던 문제).
   const waiting = {};
   function probe(path, done) {
+    if (!path) return;   // 없는 그림은 부르지 않아요
     if (found[path]) { done?.(path); return; }
     if (found[path] === false) return;
     if (done) (waiting[path] ||= []).push(done);
