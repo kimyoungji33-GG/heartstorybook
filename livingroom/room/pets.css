@@ -10,20 +10,6 @@
 .fam.pet-jumping img { animation: pet-jump .7s ease-in-out infinite; }
 @keyframes pet-jump { 0%, 100% { translate: 0 0; } 45% { translate: 0 -55%; rotate: -8deg; } 60% { translate: 0 -48%; rotate: 6deg; } }
 
-/* 2층 캣타워: 벽난로 옆(담요 바구니 자리). 그림(cat-tower.png)이 오기 전 임시 모양 */
-.pet-cat-tower {
-  position: absolute; transform: translate(-50%, -100%); width: 9.5%; aspect-ratio: .79; padding: 0; border: 0; cursor: pointer;
-  background: transparent; filter: drop-shadow(0 6px 6px #4a2d1855);
-}
-.pet-cat-tower > span { position: absolute; left: 50%; translate: -50% 0; }
-.pet-cat-tower .tw-post { top: 20%; bottom: 4%; width: 17%; background: repeating-linear-gradient(0deg, #c9a46a 0 5px, #b48c52 5px 7px); border-radius: 3px; }
-.pet-cat-tower .tw-floor { width: 94%; height: 9%; border-radius: 40% / 50%; background: radial-gradient(ellipse at 50% 35%, #f3e3c4 0 55%, #dcc49a 70%); box-shadow: inset 0 -5px 0 #b79560; }
-.pet-cat-tower .tw-floor-2 { top: 14%; width: 82%; height: 11%; }
-.pet-cat-tower .tw-floor-1 { top: 57%; height: 11%; }
-.pet-cat-tower .tw-base { bottom: 0; width: 100%; height: 7%; border-radius: 6px; background: #c9a46a; box-shadow: inset 0 -4px 0 #9d7a45; }
-.pet-cat-tower.has-art { background: center bottom / contain no-repeat; filter: none; }
-.pet-cat-tower.has-art > span { display: none; }
-.fam.pet-hopping img { animation: none; }
 
 /* 보리 */
 .pet-bori {
@@ -50,20 +36,10 @@
 @keyframes pet-wag { from { rotate: -3deg; } to { rotate: 3deg; } }
 
 /* 장난감 */
-.pet-toy { position: absolute; transform: translate(-50%, -50%); font-size: clamp(16px, 2vw, 32px); pointer-events: none; transition: opacity .5s; }
-.pet-toy img { width: clamp(20px, 2.4vw, 42px); height: auto; display: block; }
-.pet-toy.is-fading { opacity: 0; }
-.pet-toy-wand.is-swinging { transform-origin: 50% 0; animation: pet-wand .5s ease-in-out infinite alternate; }
-@keyframes pet-wand { from { transform: translate(-50%, -50%) rotate(-28deg); } to { transform: translate(-50%, -50%) rotate(28deg); } }
-.pet-toy-wand::before { content: ""; position: absolute; left: 50%; bottom: 60%; width: 2px; height: 300%; background: #6d4626; transform-origin: bottom; }
 .pet-heart { position: absolute; transform: translate(-50%, -50%); z-index: 3000; color: #e2566b; font-size: clamp(14px, 1.8vw, 28px); pointer-events: none; animation: pet-heart 1.2s ease-out forwards; }
 @keyframes pet-heart { from { opacity: 0; translate: 0 6px; } 30% { opacity: 1; } to { opacity: 0; translate: 0 -24px; } }
 
 /* 장난감 바구니(벽난로 옆 담요 바구니)와 군고구마 찜기 */
-.pet-basket-target { left: 1%; top: 65.5%; width: 4.2%; height: 6.5%; min-height: 0; }
-/* 장난감 바구니(그림 toy-basket.png 이 오기 전 임시 모양) */
-.pet-basket-target:not(.has-art) { background: radial-gradient(circle at 30% 18%, #e0503c 0 13%, #0000 14%), radial-gradient(circle at 62% 14%, #c8925a 0 12%, #0000 13%), linear-gradient(#0000 28%, #b8834a 28%, #a06d38 100%); border-radius: 4px 4px 40% 40% / 4px 4px 30% 30%; }
-.pet-basket-target.has-art { background: center bottom / contain no-repeat; }
 .pet-pot-target { left: 14%; top: 40.3%; width: 6.2%; height: 8.2%; min-height: 0; z-index: 486; background: url('images/pets/sweet-potato-pot-closed.png') center / contain no-repeat; }
 .pet-pot-target.is-open { background-image: url('images/pets/sweet-potato-pot-open.png'); animation: pot-lid-open .45s ease-out; }
 @keyframes pot-lid-open { 0% { scale: 1; } 55% { scale: 1.06; } 100% { scale: 1; } }
@@ -78,12 +54,6 @@
 .pet-pot-target:hover::before, .pet-pot-target:hover::after { animation-duration: 2.2s; }
 @media (prefers-reduced-motion: reduce) { .pet-pot-target::before, .pet-pot-target::after { animation: none; opacity: .5; } .pet-pot-target.is-open { animation: none; } }
 
-.pet-toy-menu {
-  position: absolute; left: 6%; top: 50%; z-index: 4000; display: grid; gap: 6px; padding: 10px;
-  border-radius: 14px; background: #fff6e4f2; box-shadow: 0 8px 22px #2b190d55;
-}
-.pet-toy-menu button { min-height: 38px; padding: 4px 14px; border: 1px solid #c79e5f; border-radius: 999px; background: #fffaf0; color: #4a3123; font-size: clamp(12px, 1.2vw, 15px); text-align: left; }
-.pet-toy-menu button:hover { background: #f8e9c9; }
 
 /* 군고구마 */
 .pet-sweet-potato { position: absolute; transform: translate(-50%, -100%); z-index: 2800; font-size: clamp(20px, 2.6vw, 40px); pointer-events: none; animation: pet-nibble .5s ease-in-out infinite alternate; }
@@ -107,6 +77,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fam.pet-walking img, .fam.pet-sleeping img, .fam.pet-jumping img, .pet-bori img, .pet-bori-icon, .pet-bori.is-wagging,
-  .pet-toy-wand.is-swinging, .pet-heart, .pet-sweet-potato, .pet-steam { animation: none; }
+  .pet-heart, .pet-sweet-potato, .pet-steam { animation: none; }
   .pet-blow { display: none; }
 }
