@@ -30,8 +30,8 @@
   <script src="navigation.js?v=cushion-floor" defer></script>
   <script src="home-features.js?v=features-2" defer></script>
   <script src="home-text.js?v=home-text-14-sky" defer></script>
-  <script src="kitchen.js?v=webp-1" defer></script>
-  <script src="garden.js?v=webp-1" defer></script>
+  <script src="kitchen.js?v=webp-2-hidden" defer></script>
+  <script src="garden.js?v=webp-2-hidden" defer></script>
   <script src="jjim-door.js?v=jjim-pair-3-i18n" defer></script>
   <script src="pets.js?v=pets-momo-stretch-6" defer></script>
   <script src="fireplace.js?v=fire-3" defer></script>
@@ -67,8 +67,8 @@
     <div id="stage" class="room room-width" aria-label="햇살이 드는 책방" data-room-aria="햇살이 드는 책방">
       <img class="room-picture" src="images/room_a_chair_03_shelf_v2.webp?v=no-basket" alt="벽난로와 안락의자, 바닥 방석이 있는 책방" draggable="false"
         onerror="if(!this.dataset.retries||+this.dataset.retries<3){this.dataset.retries=(+this.dataset.retries||0)+1;var s=this.src.split('?')[0];setTimeout(()=>{this.src=s+'?retry='+this.dataset.retries+'-'+Date.now();}, 400*this.dataset.retries);}">
-      <button id="kitchen-entry" class="kitchen-door kitchen-entry" type="button" data-home-text="← 부엌 가기">← 부엌 가기</button>
-      <button id="garden-entry" class="kitchen-door garden-entry" type="button" data-home-text="텃밭 가기 →">텃밭 가기 →</button>
+      <button id="kitchen-entry" class="kitchen-door kitchen-entry" type="button" data-home-text="← 부엌 가기" hidden>← 부엌 가기</button>
+      <button id="garden-entry" class="kitchen-door garden-entry" type="button" data-home-text="텃밭 가기 →" hidden>텃밭 가기 →</button>
       <button id="room-sound" class="sound" type="button" aria-pressed="false" aria-label="음소거" data-room-aria="음소거" title="음소거">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M11 5 6 9H3v6h3l5 4z"/>

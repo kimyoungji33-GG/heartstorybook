@@ -645,9 +645,10 @@
   }
 
   // 공개판에서 텃밭을 꺼 두면 거실의 '텃밭 가기' 버튼을 숨겨요(home-features.js).
-  if (window.homeFeatures?.garden === false) {
+  // 12-03: 버튼은 처음부터 숨겨 두고(index.html hidden), 텃밭을 켰을 때만 보여요.
+  {
     const entry = $('garden-entry');
-    if (entry) entry.hidden = true;
+    if (entry) entry.hidden = window.homeFeatures?.garden === false;
   }
 
   window.roomGarden = {

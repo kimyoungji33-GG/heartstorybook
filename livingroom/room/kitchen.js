@@ -1002,9 +1002,10 @@
     if (scene === 'araet') renderSoban();
   });
   // 공개판에서 부엌을 꺼 두면 거실의 '부엌 가기' 버튼을 숨겨요(home-features.js).
-  if (window.homeFeatures?.kitchen === false) {
+  // 12-03: 버튼은 처음부터 숨겨 두고(index.html hidden), 부엌을 켰을 때만 보여요 — 느리게 열릴 때 잠깐 보이지 않게.
+  {
     const entry = $('kitchen-entry');
-    if (entry) entry.hidden = true;
+    if (entry) entry.hidden = window.homeFeatures?.kitchen === false;
   }
   addEventListener('resize', () => { if (active) draw(); });
   bite.hidden = true;
