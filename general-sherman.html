@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>거인 나무와 떠나는 시간 여행 · 마음동화책방</title>
+<style>
+:root{color-scheme:light;--ink:#3f5148;--muted:#6f7b6b;--green:#617d67;--paper:#fffaf0;--gold:#e7b75a}
+*{box-sizing:border-box}body{margin:0;background:#f5f0e5;color:var(--ink);font-family:'Malgun Gothic',system-ui,sans-serif;line-height:1.7}
+button{font:inherit;cursor:pointer}a{color:inherit}
+header{max-width:1160px;margin:auto;padding:20px 28px 6px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back{text-decoration:none;color:#657668}.bgm{border:1px solid #c9d3c4;background:#fffaf1;color:#4d6553;border-radius:999px;padding:7px 16px;font-size:14px}
+main{max-width:1060px;margin:auto;padding:6px 20px 80px}
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#2b2a24;box-shadow:0 14px 35px #5263481f;user-select:none}
+.stage>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.age{position:absolute;left:14px;top:12px;background:#fffaf0e6;color:#5a4a2c;border-radius:999px;padding:4px 14px;font-size:clamp(12px,1.6vw,16px);box-shadow:0 2px 8px #0002}
+.corner{position:absolute;right:12px;top:12px;display:flex;gap:8px}
+.corner button{border:0;border-radius:999px;background:#fffaf0e6;color:#3f5148;padding:6px 14px;font-size:clamp(12px,1.5vw,15px);box-shadow:0 2px 8px #0002}
+.corner button[aria-pressed=true]{background:#617d67;color:#fff}
+.layer{position:absolute;inset:0;pointer-events:none}.layer>*{pointer-events:auto}
+.tap{position:absolute;inset:0;background:none;border:0;padding:0}
+.portrait{position:absolute;right:3%;bottom:6%;width:30%;border-radius:12px;border:4px solid #fffaf0;box-shadow:0 8px 24px #0005;animation:pop .45s ease}
+.portrait span{display:block;background:#fffaf0;text-align:center;font-size:clamp(11px,1.5vw,15px);padding:2px 4px}.portrait img{display:block;width:100%}
+.ring{position:absolute;left:50%;top:50%;width:22%;transform:translate(-50%,-50%);animation:ringin 1.4s ease both;filter:drop-shadow(0 0 18px #ffd27a)}
+.ringcount{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:#fffaf0ee;border-radius:999px;padding:3px 16px;font-size:clamp(13px,1.8vw,18px)}
+.overlay-img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);animation:pop .5s ease}
+.kids{position:absolute;left:50%;bottom:0;width:46%;transform:translateX(-50%)}
+.letter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(46%,420px);aspect-ratio:680/900;background:url('./images/general-sherman/s21-letter-paper.webp') center/contain no-repeat;padding:9% 9% 12%;display:flex;flex-direction:column;animation:pop .5s ease;color:#5a4630}
+.letter h3{margin:0 0 4px;font-family:Georgia,'Malgun Gothic',serif;font-weight:500;font-size:clamp(13px,2vw,20px)}
+.letter textarea{flex:1;width:100%;border:0;background:transparent;resize:none;font:inherit;font-size:clamp(12px,1.8vw,18px);line-height:1.8;color:#5a4630;outline:none;background-image:repeating-linear-gradient(transparent 0 calc(1.8em - 1px),#d8c7a4 calc(1.8em - 1px) 1.8em)}
+.letter p{margin:0;font-size:clamp(10px,1.45vw,15px);line-height:1.65;overflow:auto}
+.letter .mine{color:#7b5a2a;font-style:italic}
+.pack{position:absolute;inset:auto 2% 4% 2%;display:grid;grid-template-columns:repeat(6,1fr);gap:1.2%}
+.item{border:2px solid #fffaf0aa;background:#fffaf0dd;border-radius:12px;padding:4px 3px 3px;display:flex;flex-direction:column;align-items:center;font-size:clamp(9px,1.25vw,13px);line-height:1.3;color:#4a4030;transition:transform .2s}
+.item img{width:80%;aspect-ratio:1;object-fit:contain}.item b{font-weight:600}
+.item[aria-pressed=true]{background:#ffe7a8;border-color:#e7b75a;transform:translateY(-6px)}
+.item:disabled{opacity:.45}
+.packbag{position:absolute;left:3%;top:16%;background:#fffaf0e6;border-radius:12px;padding:6px 12px;font-size:clamp(11px,1.5vw,15px)}
+.portal{position:absolute;left:40%;top:18%;width:20%;height:46%;border-radius:50%;border:0;background:radial-gradient(circle,#fff6 0,#ffd27a33 50%,transparent 70%);animation:glow 1.8s ease-in-out infinite}
+.walker{position:absolute;left:50%;bottom:0;width:20%;transform:translateX(-50%);transition:all 2.2s ease-in}
+.walker.go{bottom:34%;width:7%;opacity:0}
+.choices{position:absolute;inset:14% 4% 6%;display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.choice{border:4px solid #fffaf0;border-radius:14px;overflow:hidden;padding:0;background:#fffaf0;display:flex;flex-direction:column;box-shadow:0 8px 22px #0004;transition:transform .2s}
+.choice:hover{transform:scale(1.03)}.choice img{width:100%;flex:1;object-fit:cover;min-height:0}.choice span{padding:4px;font-size:clamp(12px,1.8vw,19px)}
+.bigline{position:absolute;left:6%;right:6%;top:50%;transform:translateY(-50%);text-align:center;color:#fffaf0;font-family:Georgia,'Malgun Gothic',serif;font-size:clamp(17px,3vw,32px);line-height:1.6;text-shadow:0 2px 12px #000a;animation:fade .7s ease;word-break:keep-all}
+.dim{position:absolute;inset:0;background:#0006}
+.bagopen{position:absolute;left:4%;bottom:4%;width:18%;border:0;background:none;padding:0}
+.bagopen img{width:100%}.float{position:absolute;inset:auto 24% 6% 24%;display:flex;gap:3%;justify-content:center}
+.float .item{width:15%;animation:rise .5s ease both}
+.help{position:absolute;left:50%;top:14%;transform:translateX(-50%);background:#fffaf0ee;border-radius:14px;padding:6px 18px;font-size:clamp(12px,1.7vw,17px);text-align:center;max-width:80%}
+.text{text-align:center;padding:16px 10px 4px}
+.text h2{font-weight:500;font-size:clamp(20px,2.7vw,28px);margin:4px 0;word-break:keep-all}
+.text .fact{color:#6c7a66;font-size:clamp(14px,1.7vw,16px);margin:6px auto;max-width:760px;word-break:keep-all}
+.text .fact b{color:#8a7658;font-weight:600}
+.hint{color:#8a9585;font-size:14px;margin:2px 0 10px}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.primary,.secondary{border:0;border-radius:999px;padding:11px 24px}.primary{background:var(--green);color:#fff}.secondary{background:#eee9dd;color:var(--ink)}
+.primary:disabled,.secondary:disabled{opacity:.4;cursor:default}
+.progress{text-align:center;color:#8a9585;font-size:13px;margin-top:10px}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
+.portrait{animation-name:popr}@keyframes popr{from{opacity:0;transform:scale(.85)}}
+@keyframes ringin{from{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-90deg)}}
+@keyframes glow{50%{box-shadow:0 0 50px 16px #ffd27a88}}
+@keyframes fade{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+
+.kids,.overlay-img,.ring,.ringcount,.dim,.bigline,.packbag,.help{pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a class="back" href="./listening-hearts.html?v=3">← 이야기 책장으로</a><button class="bgm" id="bgm" aria-pressed="false">♪ 음악 켜기</button></header>
+<main>
+<div class="stage" id="stage"><img class="bg" id="bg" alt=""><div class="layer" id="layer"></div><span class="age" id="age"></span><div class="corner" id="corner"></div></div>
+<div class="text"><h2 id="say"></h2><p class="fact" id="fact" hidden></p><p class="hint" id="hint"></p>
+<div class="controls"><button class="secondary" id="prev">← 이전</button><button class="primary" id="next">다음 →</button></div>
+<p class="progress" id="progress"></p></div>
+</main>
+<script>
+const IMG='./images/general-sherman/',AUD='./audio/general-sherman/';
+const ITEMS=[['chocolate','초콜릿','도와준 친구에게 힘을'],['binoculars','쌍안경','멀리 보기'],['branch','마법 나뭇가지','햇살 조금 보내기'],['headphones','자연 헤드폰','나무의 마음 소리 듣기'],['camera','사진기','추억 남기기'],['flashlight','손전등','길 밝히기']];
+let packed=[];try{packed=JSON.parse(sessionStorage.getItem('gs-pack')||'[]')}catch{}
+const seedWords=()=>{try{return localStorage.getItem('gs-seed-letter')||''}catch{return ''}};
+const $=s=>document.querySelector(s),bg=$('#bg'),layer=$('#layer'),corner=$('#corner');
+const sfx=new Audio(),music=new Audio();music.loop=true;music.volume=.32;sfx.preload='none';
+let musicAsked=false,musicOn=false,musicTrack='bgm-adventure.mp3';
+function setMusic(track){musicTrack=track;if(!musicOn)return;const src=AUD+track;if(!music.src.endsWith(src.slice(1))){music.src=src;}music.play().catch(()=>{})}
+$('#bgm').onclick=()=>{musicAsked=true;musicOn=!musicOn;$('#bgm').setAttribute('aria-pressed',musicOn);$('#bgm').textContent=musicOn?'♪ 음악 끄기':'♪ 음악 켜기';if(musicOn){music.src=AUD+musicTrack;music.play().catch(()=>{})}else music.pause()};
+function play(f){if(!f)return;sfx.pause();sfx.src=AUD+f;sfx.currentTime=0;sfx.play().catch(()=>{})}
+function stopSfx(){sfx.pause()}
+function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs){if(k==='on')for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k])}if(html)e.innerHTML=html;return e}
+function soundBtn(label,file){const b=el('button',{'aria-pressed':'false'},label);b.onclick=e=>{e.stopPropagation();if(!sfx.paused&&sfx.src.endsWith(file)){stopSfx();b.setAttribute('aria-pressed','false');return}play(file);b.setAttribute('aria-pressed','true');sfx.onended=()=>b.setAttribute('aria-pressed','false')};corner.append(b);return b}
+function animalBtn(name,pic,file){let card=null;const b=el('button',{'aria-pressed':'false'},'🐾 동물 친구');b.onclick=e=>{e.stopPropagation();if(!card){card=el('div',{class:'portrait'},`<img src="${IMG+pic}" alt="${name}"><span>${name}</span>`);layer.append(card);play(file);b.setAttribute('aria-pressed','true');sfx.onended=()=>b.setAttribute('aria-pressed','false')}else if(!sfx.paused){stopSfx();b.setAttribute('aria-pressed','false')}else{play(file);b.setAttribute('aria-pressed','true')}};corner.append(b)}
+function ring(n){layer.append(el('img',{class:'ring',src:IMG+'s21-tree-ring-2200.webp',alt:'나이테'}));layer.append(el('span',{class:'ringcount'},`나이테 ${n}개`));setTimeout(()=>play('ring.mp3'),900)}
+const ageText=a=>a;
+/* Scenes. Each: bg, age, say, fact, hint, sound, setup(step), steps */
+const S=[
+{bg:'s01-scene.webp',age:'세쿼이아 국립공원',say:'캘리포니아 세쿼이아 국립공원에 왔어요. 귀를 기울여 봐요. 무슨 소리가 들리나요?',fact:'<b>숲 해설</b> 이 공원은 1890년에 만들어진, 미국의 두 번째 국립공원이에요. 지구에서 가장 큰 나무인 자이언트 세쿼이아를 지켜요. 세쿼이아는 아주 오래 살고, 절대 혼자 자라지 않아요. 동물, 불, 비, 눈이 모두 나무 이야기의 일부예요.',sound:['🔊 숲 소리','forest-steps.mp3']},
+{bg:'s02-scene.webp',age:'시간 여행 준비',say:'오늘은 시간을 거슬러 여행해요! 배낭에 넣을 물건을 세 가지 골라요.',hint:'물건을 누르면 배낭에 들어가요. 다 고르면 반짝이는 포털을 눌러요.',setup:packScene},
+{bg:'s03-scene.webp',age:'2,200년 전 · 나무 나이 0살',music:'bgm-adventure.mp3',steps:[
+ {say:'2,200년 전으로 왔어요. 우리 나무는 아직 태어나지 않았어요. 쉿, 통나무 뒤에 숨어서 지켜봐요.',fact:'초록 솔방울은 20년 동안이나 열리지 않고 기다릴 수 있어요.',kids:true},
+ {bg:'s03-frame-fire.webp',say:'앗, 불이에요! 불이 땅을 따라 번져요. 큰 나무는 껍질이 두꺼워서 굳건해요.',sfx:'fire.mp3',music:'bgm-fire.mp3',kids:true},
+ {bg:'s03-frame-cone.webp',say:'쌍안경으로 봐요. 열기가 솔방울을 말려요. 탁! 솔방울이 열리고 씨앗이 쏟아져요!',sfx:'cone-pop.mp3'},
+ {bg:'s03-frame-after-fire.webp',say:'불이 지나갔어요. 작은 씨앗 하나가 재 위에 내려앉았어요. 이 작은 씨앗에게 뭐라고 말해 주고 싶나요?',fact:'세쿼이아 씨앗은 오트밀 한 조각만 해요.',music:'bgm-adventure.mp3'},
+ {bg:'s03-frame-after-fire.webp',say:'우리 마음을 편지에 담아요.',hint:'편지지에 직접 써도 되고, 마음속으로 말해도 좋아요.',letter:true},
+ {bg:'s03-frame-after-fire.webp',say:'우리 말을 타임캡슐에 담아 뿌리 곁에 묻어요.',sfx:'capsule.mp3',capsule:true},
+ {bg:'s03-frame-sprout.webp',say:'햇빛, 비, 그리고 재… 씨앗이 열려요. 작은 뿌리가 내려가고 초록 싹이 올라와요!',sfx:'sprout.mp3'}]},
+{bg:'s04-scene.webp',age:'나무 나이 5살',say:'나무 나이 5살! 씨앗이 아기 나무가 되었어요. 콕콕! 누가 찾아왔을까요?',fact:'<b>숲 해설</b> 불이 햇빛을 가리던 풀과 나무를 치워 줬어요. 아기 세쿼이아는 햇빛이 아주 많이 필요해요.',animal:['큰 딱따구리','s04-animal-portrait.webp','woodpecker.mp3','큰 딱따구리는 이 나라에서 가장 큰 딱따구리예요. 딱따구리가 쓰던 구멍은 부엉이와 박쥐의 집이 돼요.']},
+{bg:'s05-scene.webp',age:'나무 나이 10살',say:'앗! 큰 폭풍이에요. 아기 나무는 아직 아주 작아요. 배낭 속 물건 중 무엇이 도울 수 있을까요?',hint:'배낭을 눌러 열어 봐요.',sound:['🔊 비바람 소리','storm.mp3'],setup:stormScene},
+{bg:'s06-scene.webp',age:'나무 나이 100살',say:'이제 우리 나무는 100살이에요. 앗, 폭풍이 다시 왔어요! 힘든 순간에 곁에 있는 친구는 누구일까요?',animal:['더글러스 다람쥐','s06-animal-portrait.webp','squirrel.mp3','더글러스 다람쥐는 세쿼이아 솔방울을 갉아 먹으면서 씨앗이 퍼지게 도와요.']},
+{bg:'s07-scene.webp',age:'나무 나이 100살',say:'나무는 어떻게 튼튼해질까요? 마음에 드는 쪽을 골라 봐요.',choice:[['A 뿌리를 넓게 뻗기','s07-choice-a-picture.webp',7],['B 빗물 마시기','s07-choice-b-picture.webp',8]]},
+{bg:'s08-scene.webp',age:'나무 나이 100살 · A',say:'뿌리가 넓게 퍼져요. 다른 나무들과 손을 잡아요!',fact:'<b>숲 해설</b> 세쿼이아 뿌리는 깊지 않지만, 옆으로 30m 넘게 퍼져요.',sound:['🔊 뿌리 소리','roots.mp3'],pair:[8,9,'B도 보기']},
+{bg:'s09-scene.webp',age:'나무 나이 100살 · B',say:'나무가 빗물을 마셔요. 꿀꺽꿀꺽! 나뭇잎 우산도 보여요.',sound:['🔊 꿀꺽 소리','gulp.mp3'],pair:[7,9,'A도 보기']},
+{bg:'s10-scene.webp',age:'나무 나이 100살',say:'뿌리와 빗물이 함께! 이제 나무가 튼튼해요. 우리 편지는 아직 뿌리 곁에 있어요.',sound:['🔊 환호 소리','cheer-100.mp3'],ring:1,after:6},
+{bg:'s11-scene.webp',age:'나무 나이 500살',say:'이제 우리 나무는 500살이에요. 휘이잉! 거센 바람이 불어요.',animal:['큰뿔부엉이','s11-animal-portrait.webp','owl.mp3','큰뿔부엉이는 밤에 사냥하고, 딱따구리가 만든 구멍에서 사는 일도 많아요. 숲 친구들은 이렇게 서로 이어져 있어요.']},
+{bg:'s12-scene.webp',age:'나무 나이 500살',say:'나무는 무엇을 할 수 있을까요? 마음에 드는 쪽을 골라 봐요.',choice:[['A 바람과 춤추기','s12-choice-a-picture.webp',12],['B 숲의 선물','s12-choice-b-picture.webp',13]]},
+{bg:'s13-scene.webp',age:'나무 나이 500살 · A',say:'가지가 바람과 춤을 춰요. 휘어지지만 부러지지 않아요! 누가 날고 있나요?',sound:['🔊 바람 소리','wind.mp3'],pair:[13,14,'B도 보기']},
+{bg:'s14-scene.webp',age:'나무 나이 500살 · B',say:'낙엽, 씨앗… 그리고 동물 똥까지! 모두 나무의 먹이가 돼요. 숲에서는 버려지는 게 없어요.',pair:[12,14,'A도 보기']},
+{bg:'s15-scene.webp',age:'나무 나이 500살',say:'숲속 모두가 도왔어요! 우리 편지는 아직 뿌리 곁에 있어요.',ring:2,after:11},
+{bg:'s16-scene.webp',age:'나무 나이 1,000살',say:'이제 우리 나무는 1,000살이에요. 으으, 눈보라가 몰아쳐요! 너무 추워요.',animal:['아메리카흑곰','s16-animal-portrait.webp','bear.mp3','흑곰이라고 해도 털 색은 검은색, 갈색, 계피색, 금색까지 다양해요.']},
+{bg:'s17-scene.webp',age:'나무 나이 1,000살',say:'추위 속에서 나무는 어떻게 안전할까요? 마음에 드는 쪽을 골라 봐요.',choice:[['A 두꺼운 껍질 키우기','s17-choice-a-picture.webp',17],['B 따뜻한 집 되기','s17-choice-b-picture.webp',18]]},
+{bg:'s18-scene.webp',age:'나무 나이 1,000살 · A',say:'껍질이 갑옷처럼 두꺼워요. 처음에 만났던 불, 기억나요?',fact:'<b>숲 해설</b> 세쿼이아 껍질은 60cm까지 두꺼워져서 불과 벌레를 막아 줘요.',sound:['🔊 딱따구리 소리','woodpecker.mp3'],pair:[18,19,'B도 보기']},
+{bg:'s19-scene.webp',age:'나무 나이 1,000살 · B',say:'모두 꼭 붙어서 따뜻해요. 쉿… 곰이 자고 있어요.',sound:['🔊 곰 코 고는 소리','snore.mp3'],pair:[17,19,'A도 보기']},
+{bg:'s20-scene.webp',age:'나무 나이 1,000살',say:'눈 속에서도 튼튼하고 따뜻해요! 우리 편지는 아직 뿌리 곁에 있어요.',sound:['🔊 환호 소리','cheer-1000.mp3'],ring:3,after:16},
+{bg:'s21-scene.webp',age:'오늘 · 나무 나이 2,200살',steps:[
+ {say:'돌아왔어요! 이 나무가 바로 제너럴셔먼 나무예요.',fact:'<b>숲 해설</b> 나무 나이 2,200살, 높이 84m로 자유의 여신상 거의 두 개만큼 커요. 줄기에 이만큼 많은 나무를 품은 나무는 지구에 없어요.',bigring:true},
+ {say:'누구지? 다람쥐가 타임캡슐을 찾았어요!',over:['s21-squirrel-capsule.webp','34%']},
+ {say:'편지가… 우리에게 왔어요!',over:['s21-reply-envelope.webp','44%'],sfx:'page.mp3'},
+ {say:'나무가 답장을 보냈어요. 천천히 읽어 봐요. 기분이 어때요?',reply:true}]},
+{bg:'s21-scene.webp',age:'함께 돌아온 우리',dim:true,lines:['이 나무처럼 여러분도 맑은 날, 비 오는 날, 추운 날을 만나요.','힘든 날은 쉽지 않았지만, 나무는 계속 자랐어요.','낙엽과 동물 똥까지 뿌리의 양분이 되었어요.','나무는 모든 폭풍과 자연의 선물로 튼튼하게 자랐어요.','용기와 열린 마음, 감사하는 마음으로 계속 자라요.','이제 가장 큰 나무가 맑은 공기와 그늘, 쉴 곳을 줘요.','힘든 시간을 지나면, 우리도 다른 사람에게 선물이 될 수 있어요.','고마워요, 나무야! 동물과 자연에게도 고마워요.','이 모든 고마움을 우주에 돌려보내요.']},
+{bg:'s15-scene.webp',age:'이야기를 마치며',say:'함께 시간 여행해 줘서 고마워요. 오늘 이야기 중 어떤 장면이 마음에 남았나요?',hint:'말로 나누어도, 조용히 떠올려도 좋아요.',end:true}
+];
+let cur=0,step=0;const history=[];
+function render(){
+ stopSfx();layer.innerHTML='';corner.innerHTML='';sfx.onended=null;
+ const sc=S[cur],st=sc.steps?sc.steps[step]:sc,lines=sc.lines;
+ bg.src=IMG+(st.bg||sc.bg);bg.alt='';
+ $('#age').textContent=sc.age;
+ $('#say').textContent=st.say||'';
+ const f=$('#fact');f.hidden=!st.fact;f.innerHTML=st.fact||'';
+ $('#hint').textContent=st.hint||(sc.steps||lines?'그림을 누르면 다음으로 넘어가요.':'말로 나누거나, 마음속으로 조용히 생각해도 좋아요.');
+ if(st.music||sc.music)setMusic(st.music||sc.music);
+ if(st.sfx)play(st.sfx);
+ if(sc.sound)soundBtn(...sc.sound);
+ if(sc.animal){animalBtn(sc.animal[0],sc.animal[1],sc.animal[2]);f.hidden=false;f.innerHTML=(sc.fact?sc.fact+'<br>':'')+'<b>동물 친구</b> 오른쪽 위 🐾 단추를 눌러 봐요.';corner.lastChild.addEventListener('click',()=>{f.innerHTML=(sc.fact?sc.fact+'<br>':'')+'<b>'+sc.animal[0]+'</b> '+sc.animal[3]},{once:true})}
+ if(st.kids)layer.append(el('img',{class:'kids',src:IMG+'s03-kids-watching.webp',alt:'통나무 뒤에서 지켜보는 두 아이'}));
+ if(st.letter){const box=el('div',{class:'letter'},'<h3>작은 씨앗에게</h3>');const ta=el('textarea',{placeholder:'작은 씨앗아, 넌 세상에서 가장 큰 나무가 될 거야. 힘내서 계속 자라렴!','aria-label':'씨앗에게 쓰는 편지'});ta.value=seedWords();ta.oninput=()=>{try{localStorage.setItem('gs-seed-letter',ta.value.slice(0,300))}catch{}};ta.onclick=e=>e.stopPropagation();box.append(ta);layer.append(box)}
+ if(st.capsule){const i=el('img',{class:'overlay-img',src:IMG+'s21-reply-envelope.webp',alt:'편지',style:'width:30%;transition:all 1.4s ease-in'});layer.append(i);setTimeout(()=>{i.style.top='88%';i.style.width='6%';i.style.opacity='.2'},400)}
+ if(st.over)layer.append(el('img',{class:'overlay-img',src:IMG+st.over[0],alt:'',style:'width:'+st.over[1]}));
+ if(st.bigring){layer.append(el('img',{class:'ring',src:IMG+'s21-tree-ring-2200.webp',alt:'나이테',style:'width:16%;left:84%;top:70%'}))}
+ if(st.reply){const w=seedWords().trim();layer.append(el('div',{class:'letter',on:{click:()=>next()}},`<h3>시간 여행 친구들에게</h3><p>나는 재 속의 작은 씨앗으로 시작했어. 불과 폭풍과 눈 속에서도 너희 말을 기억했어.${w?` <span class="mine">“${w.replace(/[<>&]/g,'')}”</span>`:''} 그 말이 힘이 되었어. 이제 나는 세상에서 가장 큰 나무가 되어 모두와 그늘을 나눠. 나를 믿어 줘서 고마워!<br><br>― 제너럴셔먼</p>`))}
+ if(sc.ring)ring(sc.ring);
+ if(sc.dim)layer.append(el('div',{class:'dim'}));
+ if(lines){layer.append(el('p',{class:'bigline'},lines[step]));$('#say').textContent=`${step+1} / ${lines.length}`}
+ if(sc.choice){const c=el('div',{class:'choices'});sc.choice.forEach(([label,pic,to])=>{const b=el('button',{class:'choice'},`<img src="${IMG+pic}" alt=""><span>${label}</span>`);b.onclick=()=>go(to);c.append(b)});layer.append(c)}
+ if(sc.setup)sc.setup();
+ if(sc.steps||lines){const t=el('button',{class:'tap','aria-label':'다음 단계'});t.onclick=()=>next();layer.prepend(t)}
+ // controls
+ const nb=$('#next');nb.textContent=sc.end?'책장으로 돌아가기':'다음 →';
+ if(sc.pair){nb.textContent='함께 보기 →'}
+ const alt=$('#alt');if(alt)alt.remove();
+ if(sc.pair){const a=el('button',{class:'secondary',id:'alt'},sc.pair[2]);a.onclick=()=>go(sc.pair[0]);nb.before(a)}
+ nb.disabled=!!sc.choice||(cur===1&&packed.length===0&&!portalDone);
+ $('#prev').disabled=cur===0&&step===0;
+ $('#progress').textContent=`${cur+1} / ${S.length}`;
+}
+function go(i,s=0){history.push([cur,step]);cur=i;step=s;render();window.scrollTo({top:0,behavior:'smooth'})}
+function next(){const sc=S[cur];
+ if(sc.steps&&step<sc.steps.length-1){step++;render();return}
+ if(sc.lines&&step<sc.lines.length-1){step++;render();return}
+ if(sc.end){location.href='./listening-hearts.html?v=3';return}
+ if(sc.pair){go(sc.pair[1]);return}
+ go(cur+1)}
+$('#next').onclick=next;
+$('#prev').onclick=()=>{const sc=S[cur];if((sc.steps||sc.lines)&&step>0){step--;render();return}const h=history.pop();if(h){[cur,step]=h;render()}else if(cur>0){cur--;step=0;render()}};
+let portalDone=false;
+function packScene(){
+ const bag=el('div',{class:'packbag'});const upd=()=>{bag.textContent=packed.length?`배낭: ${packed.map(k=>ITEMS.find(i=>i[0]===k)[1]).join(', ')}`:'배낭이 비어 있어요';sessionStorage.setItem('gs-pack',JSON.stringify(packed));grid.querySelectorAll('.item').forEach(b=>{const on=packed.includes(b.dataset.k);b.setAttribute('aria-pressed',on);b.disabled=!on&&packed.length>=3})};
+ const grid=el('div',{class:'pack'});
+ ITEMS.forEach(([k,n,d])=>{const b=el('button',{class:'item','data-k':k},`<img src="${IMG}pack-${k}.webp" alt=""><b>${n}</b>${d}`);b.onclick=()=>{packed=packed.includes(k)?packed.filter(x=>x!==k):[...packed,k];play('backpack.mp3');upd()};grid.append(b)});
+ const portal=el('button',{class:'portal','aria-label':'시간 포털로 들어가기'});
+ portal.onclick=()=>{if(!packed.length){bag.textContent='먼저 물건을 하나 이상 골라요';return}play('whoosh.mp3');grid.remove();const w=el('img',{class:'walker',src:IMG+'s02-kids-walking.webp',alt:'포털로 걸어가는 두 아이'});layer.append(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('go')));portalDone=true;$('#next').disabled=false;$('#say').textContent='준비됐나요? 시간 포털 속으로… 슝!';setTimeout(()=>{if(cur===1)go(2)},2600)};
+ layer.append(portal,grid,bag);upd();
+}
+function stormScene(){
+ const list=packed.length?packed:ITEMS.map(i=>i[0]);
+ const bag=el('button',{class:'bagopen','aria-label':'배낭 열기'},`<img src="${IMG}s05-backpack-open.webp" alt="">`);
+ bag.onclick=()=>{bag.disabled=true;play('backpack.mp3');const fl=el('div',{class:'float'});list.forEach((k,i)=>{const it=ITEMS.find(x=>x[0]===k);const b=el('button',{class:'item',style:`animation-delay:${i*.12}s`},`<img src="${IMG}pack-${k}.webp" alt=""><b>${it[1]}</b>`);b.onclick=()=>{fl.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const h=layer.querySelector('.help')||el('div',{class:'help'});h.textContent=`${it[1]}(으)로 아기 나무를 어떻게 도울 수 있을까요? 나만의 방법도 좋아요.`;layer.append(h)};fl.append(b)});layer.append(fl)};
+ layer.append(bag);
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#bgm')||musicOn||musicAsked)return;musicAsked=true;$('#bgm').click()},{once:false});
+render();
+</script></body></html>
