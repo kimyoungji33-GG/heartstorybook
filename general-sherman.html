@@ -38,7 +38,7 @@ main{max-width:1060px;margin:auto;padding:6px 20px 80px}
 .choices{position:absolute;inset:14% 4% 6%;display:grid;grid-template-columns:1fr 1fr;gap:4%}
 .choice{border:4px solid #fffaf0;border-radius:14px;overflow:hidden;padding:0;background:#fffaf0;display:flex;flex-direction:column;box-shadow:0 8px 22px #0004;transition:transform .2s}
 .choice:hover{transform:scale(1.03)}.choice img{width:100%;flex:1;object-fit:cover;min-height:0}.choice span{padding:4px;font-size:clamp(12px,1.8vw,19px)}
-.bigline{position:absolute;left:6%;right:6%;top:50%;transform:translateY(-50%);text-align:center;color:#fffaf0;font-family:Georgia,'Malgun Gothic',serif;font-size:clamp(17px,3vw,32px);line-height:1.6;text-shadow:0 2px 12px #000a;animation:fade .7s ease;word-break:keep-all}
+.bigline{position:absolute;left:5%;right:5%;bottom:6%;margin:0;padding:1.6% 3%;background:#294034dd;border-radius:14px;text-align:center;color:#fffaf0;font-family:Georgia,'Malgun Gothic',serif;font-size:clamp(15px,2.5vw,28px);line-height:1.55;box-shadow:0 6px 20px #0004;animation:fade .7s ease;word-break:keep-all}
 .dim{position:absolute;inset:0;background:#0006}
 .bagopen{position:absolute;left:4%;bottom:4%;width:18%;border:0;background:none;padding:0}
 .bagopen img{width:100%}.float{position:absolute;inset:auto 24% 6% 24%;display:flex;gap:3%;justify-content:center}
@@ -121,7 +121,7 @@ const S=[
  {say:'누구지? 다람쥐가 타임캡슐을 찾았어요!',over:['s21-squirrel-capsule.webp','34%']},
  {say:'편지가… 우리에게 왔어요!',over:['s21-reply-envelope.webp','44%'],sfx:'page.mp3'},
  {say:'나무가 답장을 보냈어요. 천천히 읽어 봐요. 기분이 어때요?',reply:true}]},
-{bg:'s21-scene.webp',age:'함께 돌아온 우리',dim:true,lines:['이 나무처럼 여러분도 맑은 날, 비 오는 날, 추운 날을 만나요.','힘든 날은 쉽지 않았지만, 나무는 계속 자랐어요.','낙엽과 동물 똥까지 뿌리의 양분이 되었어요.','나무는 모든 폭풍과 자연의 선물로 튼튼하게 자랐어요.','용기와 열린 마음, 감사하는 마음으로 계속 자라요.','이제 가장 큰 나무가 맑은 공기와 그늘, 쉴 곳을 줘요.','힘든 시간을 지나면, 우리도 다른 사람에게 선물이 될 수 있어요.','고마워요, 나무야! 동물과 자연에게도 고마워요.','이 모든 고마움을 우주에 돌려보내요.']},
+{bg:'s21-scene.webp',age:'함께 돌아온 우리',lines:['이 나무처럼 여러분도 맑은 날, 비 오는 날, 추운 날을 만나요.','힘든 날은 쉽지 않았지만, 나무는 계속 자랐어요.','낙엽과 동물 똥까지 뿌리의 양분이 되었어요.','나무는 모든 폭풍과 자연의 선물로 튼튼하게 자랐어요.','용기와 열린 마음, 감사하는 마음으로 계속 자라요.','이제 가장 큰 나무가 맑은 공기와 그늘, 쉴 곳을 줘요.','힘든 시간을 지나면, 우리도 다른 사람에게 선물이 될 수 있어요.','고마워요, 나무야! 동물과 자연에게도 고마워요.','이 모든 고마움을 우주에 돌려보내요.']},
 {bg:'s15-scene.webp',age:'이야기를 마치며',say:'함께 시간 여행해 줘서 고마워요. 오늘 이야기 중 어떤 장면이 마음에 남았나요?',hint:'말로 나누어도, 조용히 떠올려도 좋아요.',end:true}
 ];
 let cur=0,step=0;const history=[];
