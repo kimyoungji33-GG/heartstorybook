@@ -58,6 +58,7 @@
     ['이야기 속 마음을 찾는 열쇠가 있다냥. 같이 알아볼까냥?', 'There are keys to finding feelings in stories. Shall we look together? Meow!', 'Hay llaves para descubrir lo que sienten los personajes. ¿Las buscamos juntos? ¡Miau!'],
     ['소리로 떠올리는 풍경', 'Scenes imagined through sound', 'Paisajes que imaginamos con sonidos'],
     ['이야기 속 소리 탐험', 'Explore sounds in a story', 'Explora los sonidos de un cuento'],
+    ['소리로 헤아리는 마음', 'Hearts heard through sound', 'Corazones que escuchamos con sonidos'],
     ['같은 하루, 다른 마음', 'One Day, Different Hearts', 'Un día, distintos sentimientos'],
     ['만약 이랬다면 어땠을까', 'What If the Story Changed?', '¿Y si el cuento cambiara?'],
     ['마음열쇠 알아보기', 'Discover the heart keys', 'Descubre las llaves del corazón'],
