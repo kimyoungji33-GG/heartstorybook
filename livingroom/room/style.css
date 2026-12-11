@@ -442,3 +442,30 @@ html[lang="es"] .top h1 { font-size: clamp(13px, 4cqi, 36px); }
 /* 현주언니 옷 바꾸기 버튼 (Claude 11-27) */
 .visitors .outfit-toggle { flex-basis: 100%; }
 .visitors .outfit-toggle[hidden] { display: none; }
+
+/* 12-11: 거실이 처음 열릴 때 큰 그림이 위에서부터 조금씩 그려지거나 빛·그림자만 먼저 보여 깨져 보였어요.
+   그림이 다 올 때까지 흐린 미리보기만 보이고, 다 오면 한꺼번에 부드럽게 나타나요. */
+.room.is-loading { background: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDQ8/ZDbxSLEHjGQDIBngjofrUrW0crwSzQpGzOQfQjB61XkjjleKUrExQKVJyW47VOlyxTbcJJGFGQ+3cPevFkrbHrp3LBt7KMNmKLA5J7VBDa27aerAAbw2CD1FKt1bYZwcDu+wfNUkZV4yzwuIdxKneFAB7/AEpRbW4parQZqFpbwWRkiQSlHA5zg8jiqCzfaWwkNvCBnnZuzgZ71evD51jNDaIZAWBYhw3/ANesjy3VQrRNkNk5HtV3T1QoppWbL8E2xSE2rjpgCntcPIu1trA9RWcrsFOCanjY8c9ajVGlkywqxjGFTPp/k1chkJTG7AUYAA4rMDNxzUwY/LyaLsHFFh5GilLKV/QZpJLlZV+dOexB5qtKzZIyarh2bOTnHSjcLI//2Q==") center / 100% 100% no-repeat, #6b4a32; }
+.room.is-loading::before { content: ""; position: absolute; inset: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 0; pointer-events: none; }
+.room.is-loading > :not(#room-sound) { opacity: 0 !important; }
+.room.is-shown-in > :not(#room-sound) { animation: room-fade-in .45s ease-out; }
+@keyframes room-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .room.is-shown-in > * { animation: none; } }
+
+/* 12-11: 휴대폰을 세로로 들면 거실이 아주 작고 위아래가 텅 비었어요.
+   세로 휴대폰에서는 거실을 크게 보여 주고, 옆으로 밀어서 볼 수 있어요. 아바타가 걸어가면 화면이 따라가요. */
+.room-pan { display: contents; }
+@media (orientation: portrait) and (max-width: 650px) {
+  .experience { grid-template-rows: auto auto 1fr; }
+  .room-pan {
+    display: block; width: 100%; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .room-pan::-webkit-scrollbar { display: none; }
+  .room-pan > .room { width: calc(min(60svh, 560px) * 1.7768); max-width: none; height: min(60svh, 560px); }
+  .room-pan-hint {
+    margin: 10px auto 0; padding: 6px 12px; width: max-content; max-width: 92vw; border-radius: 14px;
+    background: #33261e; color: #fff1d6; font-size: 14px; text-align: center; opacity: .9;
+  }
+}
+@media not ((orientation: portrait) and (max-width: 650px)) { .room-pan-hint { display: none; } }

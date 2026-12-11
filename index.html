@@ -38,12 +38,20 @@ function showEntranceLanguage(lang) {
   libraryLink.href = 'previous-home.html?lang=' + lang;
   document.getElementById('enter-experience').textContent = experience;
 }
-const requestedLanguage = entranceUrl.searchParams.get('lang');
+// 12-11: 도서관 책 안의 '어린이 동화로', '어른 이야기로' 같은 링크가 예전 주소(index.html#children)로 와요. 그러면 도서관 그 칸으로 바로 보내요.
+if (/^#(children|adults|tales)$/.test(entranceUrl.hash) || entranceUrl.searchParams.has('book')) {
+  location.replace('previous-home.html' + entranceUrl.search + entranceUrl.hash);
+}
+// 12-11: 주소에 언어가 없으면, 도서관·거실에서 마지막으로 고른 언어를 그대로 써요(영어로 보던 분이 한국어로 바뀌지 않게).
+let savedLanguage = null;
+try { savedLanguage = localStorage.getItem('heart-language'); } catch {}
+const requestedLanguage = entranceUrl.searchParams.get('lang') || savedLanguage;
 showEntranceLanguage(Object.hasOwn(entranceText, requestedLanguage) ? requestedLanguage : 'ko');
 languagePicker.addEventListener('change', () => {
   const lang = languagePicker.value;
   entranceUrl.searchParams.set('lang', lang);
   history.replaceState(null, '', entranceUrl);
+  try { localStorage.setItem('heart-language', lang); } catch {}
   showEntranceLanguage(lang);
 });
 const enter=document.getElementById('enter');const fade=document.getElementById('fade');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;enter.addEventListener('click',function(e){if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const url=enter.href;if(reduce){location.href=url;return}fade.classList.add('on');setTimeout(function(){location.href=url},700)});

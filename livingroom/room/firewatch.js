@@ -78,7 +78,8 @@
   }
   function sitDown(spot, index) {
     const avatar = window.roomAvatar;
-    if (!avatar || walking) return;
+    if (!avatar) return;
+    if (walking) { avatar.cancelApproach?.(); if (walking) return; }   // 12-11: 걷는 중에 다른 방석을 눌러도 한 번에 가요
     if (sitting) stand();
     const id = avatar.visitorId?.() || 'woman';
     const privateArt = window.roomExtraFirewatch?.[id];

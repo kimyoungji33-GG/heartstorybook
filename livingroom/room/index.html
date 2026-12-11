@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>마음동화책방 · 새 책방</title>
-  <link rel="stylesheet" href="style.css?v=outfit-1">
+  <link rel="stylesheet" href="style.css?v=outfit-3-pan">
+  <link rel="preload" as="image" href="images/room_a_chair_03_shelf_v2.webp?v=no-basket" fetchpriority="high">
   <link rel="stylesheet" href="kitchen.css?v=kitchen-stage-3b">
   <link rel="stylesheet" href="garden.css?v=garden-5">
   <link rel="stylesheet" href="pets.css?v=pets-8-moved-play">
@@ -64,8 +65,10 @@
       </div>
       <output class="home-stars room-stars" data-home-stars hidden>마음 별 5개</output>
     </header>
-    <div id="stage" class="room room-width" aria-label="햇살이 드는 책방" data-room-aria="햇살이 드는 책방">
-      <img class="room-picture" src="images/room_a_chair_03_shelf_v2.webp?v=no-basket" alt="벽난로와 안락의자, 바닥 방석이 있는 책방" draggable="false"
+    <div class="room-pan" id="room-pan">
+    <div id="stage" class="room room-width is-loading" aria-label="햇살이 드는 책방" data-room-aria="햇살이 드는 책방">
+      <img class="room-picture" src="images/room_a_chair_03_shelf_v2.webp?v=no-basket" alt="벽난로와 안락의자, 바닥 방석이 있는 책방" draggable="false" fetchpriority="high"
+        onload="var r=this.parentNode;if(r.classList.contains('is-loading')){r.classList.remove('is-loading');r.classList.add('is-shown-in');setTimeout(function(){r.classList.remove('is-shown-in')},600);}"
         onerror="if(!this.dataset.retries||+this.dataset.retries<3){this.dataset.retries=(+this.dataset.retries||0)+1;var s=this.src.split('?')[0];setTimeout(()=>{this.src=s+'?retry='+this.dataset.retries+'-'+Date.now();}, 400*this.dataset.retries);}">
       <button id="kitchen-entry" class="kitchen-door kitchen-entry" type="button" data-home-text="← 부엌 가기" hidden>← 부엌 가기</button>
       <button id="garden-entry" class="kitchen-door garden-entry" type="button" data-home-text="텃밭 가기 →" hidden>텃밭 가기 →</button>
@@ -215,6 +218,7 @@
       <button id="chair" class="furniture-target chair-target" type="button" aria-label="바닥 방석에 앉기"><span data-room-text="바닥 방석">바닥 방석</span></button>
       <button id="fruit-tray" class="furniture-target fruit-tray-target" type="button" aria-label="탁자 위 감, 감 먹기" data-room-aria="탁자 위 감, 감 먹기"><span data-room-text="감 먹기">감 먹기</span></button>
       <button id="weather-radio" class="weather-radio" type="button" aria-haspopup="dialog" aria-controls="weather-dialog" aria-label="라디오" data-room-aria="라디오"></button>
+    </div>
     </div>
     <dialog id="weather-dialog" class="weather-dialog" aria-labelledby="weather-heading" aria-describedby="weather-sound-note">
       <h2 id="weather-heading" data-room-text="오늘의 마음 날씨">오늘의 마음 날씨</h2>
@@ -373,6 +377,8 @@
   <div id="home-fade" class="home-fade" aria-hidden="true" hidden></div>
   <script src="room-language.js?v=listen-hearts-1"></script>
   <script src="family.js?v=listen-hearts-1"></script>
+  <script>setTimeout(function(){var r=document.getElementById('stage');if(r)r.classList.remove('is-loading');},8000);</script>
+  <script src="room-pan.js?v=pan-1" defer></script>
 </body>
 </html>
 

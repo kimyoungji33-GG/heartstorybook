@@ -924,8 +924,20 @@ bowSprite.addEventListener('error', draw);
 
 const audio = { update() {}, step() {}, chair() {}, pageTurn() {} };
 const windowBird = { update() {} };
+let approachFailed = null;
 window.roomAvatar = {
   stillMotion,
+  // 12-11: 방석으로 걸어가는 중에 다른 방석을 누르면, 하던 걸음을 멈추고 바로 새 방석으로 가요(두 번 누르지 않아도 돼요).
+  cancelApproach() {
+    if (!familyApproach) return;
+    const failed = approachFailed;
+    familyApproach = false;
+    approachFailed = null;
+    ++walkRevision;
+    cancelAnimationFrame(animationId);
+    if (mode === 'walking') { mode = 'idle'; walkingPath = []; showState(); }
+    failed?.();
+  },
   approach(target, after, failed) {
     if (!visitor || familyApproach || !['idle', 'walking', 'seated'].includes(mode)) return false;
     const destination = {
@@ -937,9 +949,10 @@ window.roomAvatar = {
       const started = walkTo(destination, null, false, () => {
         arrived = true;
         familyApproach = false;
+        approachFailed = null;
         after();
       });
-      if (!arrived) familyApproach = started;
+      if (!arrived) { familyApproach = started; approachFailed = started ? failed : null; }
       if (!started) failed();
       return started;
     };
