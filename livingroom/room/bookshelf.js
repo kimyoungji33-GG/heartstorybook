@@ -122,7 +122,7 @@
       art.append(coverImage(book));
       const label = document.createElement('span');
       label.className = 'shelf-cover-title shelf-cover-title--' + (book.titleAt || 'top');
-      label.textContent = book.title;
+      bind(label, book.title);   // 12-11: 영어·스페인어 화면에서도 책 제목이 그 언어로 보여요
       art.append(label);
       card.append(art);
       card.addEventListener('click', () => {

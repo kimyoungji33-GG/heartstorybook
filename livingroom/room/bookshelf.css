@@ -232,3 +232,6 @@
   background: #a656f0;
   transform: translate(-50%, -50%);
 }
+
+/* 12-11: 영어·스페인어 책 제목은 길어서 두 줄에서 잘렸어요 → 세 줄까지 보여요 */
+html:not([lang="ko"]) .shelf-cover-title { -webkit-line-clamp: 4; line-height: 1.12; }

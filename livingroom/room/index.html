@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>마음동화책방 · 새 책방</title>
-  <link rel="stylesheet" href="style.css?v=outfit-3-pan">
+  <link rel="stylesheet" href="style.css?v=outfit-4-hint">
   <link rel="preload" as="image" href="images/room_a_chair_03_shelf_v2.webp?v=no-basket" fetchpriority="high">
   <link rel="stylesheet" href="kitchen.css?v=kitchen-stage-3b">
   <link rel="stylesheet" href="garden.css?v=garden-5">
@@ -15,8 +15,8 @@
     // Parser-ordered scripts ensure optional features are ready before the room starts.
     const optional = [];
     if (roomSettings.reading) {
-      optional.push('<link rel="stylesheet" href="bookshelf.css?v=public-reading">');
-      optional.push('<script src="bookshelf.js?v=webp-1" defer><\/script>');
+      optional.push('<link rel="stylesheet" href="bookshelf.css?v=public-reading-3">');
+      optional.push('<script src="bookshelf.js?v=webp-2-i18n" defer><\/script>');
     }
     if (roomSettings.testing) {
       optional.push('<script src="motion-check.js?v=release-review" defer><\/script>');
@@ -376,7 +376,7 @@
   </dialog>
   <div id="home-fade" class="home-fade" aria-hidden="true" hidden></div>
   <script src="room-language.js?v=listen-hearts-1"></script>
-  <script src="family.js?v=listen-hearts-1"></script>
+  <script src="family.js?v=listen-hearts-2-bubble"></script>
   <script>setTimeout(function(){var r=document.getElementById('stage');if(r)r.classList.remove('is-loading');},8000);</script>
   <script src="room-pan.js?v=pan-1" defer></script>
 </body>

@@ -456,7 +456,8 @@ html[lang="es"] .top h1 { font-size: clamp(13px, 4cqi, 36px); }
    세로 휴대폰에서는 거실을 크게 보여 주고, 옆으로 밀어서 볼 수 있어요. 아바타가 걸어가면 화면이 따라가요. */
 .room-pan { display: contents; }
 @media (orientation: portrait) and (max-width: 650px) {
-  .experience { grid-template-rows: auto auto 1fr; }
+  .experience { grid-template-rows: auto auto auto 1fr; }
+  .experience:not(:has(.room-pan-hint)) { grid-template-rows: auto auto 1fr; }
   .room-pan {
     display: block; width: 100%; overflow-x: auto; overflow-y: hidden;
     -webkit-overflow-scrolling: touch; scrollbar-width: none; overscroll-behavior-x: contain;
@@ -464,6 +465,7 @@ html[lang="es"] .top h1 { font-size: clamp(13px, 4cqi, 36px); }
   .room-pan::-webkit-scrollbar { display: none; }
   .room-pan > .room { width: calc(min(60svh, 560px) * 1.7768); max-width: none; height: min(60svh, 560px); }
   .room-pan-hint {
+    align-self: start; height: auto;
     margin: 10px auto 0; padding: 6px 12px; width: max-content; max-width: 92vw; border-radius: 14px;
     background: #33261e; color: #fff1d6; font-size: 14px; text-align: center; opacity: .9;
   }

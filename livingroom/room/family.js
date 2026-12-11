@@ -147,7 +147,9 @@
     const elder = side === 'grandpa' || side === 'grandma';
     const speakerArt = (speaker.querySelector('img') || speaker).getBoundingClientRect();
     if (elder) {
-      const bottom = Math.max(margin + 1, speakerArt.top - 12);
+      // 12-11: 머리 위 공간이 좁으면(영어처럼 글이 길 때) 말풍선이 위로 잘렸어요 → 다 보이도록 조금 아래로 내려요.
+      const natural = box.scrollHeight;
+      const bottom = Math.min(innerHeight - margin, Math.max(margin + 1, speakerArt.top - 12, Math.max(room.top, 0) + margin + natural));
       const maxWidth = Math.min(room.width * .9, 240) + 'px';
       const maxHeight = Math.max(1, bottom - margin) + 'px';
       if (box.style.maxWidth !== maxWidth) box.style.maxWidth = maxWidth;
@@ -155,8 +157,9 @@
       const half = box.offsetWidth / 2;
       const center = speakerArt.left + speakerArt.width / 2;
       const offset = speakerArt.width * .19 + margin + half;
-      const left = Math.max(room.left + margin + half,
-        Math.min(room.right - margin - half, center + (side === 'grandpa' ? -offset : offset))) + 'px';
+      const viewLeft = Math.max(room.left, 0), viewRight = Math.min(room.right, innerWidth);   // 12-11: 휴대폰에서 거실을 옆으로 밀었을 때도 화면 안에
+      const left = Math.max(viewLeft + margin + half,
+        Math.min(viewRight - margin - half, center + (side === 'grandpa' ? -offset : offset))) + 'px';
       const top = bottom + 'px';
       if (box.style.left !== left) box.style.left = left;
       if (box.style.top !== top) box.style.top = top;
