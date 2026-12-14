@@ -17,7 +17,7 @@
       en: ['Hansel, Gretel and the witch talking in front of the gingerbread house', 'Open the book'],
       es: ['Hansel, Gretel y la bruja conversan frente a la casa de dulces', 'Abrir el libro'],
     }[currentLanguage()] || ['과자집 앞에서 이야기를 나누는 헨젤과 그레텔, 마녀', '책 펼치기'];
-    card.innerHTML = '<span class="book-cover"><img class="tale-cover-picture" src="./images/hansel-gretel/v7/cover.png" alt="' + cardWords[0] + '"></span><span class="book-base"><span class="tale-book-title">헨젤과 그레텔의 두근거리는 마음</span><span class="tale-source">원작: 독일 전래동화 · 그림 형제</span><span class="tale-open">' + cardWords[1] + ' ↗</span></span>';
+    card.innerHTML = '<span class="book-cover"><img class="tale-cover-picture" src="./images/hansel-gretel/v7/cover.png" alt="' + cardWords[0] + '"></span><span class="book-base"><span class="tale-book-title">헨젤과 그레텔의 두근거리는 마음</span><span class="tale-source">원작: 독일 전래동화 · 그림 형제</span><span class="tale-open">' + cardWords[1] + ' →</span></span>';
     shelf.append(card);
   }
   function addMenu() {

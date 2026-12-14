@@ -1057,17 +1057,12 @@ loadVisitors().catch(() => {
   hint.textContent = roomText('아바타 그림을 불러오지 못했어요. 페이지를 새로고침해 보세요.');
   status.textContent = hint.textContent;
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// 12-14: 물건을 누르면 그 이름표는 마우스가 떠나거나 초점이 옮겨질 때까지 숨겨요.
+room.addEventListener('click', event => {
+  const target = event.target.closest?.('.furniture-target');
+  if (!target) return;
+  target.classList.add('is-label-quiet');
+  const clear = () => target.classList.remove('is-label-quiet');
+  target.addEventListener('pointerleave', clear, { once: true });
+  target.addEventListener('blur', clear, { once: true });
+}, true);

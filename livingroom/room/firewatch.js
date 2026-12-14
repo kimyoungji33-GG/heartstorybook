@@ -34,6 +34,17 @@
     .firewatch-sitter.is-shown { opacity: 1; }
     .firewatch-sitter img { display: block; width: 100%; height: auto; }
     body.is-firewatching #avatar { visibility: hidden; }
+    /* 12-14: 불멍 중에는 유자가 얼마나 모였는지와 일어나기 단추를 보여 줘요. */
+    /* 아래 안내줄(바닥을 누르면 걸어요…) 자리에 넣어서, 휴대폰에서 거실을 옆으로 밀어도 늘 보여요. */
+    body.is-firewatching #hint { display: none; }
+    .firewatch-panel { display: flex; align-items: center; gap: 10px;
+      max-width: 94vw; padding: 7px 8px 7px 14px; border: 1.5px solid #c89650a8; border-radius: 999px; background: #fff8e8f2; color: #4a3322;
+      box-shadow: 0 4px 14px #3c230f33; font: 15px/1.35 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+    .firewatch-panel .fw-meter { flex: none; width: 64px; height: 7px; border-radius: 9px; background: #ead8b6; overflow: hidden; }
+    .firewatch-panel .fw-meter i { display: block; height: 100%; width: 0; background: #d99a2b; transition: width .5s linear; }
+    .firewatch-panel button { flex: none; min-height: 34px; padding: 4px 13px; border: 1px solid #b89461; border-radius: 999px; background: #fff2d6; color: #483225; font: inherit; cursor: pointer; }
+    .firewatch-panel button:focus-visible { outline: 2px solid #795222; outline-offset: 2px; }
+    @media (max-width: 650px) { .firewatch-panel { font-size: 13px; gap: 7px; } .firewatch-panel .fw-meter { width: 40px; } }
   `;
   document.head.append(css);
   layout.installStyles();
@@ -125,6 +136,7 @@
     requestAnimationFrame(() => sitter.classList.add('is-shown'));
     sitting = { index, sitter };
     window.roomYuzuTea?.startCollecting?.();
+    showPanel();
     const crackle = () => { window.roomFire?.crackle?.(8, .45); crackleTimer = setTimeout(crackle, 7600); };
     crackle();
   }
@@ -135,20 +147,59 @@
     window.roomFire?.quiet?.();
     const { index, sitter } = sitting;
     sitting = null;
+    hidePanel();
     window.roomYuzuTea?.stopCollecting?.();
     document.body.classList.remove('is-firewatching');
     cushions[index]?.classList.remove('is-taken');
     sitter.remove();
   }
 
+  // 12-14: 앉아 있는 동안 위쪽에 작은 안내를 띄워요. 유자가 얼마나 모였는지 막대로 보이고, 일어나기 단추가 있어요.
+  let panel = null, panelTimer = 0, panelText = '';
+  function panelMessage() {
+    const count = window.roomYuzuTea?.count ?? 0;
+    return count >= 3
+      ? t('유자 단지가 가득 찼어요. 단지를 누르면 차를 드릴 수 있어요.')
+      : (window.homeText ? window.homeText.t('불을 바라보며 유자를 모으는 중이에요 · 유자 {count}/3', { count }) : '불을 바라보며 유자를 모으는 중이에요 · 유자 ' + count + '/3');
+  }
+  function updatePanel() {
+    if (!panel) return;
+    const message = panelMessage();
+    if (message !== panelText) { panelText = message; panel.querySelector('.fw-text').textContent = message; }
+    const meter = panel.querySelector('.fw-meter i');
+    const yuzu = window.roomYuzuTea;
+    meter.style.width = Math.round((yuzu ? yuzu.progress() : 0) * 100) + '%';
+    panel.querySelector('button').textContent = t('일어나기');
+  }
+  function showPanel() {
+    hidePanel();
+    panel = document.createElement('div');
+    panel.className = 'firewatch-panel';
+    panel.innerHTML = '<span class="fw-text" role="status"></span><span class="fw-meter" aria-hidden="true"><i></i></span><button type="button"></button>';
+    panel.addEventListener('click', event => event.stopPropagation());
+    panel.querySelector('button').addEventListener('click', () => stand());
+    const hint = document.getElementById('hint');
+    if (hint) hint.after(panel); else stage.append(panel);
+    panelText = '';
+    updatePanel();
+    panelTimer = setInterval(updatePanel, 500);
+  }
+  function hidePanel() {
+    clearInterval(panelTimer);
+    panel?.remove();
+    panel = null;
+  }
+
   // 다른 곳을 누르면 일어나서 그쪽으로 가요.
   stage.addEventListener('click', event => {
     // 음소거 버튼은 소리만 끄고, 앉아 있는 아바타는 그대로 둬요.
-    if (sitting && !event.target.closest('.firewatch-cushion, #room-sound')) stand();
+    if (sitting && !event.target.closest('.firewatch-cushion, #room-sound, .firewatch-panel')) stand();
   }, true);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') stand(); });
   document.addEventListener('hometextchange', () => {
     cushions.forEach(button => button?.setAttribute('aria-label', t(button.dataset.homeAria || '벽난로 앞 방석')));
+    panelText = '';
+    updatePanel();
   });
   window.roomFirewatch = { stand, get sitting() { return Boolean(sitting); } };
 })();

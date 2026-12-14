@@ -472,3 +472,7 @@ html[lang="es"] .top h1 { font-size: clamp(13px, 4cqi, 36px); }
   }
 }
 @media not ((orientation: portrait) and (max-width: 650px)) { .room-pan-hint { display: none; } }
+/* 12-14: 앉아 있으면 방석 이름표가 다리를 가리지 않게 숨겨요. */
+.room.is-resting .chair-target span { opacity: 0; }
+/* 12-14: 누른 물건의 이름표는 마우스가 떠날 때까지 숨겨요(감·군고구마 이름표가 오래 남거나 걷는 아바타에 잘리지 않게). */
+.room .furniture-target.is-label-quiet span { opacity: 0; }

@@ -17,7 +17,7 @@ window.HanselUIRows = [
  ['같은 이야기도 다른 마음으로 읽으면 달라집니다.','The same story can feel different when we consider another person’s feelings.','Un mismo cuento puede sentirse distinto al conocer lo que sienten los demás.'],
  ['그림과 함께 헨젤과 그레텔의 이야기를 읽어요.','Follow Hansel and Gretel’s story through words and pictures.','Sigue la historia de Hansel y Gretel con palabras e imágenes.'],
  ['내가 그레텔이 되어 마녀의 마음을 듣고, 내 마음도 말해봐요.','Imagine you are Gretel. Listen to the witch’s feelings and share your own.','Imagina que eres Gretel. Escucha lo que siente la bruja y comparte lo que sientes tú.'],
- ['동화 페이지','Story pages','Páginas del cuento'],['맨 앞장으로','First page','Primera página'],['이전 장','Previous page','Página anterior'],['다음 장','Next page','Página siguiente'],
+ ['동화 페이지','Story pages','Páginas del cuento'],['맨 앞장으로','First page','Primera página'],['이전 장','Previous page','Página anterior'],['← 앞 장','← Previous page','← Página anterior'],['다음 장','Next page','Página siguiente'],
  ['“누가 내 집을 먹었니!”\n마녀의 목소리에 그레텔의 어깨가 움츠러들었어요.\n과자와 앞치마를 쥔 손에는 힘이 들어갔어요.','“Who has been eating my house?”\nAt the sound of the witch’s voice, Gretel drew in her shoulders.\nHer hands tightened around her biscuit and apron.','—¡Quién se ha comido mi casa!\nAl oír la voz de la bruja, Gretel encogió los hombros.\nApretó con las manos la galleta y el delantal.'],
  ['내가 그레텔이라면, 어떤 마음일까요?','If I were Gretel, how might I feel?','Si yo fuera Gretel, ¿cómo me sentiría?'],
  ['여러 마음을 골라도 괜찮아요. 고르지 않고 천천히 이야기를 이어가도 좋아요.','You can choose more than one feeling, or continue without choosing. Take your time.','Puedes elegir varias emociones o seguir sin elegir ninguna. Tómate tu tiempo.'],

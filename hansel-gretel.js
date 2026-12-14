@@ -75,7 +75,7 @@
   }
   function read() {
     const p=book.pages[page];
-    return spread(p,`<p class="kicker">${page+1} / 8</p><h2>${book.title}</h2><div class="story-text">${paragraphs(p.text)}</div>`)+`${window.bookSwipeHint()}<nav class="reading-nav" aria-label="동화 페이지"><button id="first-page" class="choice" ${page===0?'disabled':''}>맨 앞장으로</button><button id="prev" class="choice" ${page===0?'disabled':''}>← 이전 장</button>${button('next',page<7?'다음 장 →':'마음 건네보기 활동 →',true)}</nav>`;
+    return spread(p,`<p class="kicker">${page+1} / 8</p><h2>${book.title}</h2><div class="story-text">${paragraphs(p.text)}</div>`)+`${window.bookSwipeHint()}<nav class="reading-nav" aria-label="동화 페이지"><button id="first-page" class="choice" ${page===0?'disabled':''}>맨 앞장으로</button><button id="prev" class="choice" ${page===0?'disabled':''}>← 앞 장</button>${button('next',page<7?'다음 장 →':'마음 건네보기 활동 →',true)}</nav>`;
   }
   function activity() {
     const a=book.activity;let p=book.pages[2],body='',below='';

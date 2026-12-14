@@ -99,6 +99,7 @@
     .forEach(src => { const image = new Image(); image.src = src; });
 
   let collectTimer = 0;
+  let nextAt = 0;   // 12-14: 다음 유자가 모이는 때(불멍 안내 막대에 써요)
   let collectedThisSitting = 0;
   let pieceIndex = 0;
 
@@ -140,7 +141,9 @@
 
   function scheduleNext() {
     clearTimeout(collectTimer);
+    nextAt = 0;
     if (collectedThisSitting >= 3) return;
+    nextAt = Date.now() + COLLECT_MS;
     collectTimer = setTimeout(() => {
       gainYuzuPiece();
       scheduleNext();
@@ -156,6 +159,7 @@
   function stopCollecting() {
     clearTimeout(collectTimer);
     collectTimer = 0;
+    nextAt = 0;
     collectedThisSitting = 0;
   }
 
@@ -264,5 +268,11 @@
     gainYuzuPiece,
     serveTea,
     get count() { return count; },
+    // 12-14: 다음 유자까지 얼마나 왔는지 0~1로 알려 줘요.
+    progress() {
+      if (count >= 3) return 1;
+      if (!nextAt) return 0;
+      return Math.min(1, Math.max(0, 1 - (nextAt - Date.now()) / COLLECT_MS));
+    },
   };
 })();

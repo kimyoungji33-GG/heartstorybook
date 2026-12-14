@@ -50,11 +50,12 @@ main{max-width:1060px;margin:auto;padding:6px 20px 80px}
 .text h2{font-weight:500;font-size:clamp(20px,2.7vw,28px);margin:4px 0;word-break:keep-all}
 .text .fact{color:#6c7a66;font-size:clamp(14px,1.7vw,16px);margin:6px auto;max-width:760px;word-break:keep-all}
 .text .fact b{color:#8a7658;font-weight:600}
-.hint{color:#8a9585;font-size:14px;margin:2px 0 10px}
+/* 12-14: 아이도 읽기 쉽게 안내 글씨를 키웠어요. */
+.hint{color:#6f7d6a;font-size:clamp(15px,1.9vw,18px);margin:4px 0 10px;word-break:keep-all}
 .controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
 .primary,.secondary{border:0;border-radius:999px;padding:11px 24px}.primary{background:var(--green);color:#fff}.secondary{background:#eee9dd;color:var(--ink)}
 .primary:disabled,.secondary:disabled{opacity:.4;cursor:default}
-.progress{text-align:center;color:#8a9585;font-size:13px;margin-top:10px}
+.progress{text-align:center;color:#7d8a78;font-size:14px;margin-top:10px}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
 .portrait{animation-name:popr}@keyframes popr{from{opacity:0;transform:scale(.85)}}
 @keyframes ringin{from{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-90deg)}}
@@ -162,7 +163,8 @@ function render(){
  if(sc.pair){const a=el('button',{class:'secondary',id:'alt'},sc.pair[2]);a.onclick=()=>go(sc.pair[0]);nb.before(a)}
  nb.disabled=!!sc.choice||(cur===1&&packed.length===0&&!portalDone);
  $('#prev').disabled=cur===0&&step===0;
- $('#progress').textContent=`${cur+1} / ${S.length}`;
+ // 12-14: 한 장 안에 그림이 여러 개면 몇 번째 그림인지도 보여 줘요.
+ $('#progress').textContent=`${cur+1} / ${S.length}`+(sc.steps?` · 그림 ${step+1} / ${sc.steps.length}`:'');
 }
 function go(i,s=0){history.push([cur,step]);cur=i;step=s;render();window.scrollTo({top:0,behavior:'smooth'})}
 function next(){const sc=S[cur];
@@ -179,13 +181,13 @@ function packScene(){
  const grid=el('div',{class:'pack'});
  ITEMS.forEach(([k,n,d])=>{const b=el('button',{class:'item','data-k':k},`<img src="${IMG}pack-${k}.webp" alt=""><b>${n}</b>${d}`);b.onclick=()=>{packed=packed.includes(k)?packed.filter(x=>x!==k):[...packed,k];play('backpack.mp3');upd()};grid.append(b)});
  const portal=el('button',{class:'portal','aria-label':'시간 포털로 들어가기'});
- portal.onclick=()=>{if(!packed.length){bag.textContent='먼저 물건을 하나 이상 골라요';return}play('whoosh.mp3');grid.remove();const w=el('img',{class:'walker',src:IMG+'s02-kids-walking.webp',alt:'포털로 걸어가는 두 아이'});layer.append(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('go')));portalDone=true;$('#next').disabled=false;$('#say').textContent='준비됐나요? 시간 포털 속으로… 슝!';setTimeout(()=>{if(cur===1)go(2)},2600)};
+ portal.onclick=()=>{if(!packed.length){bag.textContent='먼저 물건을 하나 이상 골라요';return}play('whoosh.mp3');grid.remove();const w=el('img',{class:'walker',src:IMG+'s02-kids-walking.webp',alt:'포털로 걸어가는 두 아이'});layer.append(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('go')));portalDone=true;$('#next').disabled=false;$('#say').textContent='준비됐나요? 시간 포털 속으로… 슝!';$('#hint').textContent='포털 속으로 들어가는 중이에요.';setTimeout(()=>{if(cur===1)go(2)},2600)};
  layer.append(portal,grid,bag);upd();
 }
 function stormScene(){
  const list=packed.length?packed:ITEMS.map(i=>i[0]);
  const bag=el('button',{class:'bagopen','aria-label':'배낭 열기'},`<img src="${IMG}s05-backpack-open.webp" alt="">`);
- bag.onclick=()=>{bag.disabled=true;play('backpack.mp3');const fl=el('div',{class:'float'});list.forEach((k,i)=>{const it=ITEMS.find(x=>x[0]===k);const b=el('button',{class:'item',style:`animation-delay:${i*.12}s`},`<img src="${IMG}pack-${k}.webp" alt=""><b>${it[1]}</b>`);b.onclick=()=>{fl.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const h=layer.querySelector('.help')||el('div',{class:'help'});h.textContent=`${it[1]}: 이 물건으로 아기 나무를 어떻게 도울까요? 나만의 방법도 좋아요.`;layer.append(h)};fl.append(b)});layer.append(fl)};
+ bag.onclick=()=>{bag.disabled=true;play('backpack.mp3');$('#hint').textContent='물건 하나를 골라, 아기 나무를 어떻게 도울지 이야기해 봐요.';const fl=el('div',{class:'float'});list.forEach((k,i)=>{const it=ITEMS.find(x=>x[0]===k);const b=el('button',{class:'item',style:`animation-delay:${i*.12}s`},`<img src="${IMG}pack-${k}.webp" alt=""><b>${it[1]}</b>`);b.onclick=()=>{fl.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const h=layer.querySelector('.help')||el('div',{class:'help'});h.textContent=`${it[1]}: 이 물건으로 아기 나무를 어떻게 도울까요? 나만의 방법도 좋아요.`;layer.append(h)};fl.append(b)});layer.append(fl)};
  layer.append(bag);
 }
 render();

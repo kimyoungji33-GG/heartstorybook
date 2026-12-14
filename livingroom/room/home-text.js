@@ -161,6 +161,8 @@
     ['벽난로 앞 방석, 앞쪽', 'Fireside cushion, front', 'Cojín junto a la chimenea, delante'],
     ['유자차 단지', 'Yuzu tea jar', 'Tarro de té de yuzu'],
     ['유자차 단지, 유자 {count}개', 'Yuzu tea jar, {count} yuzu', 'Tarro de té de yuzu, {count} yuzu'],
+    ['불을 바라보며 유자를 모으는 중이에요 · 유자 {count}/3', 'Watching the fire and gathering yuzu · {count}/3 yuzu', 'Mirando el fuego y juntando yuzu · {count}/3 yuzu'],
+    ['유자 단지가 가득 찼어요. 단지를 누르면 차를 드릴 수 있어요.', 'The yuzu jar is full. Tap the jar to serve tea.', 'El tarro de yuzu está lleno. Toca el tarro para servir el té.'],
     ['벽난로 앞 방석에 앉아 불을 바라보면 유자가 모여요', 'Sit on a fireside cushion and watch the fire to gather yuzu', 'Siéntate en un cojín junto a la chimenea y mira el fuego para juntar yuzu'],
     ['벽난로 위 작은 등불', 'Small lantern above the fireplace', 'Farolito sobre la chimenea'],
     ['작은 등불', 'Small lantern', 'Farolito'],
