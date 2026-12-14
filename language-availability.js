@@ -9,7 +9,7 @@ try{localStorage.setItem('heart-language',language);}catch{}
 document.documentElement.lang=language;
 function mark(){for(const select of document.querySelectorAll('select')){
  const options=Array.from(select.options);if(!options.some(o=>o.value==='ko')||!options.some(o=>o.value==='en'))continue;
- const labels={ko:'🇰🇷 한국어',en:'🇺🇸 English',es:'🇪🇸 Español'};
+ const labels={ko:'한국어',en:'English',es:'Español'};/* 12-14: 첫 화면처럼 국기 없이 */
  for(const option of options){if(labels[option.value]&&option.textContent!==labels[option.value])option.textContent=labels[option.value];if(['ko','en','es'].includes(option.value))option.disabled=false;}
  if(select.value!==language)select.value=language;
 }}
