@@ -71,7 +71,8 @@ html[lang="es"] .top h1 { font-size: clamp(13px, 4cqi, 36px); }
   background: #33261e;
 }
 .sound svg { width: 25px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.sound[aria-pressed="false"] .sound-waves, .sound[aria-pressed="true"] .sound-mute { display: none; }
+/* 12-13: 소리가 켜져 있으면 물결, 음소거면 × 그림이 보여요(단추 상태와 같게). */
+.sound[aria-pressed="false"] .sound-mute, .sound[aria-pressed="true"] .sound-waves { display: none; }
 .sound-label, .furniture-target span {
   position: absolute;
   opacity: 0;

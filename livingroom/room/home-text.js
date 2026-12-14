@@ -156,6 +156,9 @@
     ['마음 보태기', 'Add your heart', 'Sumar tu corazón'],
     // 12-02 번역 보충 (Claude): 유자차·불멍 방석·등불·같이 놀기
     ['벽난로 앞 방석', 'Fireside cushion', 'Cojín junto a la chimenea'],
+    ['벽난로 앞 방석, 왼쪽', 'Fireside cushion, left', 'Cojín junto a la chimenea, izquierda'],
+    ['벽난로 앞 방석, 오른쪽', 'Fireside cushion, right', 'Cojín junto a la chimenea, derecha'],
+    ['벽난로 앞 방석, 앞쪽', 'Fireside cushion, front', 'Cojín junto a la chimenea, delante'],
     ['유자차 단지', 'Yuzu tea jar', 'Tarro de té de yuzu'],
     ['유자차 단지, 유자 {count}개', 'Yuzu tea jar, {count} yuzu', 'Tarro de té de yuzu, {count} yuzu'],
     ['벽난로 앞 방석에 앉아 불을 바라보면 유자가 모여요', 'Sit on a fireside cushion and watch the fire to gather yuzu', 'Siéntate en un cojín junto a la chimenea y mira el fuego para juntar yuzu'],

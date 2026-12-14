@@ -185,7 +185,7 @@ function packScene(){
 function stormScene(){
  const list=packed.length?packed:ITEMS.map(i=>i[0]);
  const bag=el('button',{class:'bagopen','aria-label':'배낭 열기'},`<img src="${IMG}s05-backpack-open.webp" alt="">`);
- bag.onclick=()=>{bag.disabled=true;play('backpack.mp3');const fl=el('div',{class:'float'});list.forEach((k,i)=>{const it=ITEMS.find(x=>x[0]===k);const b=el('button',{class:'item',style:`animation-delay:${i*.12}s`},`<img src="${IMG}pack-${k}.webp" alt=""><b>${it[1]}</b>`);b.onclick=()=>{fl.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const h=layer.querySelector('.help')||el('div',{class:'help'});h.textContent=`${it[1]}, 아기 나무를 어떻게 도울까요? 나만의 방법도 좋아요.`;layer.append(h)};fl.append(b)});layer.append(fl)};
+ bag.onclick=()=>{bag.disabled=true;play('backpack.mp3');const fl=el('div',{class:'float'});list.forEach((k,i)=>{const it=ITEMS.find(x=>x[0]===k);const b=el('button',{class:'item',style:`animation-delay:${i*.12}s`},`<img src="${IMG}pack-${k}.webp" alt=""><b>${it[1]}</b>`);b.onclick=()=>{fl.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const h=layer.querySelector('.help')||el('div',{class:'help'});h.textContent=`${it[1]}: 이 물건으로 아기 나무를 어떻게 도울까요? 나만의 방법도 좋아요.`;layer.append(h)};fl.append(b)});layer.append(fl)};
  layer.append(bag);
 }
 render();

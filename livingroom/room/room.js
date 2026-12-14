@@ -543,7 +543,9 @@ function showState() {
     const button = element(seat.button);
     const selected = sitting && activeSeat === seat;
     button.setAttribute('aria-pressed', String(selected));
-    const name = roomText(seat.label);
+    // 12-13: 영어 문장 안에서는 'floor cushion'처럼 소문자로 읽혀요.
+    const label = roomText(seat.label);
+    const name = document.documentElement.lang === 'ko' ? label : label.charAt(0).toLowerCase() + label.slice(1);
     button.setAttribute('aria-label', roomText(selected ? '앉아 있는 {name}' : '{name}에 앉기', { name }));
   }
   // 책을 들고 있으면 방석에 앉아 펼치라고 알려 줘요(Claude 추가, 뮤즈 리뷰 2번).
@@ -718,7 +720,8 @@ function changeSeat(seat, sit, keyboard = false, after = null) {
     draw();
     saveVisit();
     showState();
-    status.textContent = roomText(sit ? '{name}에 앉았어요.' : '{name}에서 일어났어요.', { name: roomText(seat.label) });
+    const seatName = roomText(seat.label);
+    status.textContent = roomText(sit ? '{name}에 앉았어요.' : '{name}에서 일어났어요.', { name: document.documentElement.lang === 'ko' ? seatName : seatName.charAt(0).toLowerCase() + seatName.slice(1) });
     if (keyboard) (sit ? stand : element(seat.button)).focus({ preventScroll: true });
     timeToRest();
     after?.();

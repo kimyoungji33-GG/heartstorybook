@@ -243,7 +243,7 @@
   function link(label, url) {
     const a = document.createElement('a');
     a.className = 'fam-btn'; a.textContent = text(label); a.href = localizedLink(url);
-    a.target = '_blank'; a.rel = 'noopener';
+    // 12-13: 새 창이 쌓이지 않게 같은 창에서 열어요.
     return a;
   }
 
@@ -422,17 +422,19 @@
     return true;
   }
 
-  function placeGreeting(control) {
+  // 12-13: '인사하기'를 내 아바타 위가 아니라 인사할 어르신 머리 위에 띄워요(벽난로 쪽에 떠 보이지 않게).
+  function placeGreeting(control, entry) {
     if (!control.offsetWidth) return;
     const room = stage.getBoundingClientRect();
     const sprite = document.getElementById('frame').getBoundingClientRect();
     const half = control.offsetWidth / 2;
     const gap = 8;
-    const center = sprite.left + sprite.width / 2 - room.left;
+    const elder = entry?.el?.isConnected ? entry.el.getBoundingClientRect() : null;
+    const center = elder ? elder.left + elder.width / 2 - room.left : sprite.left + sprite.width / 2 - room.left;
     let x = Math.max(half + gap, Math.min(room.width - half - gap, center));
-    const elderTop = Math.min(...elders.filter(entry => entry.el.isConnected)
-      .map(entry => entry.el.getBoundingClientRect().top));
-    let bottom = Math.min(sprite.top, elderTop) - room.top - gap;
+    const elderTop = elder ? elder.top : Math.min(...elders.filter(item => item.el.isConnected)
+      .map(item => item.el.getBoundingClientRect().top));
+    let bottom = (elder ? elderTop : Math.min(sprite.top, elderTop)) - room.top - gap;
     if (bottom < control.offsetHeight + gap) {
       const right = sprite.right - room.left + gap + half;
       x = right + half <= room.width - gap ? right : sprite.left - room.left - gap - half;
@@ -469,7 +471,7 @@
       const visible = entry === nearest;
       if (actions.hidden !== !visible) actions.hidden = !visible;
       if (!visible) continue;
-      placeGreeting(actions);
+      placeGreeting(actions, entry);
     }
   }
 

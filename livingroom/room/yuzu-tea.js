@@ -48,7 +48,7 @@
     @keyframes yuzuSpark{to{opacity:.35;transform:scale(.72) rotate(30deg)}}
     .yuzu-notice{position:absolute;left:${JAR.x}%;top:${JAR.y + 1.2}%;z-index:9000;transform:translate(-18%,-100%);
       max-width:min(300px,78%);padding:8px 12px;border:1.5px solid #c89650a8;border-radius:14px;background:#fff8e8f7;color:#4a3322;
-      box-shadow:0 5px 16px #3c230f38;font:16px/1.35 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+      box-shadow:0 5px 16px #3c230f38;font:16px/1.35 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word}
     .fam.is-yuzu-serving>img{clip-path:none}
     @media(prefers-reduced-motion:reduce){.yuzu-piece-flight::after{animation:none}}
   `;

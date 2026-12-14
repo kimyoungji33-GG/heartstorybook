@@ -20,4 +20,4 @@ const frogPageWithOriginalCredit=frogPage;frogPage=function(){frogPageWithOrigin
 
 if(location.hash==='#help')openGuide();window.addEventListener('hashchange',()=>{if(location.hash==='#help')openGuide();});
 
-const requestedBook=new URLSearchParams(location.search).get('book');if(requestedBook&&books.some(b=>b.id===requestedBook))openBook(requestedBook);
+const requestedBook=new URLSearchParams(location.search).get('book');if(requestedBook&&books.some(b=>b.id===requestedBook))openBook(requestedBook);else if(requestedBook==='frog'&&typeof openFrog==='function')openFrog();

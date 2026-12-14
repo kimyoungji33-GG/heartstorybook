@@ -15,6 +15,7 @@
   const PUBLIC_IDS = new Set(['man', 'woman', 'girl', 'boy']);
   const pct = (v, total) => (v / total * 100) + '%';
   const SPOTS = layout.spots;
+  const CUSHION_NAMES = ['벽난로 앞 방석, 왼쪽', '벽난로 앞 방석, 오른쪽', '벽난로 앞 방석, 앞쪽'];
 
   const css = document.createElement('style');
   css.textContent = `
@@ -46,8 +47,9 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'firewatch-cushion' + (spot.flip ? ' is-flipped' : '');
-    button.dataset.homeAria = '벽난로 앞 방석';
-    button.setAttribute('aria-label', t('벽난로 앞 방석'));
+    // 12-13: 방석 세 개를 화면 낭독기에서도 구분할 수 있게 자리 이름을 붙여요.
+    button.dataset.homeAria = CUSHION_NAMES[index] || '벽난로 앞 방석';
+    button.setAttribute('aria-label', t(button.dataset.homeAria));
     layout.place(button, spot, index);
     const image = document.createElement('img');
     image.src = CUSHION;
@@ -146,7 +148,7 @@
   }, true);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') stand(); });
   document.addEventListener('hometextchange', () => {
-    cushions.forEach(button => button?.setAttribute('aria-label', t('벽난로 앞 방석')));
+    cushions.forEach(button => button?.setAttribute('aria-label', t(button.dataset.homeAria || '벽난로 앞 방석')));
   });
   window.roomFirewatch = { stand, get sitting() { return Boolean(sitting); } };
 })();
