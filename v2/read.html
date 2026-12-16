@@ -8,7 +8,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=sound2">
+<link rel="stylesheet" href="style.css?v=key3">
 </head>
 <body class="reading">
 <header class="top">
@@ -25,6 +25,17 @@
  <div class="dots" id="dots" aria-hidden="true"></div>
  <button class="next" id="next">다음 장 →</button>
 </nav>
+<dialog class="keyguide" id="keyguide" aria-labelledby="keyguide-title">
+ <form method="dialog"><button class="keyguide-close" aria-label="마음 열쇠 안내 닫기">×</button></form>
+ <h2 id="keyguide-title">마음 열쇠가 뭐예요?</h2>
+ <p><b>표정 열쇠</b> 눈·입·눈썹에 나타난 모습을 살펴봐요.</p>
+ <p><b>행동 열쇠</b> 손짓·몸짓과 무엇을 했는지 살펴봐요. 냄새를 맡거나 음식을 맛보는 모습도 행동이에요.</p>
+ <p><b>말 열쇠</b> 무슨 말을 했는지, 어떤 목소리로 말했는지 들어봐요.</p>
+ <p>동화에서는 모두 마음 열쇠라고 불러요. 종류를 맞히지 않아도 괜찮아요. 찾은 모습을 보고 그 사람의 이야기를 들어보세요.</p>
+ <p class="soft">마음을 꼭 맞히는 답은 아니에요. 다른 마음일 수도 있다는 틈을 남겨요.</p>
+ <div class="keyguide-go"><form method="dialog"><button class="keyguide-read">책 읽으러 가기</button></form>
+ <a class="keyguide-more" id="keyguide-more" href="../heart-keys.html">그림으로 함께 배워보기 →</a></div>
+</dialog>
 <script src="common.js"></script>
 <script src="books.js"></script>
 <script>
@@ -50,6 +61,7 @@
    const pg=view.pages[pageNo],last=pageNo===view.pages.length-1;
    const firstHint=!HSB.store.get('keyHint',false)&&pg.keys.length;
    p.innerHTML=`<div class="pic"><img src="${esc(pg.img)}" alt="${esc(pg.title)} 장면 그림">${pg.keys.map((k,i)=>`<button class="key" style="left:${+k.x}%;top:${+k.y}%" data-i="${i}" aria-pressed="false" aria-label="마음 열쇠 ${i+1}">${keyIcon}</button>`).join('')}<div class="keytext" id="keytext" role="status"></div></div>
+    ${pg.keys.length?'<button class="keyhelp" id="keyhelp" type="button">🔑 마음 열쇠가 뭐예요?</button>':''}
     ${firstHint?'<p class="hint" id="hint">그림 속 반짝이는 열쇠를 누르면, 보이는 모습이 한 줄로 열려요. 마음을 맞히지 않아도 괜찮아요.</p>':''}
     <p class="chap">${pageNo+1}장 · ${esc(view.narrator)}의 이야기${pageNo===0?' · '+esc(book.place):''}</p>
     <h2>${esc(pg.title)}</h2><p class="story">${esc(pg.text)}</p>${last?ending():''}`;
@@ -94,6 +106,10 @@
  });
  $('prev').onclick=()=>show(pageNo-1);
  $('next').onclick=()=>show(pageNo+1);
+ $('page').addEventListener('click',e=>{if(e.target.closest('#keyhelp')){const d=$('keyguide');d.showModal?d.showModal():d.setAttribute('open','');}});
+ $('keyguide').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
+ $('keyguide-more').href=HSB.site+'heart-keys.html';
+ $('keyguide').addEventListener('close',()=>HSB.store.set('keyGuideSeen',true));
  addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(pageNo+1);if(e.key==='ArrowLeft')show(pageNo-1);});
  let sx=null,sy=0;
  $('page').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
@@ -106,6 +122,7 @@
  addEventListener('hashchange',route);
  HSB.dock('shelf');
  route();
+ if(!HSB.store.get('keyGuideSeen',false)&&view.pages[0].keys.length){const d=$('keyguide');setTimeout(()=>{if(d.showModal)d.showModal();else d.setAttribute('open','');},350);}
 }
 </script>
 </body>
