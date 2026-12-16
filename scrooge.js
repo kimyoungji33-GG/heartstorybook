@@ -16,7 +16,7 @@ const tryPlay=a=>{try{const r=a.play();r?.catch?.(()=>{});}catch{}};
 const playMusic=name=>{if(!SOUND_READY||!name)return;if(muted){player?.pause();return;}const src=`./audio/story-sounds/scrooge/${name}.mp3`;if(player&&player.dataset.src===src){if(player.paused)tryPlay(player);return;}player?.pause();player=new Audio(src);player.dataset.src=src;player.loop=true;player.volume=.5;tryPlay(player);};
 
 /* 목소리 대사(영어): audio/story-sounds/scrooge/voice/ 의 mp3. 세 언어 모두 영어 목소리로 들려줘요. */
-const VOICE_READY=false;
+const VOICE_READY=true;
 const voices={office:['v01_scrooge_coal_costs_money'],caroler:['v02_scrooge_no_singing_here'],candle:['v09_scrooge_maybe_a_little'],photo:['v12_scrooge_thats_me','v13_scrooge_i_forgot_how'],drawer:['v14_scrooge_old_glasses'],ghost:['v15_ghost_past_ghost_past_glasses','v16_scrooge_lets_try'],present:['v17_ghost_present_ghost_present_hello','v52_ghost_present_share_with_love'],
  'humbug-0':['v04_scrooge_bah_humbug'],'humbug-1':['v19_scrooge_kind_words_nice'],'chestnut-0':['v29_chestnut_seller_hot_chestnuts'],'chestnut-1':['v30_scrooge_for_me_thank_you'],
  'house-1-out':['v20_scrooge_boy_annoys_me'],'house-1-get':['v21_scrooge_sings_for_sister'],'house-1-lit':['v22_scrooge_sing_at_my_party','v23_boy_boy_yes'],
