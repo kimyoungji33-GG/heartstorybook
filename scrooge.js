@@ -145,15 +145,16 @@ function bind(h){
     let t=0;die.classList.add('rolling');const spin=setInterval(()=>{die.textContent=1+Math.floor(Math.random()*6);if(++t>(reduce?1:9)){clearInterval(spin);die.classList.remove('rolling');die.textContent=num;hop(num,next);}},90);});}
   const next=stops.find(x=>!s.done.includes(x.go));if(h==='board'&&next&&s.pos>=next.at)showArrive(next);
 }
+let arriveTimer=null;
 function hop(steps,next){const token=root.querySelector('#token'),msg=root.querySelector('#board-msg');let left=steps;
   msg.textContent=w(`${steps}칸 앞으로!`,`${steps} steps forward!`,`¡${steps} pasos adelante!`);
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const stepOnce=()=>{if(left<=0){save();showArrive(next);return;}s.pos++;left--;const [x,y]=path[s.pos];token.style.left=x+'%';token.style.top=y+'%';token.classList.remove('jump');void token.offsetWidth;token.classList.add('jump');setTimeout(stepOnce,reduce?60:420);};
+  const stepOnce=()=>{if(left<=0){save();showArrive(next);const at=location.hash;arriveTimer=setTimeout(()=>{if(location.hash===at)location.hash=next.go;},reduce?400:2200);return;}s.pos++;left--;const [x,y]=path[s.pos];token.style.left=x+'%';token.style.top=y+'%';token.classList.remove('jump');void token.offsetWidth;token.classList.add('jump');setTimeout(stepOnce,reduce?60:420);};
   setTimeout(stepOnce,250);}
 function showArrive(next){const msg=root.querySelector('#board-msg'),nav=root.querySelector('#board-go'),roll=root.querySelector('#roll');if(!msg||!nav)return;if(roll)roll.disabled=true;
   if(next.house){msg.textContent=houses[next.house].arrive;nav.innerHTML=go(next.go,w('집 앞으로 가기 →','Go to the house →','Ir a la casa →'));}
   else{msg.textContent=w('깜짝 칸에 멈췄어요!','You landed on a surprise square!','¡Caíste en una casilla sorpresa!');nav.innerHTML=go(next.go,w('깜짝 칸 열기 →','Open the surprise →','Abrir la sorpresa →'));}
-  nav.hidden=false;root.querySelector('.house-mark.next')?.classList.add('arrived');nav.querySelector('a')?.focus({preventScroll:true});}
+  nav.hidden=false;root.querySelector('.house-mark.next')?.classList.add('arrived');nav.querySelector('a')?.focus({preventScroll:true});nav.scrollIntoView?.({block:'nearest',behavior:'smooth'});}
 
 window.addEventListener('hashchange',render);
 window.addEventListener('pagehide',()=>player?.pause());
