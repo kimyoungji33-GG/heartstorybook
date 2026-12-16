@@ -25,7 +25,7 @@
 
 /* 보드판 */
 .scrooge-game .board-layout,.scrooge-game .globe-done{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
-.scrooge-game .token{position:absolute;width:5.5%;height:auto;transform:translate(-50%,-88%);transition:left .38s ease,top .38s ease;filter:drop-shadow(0 4px 4px #0007);z-index:3;pointer-events:none}
+.scrooge-game .scene-wrap>img.token{position:absolute;display:block;width:5.5%;height:auto;aspect-ratio:auto;object-fit:contain;transform:translate(-50%,-88%);transition:left .38s ease,top .38s ease;filter:drop-shadow(0 4px 4px #0007);z-index:3;pointer-events:none}
 .scrooge-game .token.jump{animation:sc-jump .38s ease}
 @keyframes sc-jump{50%{transform:translate(-50%,-118%)}}
 .scrooge-game .house-mark{position:absolute;transform:translate(-50%,-50%);width:clamp(28px,4vw,44px);aspect-ratio:1;border-radius:50%;background:#2b2a3dcc;color:#fff;display:grid;place-items:center;font:bold clamp(14px,2vw,22px)/1 'Nunito',sans-serif;border:2px solid #fff8;line-height:1}
@@ -90,6 +90,15 @@
  .scrooge-game .hotspot{width:13%}
  .scrooge-game .choice{font-size:19px}
 }
+/* 누르면 한 번 움직이는 그림: 짝 그림이 2초 동안 나타났다가 2초 동안 사라져요 */
+.scrooge-game .scene-wrap.has-motion{cursor:pointer;overflow:hidden}
+.scrooge-game .scene-wrap .motion-b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.scrooge-game .scene-wrap.moving .scene-main{animation:sc-pair-zoom 4s ease-in-out;transform-origin:50% 45%}
+.scrooge-game .scene-wrap.moving .motion-b{animation:sc-pair 4s ease-in-out,sc-pair-zoom 4s ease-in-out;transform-origin:50% 45%}
+@keyframes sc-pair{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@keyframes sc-pair-zoom{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.scrooge-game .scene-wrap.has-motion .scene-main:focus-visible{outline:4px solid #ffd766;outline-offset:-4px}
+.scrooge-game .motion-hint{font-size:15px;opacity:.75;text-align:center;margin:0;padding:6px 0;line-height:1.4}
 @media(prefers-reduced-motion:reduce){.scrooge-game *{animation:none!important;transition:none!important}}
 .scrooge-game .game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .scrooge-game .sound-toggle{font:inherit;font-size:15px;padding:6px 14px;border:2px solid #e2d3bd;border-radius:999px;background:#fffaf1;color:var(--ink);cursor:pointer}
