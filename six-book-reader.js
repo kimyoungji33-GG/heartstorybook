@@ -7,7 +7,16 @@ document.body.dataset.audience=book.audience||'child';
 const root=document.getElementById('reader');
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const panelStyle=item=>{if(item.image)return '';if(item.crop){const c=item.crop;return `background-image:url('${item.atlas||book.atlas}');background-size:${10000/c.w}% ${10000/c.h}%;--picture-x:${(c.w===100?0:c.x*100/(100-c.w))}%;--picture-y:${(c.h===100?0:c.y*100/(100-c.h))}%;aspect-ratio:${item.aspect};`;}const cols=item.atlasCols||book.atlasCols||2,rows=item.atlasRows||book.atlasRows||4,p=item.panel||0;return `background-image:url('${item.atlas||book.atlas}');background-size:${cols*100}% ${rows*100}%;--picture-x:${p%cols*100/(cols-1)}%;--picture-y:${Math.floor(p/cols)*100/(rows-1)}%;${item.aspect?'aspect-ratio:'+item.aspect+';':''}`;};
-function spots(item){return item.clues.map((c,i)=>`<button class="spot spot-target" data-clue="${i}" style="--spot-x:${c.x}%;--spot-y:${c.y}%" tabindex="-1" aria-hidden="true" aria-label="${escapeText(c.kind)}를 살펴보기" aria-pressed="false"></button><button class="spot spot-badge" data-clue="${i}" data-placement="${c.labelPosition||'right'}" style="--spot-x:${c.x}%;--spot-y:${c.y}%" aria-label="${escapeText(c.kind)}를 살펴보기" aria-pressed="false"><span aria-hidden="true">🔑</span></button>`).join('');}
+function clueButtonLabel(clue,index){
+  const language=window.heartLanguage();
+  const vertical=clue.y<33?0:clue.y>66?2:1;
+  const horizontal=clue.x<33?0:clue.x>66?2:1;
+  const n=index+1;
+  if(language==='en')return 'Heart clue '+n+': '+['upper left','upper center','upper right','middle left','center','middle right','lower left','lower center','lower right'][vertical*3+horizontal];
+  if(language==='es')return 'Pista del corazón '+n+': '+['arriba a la izquierda','arriba en el centro','arriba a la derecha','en el centro a la izquierda','en el centro','en el centro a la derecha','abajo a la izquierda','abajo en el centro','abajo a la derecha'][vertical*3+horizontal];
+  return '마음 열쇠 '+n+'번: '+['왼쪽 위','가운데 위','오른쪽 위','왼쪽 가운데','가운데','오른쪽 가운데','왼쪽 아래','가운데 아래','오른쪽 아래'][vertical*3+horizontal];
+}
+function spots(item){return item.clues.map((c,i)=>`<button class="spot spot-target" data-clue="${i}" style="--spot-x:${c.x}%;--spot-y:${c.y}%" tabindex="-1" aria-hidden="true" aria-label="${escapeText(clueButtonLabel(c,i))}" aria-pressed="false"></button><button class="spot spot-badge" data-clue="${i}" data-placement="${c.labelPosition||'right'}" style="--spot-x:${c.x}%;--spot-y:${c.y}%" aria-label="${escapeText(clueButtonLabel(c,i))}" aria-pressed="false"><span aria-hidden="true">🔑</span></button>`).join('');}
 function characterLabel(name){const c=book.characters?.find(v=>v.name===name);return name+(c?.age?' ('+c.age+'살)':'');}
 function pointOfViewLabel(name){const l=window.heartLanguage();const age=/ \((\d+)살\)$/.exec(name),base=name.replace(/ \((\d+)살\)$/,'');return l==='en'?base+"’s point of view"+(age?' · '+age[1]+' years old':''):l==='es'?'Desde el punto de vista '+(/^El /.test(base)?'del '+base.slice(3):'de '+base.replace(/^(La|Los|Las) /,m=>m.toLowerCase()))+(age?' · '+age[1]+' años':''):name+'의 마음으로';}
 function pictureLabel(item){const name=item.viewpoint||item.role;const l=window.heartLanguage();return book.title+' · '+(name?(l==='en'?name+"’s view":l==='es'?'Desde el punto de vista '+(/^El /.test(name)?'del '+name.slice(3):'de '+name.replace(/^(La|Los|Las) /,m=>m.toLowerCase())):name+'의 자리')+' · ':'')+(item.title||'');}
