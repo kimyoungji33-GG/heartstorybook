@@ -14,7 +14,7 @@
     <option value="es" lang="es">Español</option>
   </select>
 </label>
-<main class="wrap"><h1 id="entrance-title">마음동화책방</h1><p class="sub" id="entrance-subtitle">서로의 마음을 천천히 만나는 곳</p><nav class="choices"><a class="btn primary" id="enter" href="livingroom/room/">거실로 들어가기</a><a class="btn" id="enter-library" href="previous-home.html">도서관 가기</a><button class="btn" id="enter-experience" type="button" disabled>체험관 가기 · 준비 중</button></nav></main><div class="fade" id="fade"></div><script>
+<main class="wrap"><h1 id="entrance-title">마음동화책방</h1><p class="sub" id="entrance-subtitle">서로의 마음을 천천히 만나는 곳</p><nav class="choices"><a class="btn primary" id="enter" href="livingroom/room/">거실로 들어가기</a><a class="btn" id="enter-library" href="v2/index.html">도서관 가기</a><button class="btn" id="enter-experience" type="button" disabled>체험관 가기 · 준비 중</button></nav></main><div class="fade" id="fade"></div><script>
 const entranceText = {
   ko: ['언어', '마음동화책방', '서로의 마음을 천천히 만나는 곳', '거실로 들어가기', '도서관 가기', '체험관 가기 · 준비 중'],
   en: ['Language', 'The Heart Storybook Library', 'A place to get to know each other at our own pace', 'Enter the living room', 'Visit the library', 'Activities · Coming soon'],
@@ -35,7 +35,8 @@ function showEntranceLanguage(lang) {
   roomLink.href = 'livingroom/room/?lang=' + lang;
   const libraryLink = document.getElementById('enter-library');
   libraryLink.textContent = library;
-  libraryLink.href = 'previous-home.html?lang=' + lang;
+  // 12-16: 한국어로 도서관에 들어가면 새 도서관(v2)이 열려요. 새 도서관은 아직 한국어만 있어서, 영어·스페인어는 이전 도서관(previous-home.html)으로 가요.
+  libraryLink.href = lang === 'ko' ? 'v2/index.html' : 'previous-home.html?lang=' + lang;
   document.getElementById('enter-experience').textContent = experience;
 }
 // 12-11: 도서관 책 안의 '어린이 동화로', '어른 이야기로' 같은 링크가 예전 주소(index.html#children)로 와요. 그러면 도서관 그 칸으로 바로 보내요.
