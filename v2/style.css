@@ -154,3 +154,4 @@ body.reading{padding-bottom:calc(var(--bar) + var(--safe) + 80px)}
 .keyguide-go{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:6px}
 .keyguide-go form{margin:0}
 .keyguide-read{min-height:44px;padding:10px 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:500 16px/1 var(--body);cursor:pointer}
+a.book{text-decoration:none;color:inherit}
