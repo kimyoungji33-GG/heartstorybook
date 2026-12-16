@@ -66,7 +66,9 @@ const houses={
 const guessChoices=[w('맞아요','Yes, he’s right','Sí, tiene razón'),w('아닐 것 같아요','I don’t think so','Creo que no'),w('잘 모르겠어요','I’m not sure','No estoy seguro')];
 
 const frame=(title,body,extra='')=>`<section class="story-sound-reader scrooge-game ${extra}"><div class="game-top"><a class="back-link" href="${shelf}">← ${w('이야기 책장으로','Back to the story shelf','Volver a la estantería')}</a>${SOUND_READY?`<button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="${!muted}">${muted?w('소리 켜기','Sound on','Activar sonido'):w('소리 끄기','Sound off','Apagar sonido')}</button>`:''}${hasVoice(curKey)&&!muted?`<button type="button" class="sound-toggle voice-again" id="voice-again">${w('▶ 대사 다시 듣기','▶ Hear it again','▶ Escuchar otra vez')}</button>`:''}</div><h1 tabindex="-1">${title}</h1>${body}</section>`;
-const fig=(name,alt,inner='')=>`<figure class="story-scene scrooge-scene"><div class="scene-wrap"><img src="${img(name)}" alt="${alt}">${inner}</div></figure>`;
+// PPT처럼 '누르면 한 번 움직이는 그림': 짝 그림(b)이 있는 장면만. 계속 반복하지 않아요.
+const MOTION=new Set(['office','caroler','candle','ghost-past','chestnut','h3-lit','party']);
+const fig=(name,alt,inner='')=>{const m=MOTION.has(name);return `<figure class="story-scene scrooge-scene"><div class="scene-wrap${m?' has-motion':''}"><img class="scene-main" src="${img(name)}" alt="${alt}"${m?` role="button" tabindex="0" aria-label="${alt}. ${w('누르면 그림이 움직여요','Tap to make the picture move','Toca para mover la imagen')}"`:''}>${m?`<img class="motion-b" src="${img(`motion/${name}-b`)}" alt="" aria-hidden="true">`:''}${inner}</div>${m?`<figcaption class="motion-hint">${w('그림을 눌러 보세요','Tap the picture','Toca la imagen')}</figcaption>`:''}</figure>`;};
 const go=(hash,label,primary=true)=>`<a class="${primary?'primary':''}" href="#${hash}">${label}</a>`;
 const actions=(...a)=>`<nav class="sound-actions">${a.join('')}</nav>`;
 const say=t=>`<p class="sound-prompt">${t}</p>`;
@@ -121,6 +123,7 @@ function bind(h){
     save();render();}));
   root.querySelectorAll('.hotspot[data-go]').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.go;if(g==='drawer'&&s.keys.length<2){const k=root.querySelector('.key-count');k?.classList.remove('shake');void k?.offsetWidth;k?.classList.add('shake');return;}location.hash=g;}));
   root.querySelector('#sound-toggle')?.addEventListener('click',()=>{muted=!muted;try{sessionStorage.setItem('scrooge-mute',muted?'1':'0');}catch{}if(muted){player?.pause();stopVoice();}voiceKey=null;render();root.querySelector('#sound-toggle')?.focus();});
+  root.querySelectorAll('.scene-wrap.has-motion').forEach(wrap=>{const go=e=>{if(e.target.closest('button,a,.hotspot,.token'))return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault?.();wrap.classList.remove('moving');void wrap.offsetWidth;wrap.classList.add('moving');};wrap.addEventListener('click',go);wrap.querySelector('.scene-main')?.addEventListener('keydown',go);wrap.addEventListener('animationend',e=>{if(e.target.classList.contains('motion-b'))wrap.classList.remove('moving');});});
   root.querySelector('#voice-again')?.addEventListener('click',()=>{voiceKey=null;speak(curKey);});
   root.querySelector('#restart')?.addEventListener('click',()=>{s=fresh();save();location.hash='office';});
   let m=h.match(/^house-([123])-(look|gift)$/);
@@ -142,15 +145,16 @@ function bind(h){
     let t=0;die.classList.add('rolling');const spin=setInterval(()=>{die.textContent=1+Math.floor(Math.random()*6);if(++t>(reduce?1:9)){clearInterval(spin);die.classList.remove('rolling');die.textContent=num;hop(num,next);}},90);});}
   const next=stops.find(x=>!s.done.includes(x.go));if(h==='board'&&next&&s.pos>=next.at)showArrive(next);
 }
+let arriveTimer=null;
 function hop(steps,next){const token=root.querySelector('#token'),msg=root.querySelector('#board-msg');let left=steps;
   msg.textContent=w(`${steps}칸 앞으로!`,`${steps} steps forward!`,`¡${steps} pasos adelante!`);
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const stepOnce=()=>{if(left<=0){save();showArrive(next);return;}s.pos++;left--;const [x,y]=path[s.pos];token.style.left=x+'%';token.style.top=y+'%';token.classList.remove('jump');void token.offsetWidth;token.classList.add('jump');setTimeout(stepOnce,reduce?60:420);};
+  const stepOnce=()=>{if(left<=0){save();showArrive(next);const at=location.hash;arriveTimer=setTimeout(()=>{if(location.hash===at)location.hash=next.go;},reduce?400:2200);return;}s.pos++;left--;const [x,y]=path[s.pos];token.style.left=x+'%';token.style.top=y+'%';token.classList.remove('jump');void token.offsetWidth;token.classList.add('jump');setTimeout(stepOnce,reduce?60:420);};
   setTimeout(stepOnce,250);}
 function showArrive(next){const msg=root.querySelector('#board-msg'),nav=root.querySelector('#board-go'),roll=root.querySelector('#roll');if(!msg||!nav)return;if(roll)roll.disabled=true;
   if(next.house){msg.textContent=houses[next.house].arrive;nav.innerHTML=go(next.go,w('집 앞으로 가기 →','Go to the house →','Ir a la casa →'));}
   else{msg.textContent=w('깜짝 칸에 멈췄어요!','You landed on a surprise square!','¡Caíste en una casilla sorpresa!');nav.innerHTML=go(next.go,w('깜짝 칸 열기 →','Open the surprise →','Abrir la sorpresa →'));}
-  nav.hidden=false;root.querySelector('.house-mark.next')?.classList.add('arrived');nav.querySelector('a')?.focus({preventScroll:true});}
+  nav.hidden=false;root.querySelector('.house-mark.next')?.classList.add('arrived');nav.querySelector('a')?.focus({preventScroll:true});nav.scrollIntoView?.({block:'nearest',behavior:'smooth'});}
 
 window.addEventListener('hashchange',render);
 window.addEventListener('pagehide',()=>player?.pause());

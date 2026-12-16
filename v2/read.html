@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>마음동화책방 · 책 읽기</title>
+<meta name="claude:search" content="마음동화책방의 모든 책이 함께 쓰는 읽기 화면이에요. 위에는 수채화 그림과 반짝이는 마음 열쇠, 아래에는 또렷한 글씨의 본문이 있고, 마지막 장에서 다 읽었어요 도장을 받고 다른 사람의 마음으로 다시 읽거나 마음 건네보기를 고를 수 있어요.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="reading">
+<header class="top">
+ <a class="back" href="index.html#adult-shelf">← 책장</a>
+ <div class="booktitle" id="booktitle">책 읽기</div>
+ <button class="tool" id="size" aria-label="글자 크기 바꾸기">가<small>가</small></button>
+ <button class="tool" id="sound" aria-pressed="false" aria-label="책장 넘기는 소리">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16.5 9a4 4 0 0 1 0 6"/><path id="mute" d="m16 9 5 6m0-6-5 6"/></svg>
+ </button>
+</header>
+<main class="page" id="page" aria-live="polite"></main>
+<nav class="turn" aria-label="책장 넘기기">
+ <button id="prev">← 앞 장</button>
+ <div class="dots" id="dots" aria-hidden="true"></div>
+ <button class="next" id="next">다음 장 →</button>
+</nav>
+<script src="common.js"></script>
+<script src="books.js"></script>
+<script>
+{
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const $=id=>document.getElementById(id);
+ const keyIcon='<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>';
+ const sizes=[17,18.5,20.5];
+ let size=HSB.store.get('size',1),sound=HSB.store.get('sound',false);
+ let book,viewId,view,pageNo=0;
+
+ function route(){
+  const [id,v]=(decodeURIComponent(location.hash.slice(1))||'station').split('-');
+  book=HSB_BOOKS[id]||HSB_BOOKS.station;viewId=(v&&book.views[v])?v:'main';view=book.views[viewId];
+  $('booktitle').textContent=book.title;document.querySelector('.back').setAttribute('href','index.html#'+(book.shelf||'adult-shelf'));document.title=book.title+' · 마음동화책방';
+  $('dots').innerHTML=view.pages.map(()=>'<i></i>').join('');
+  show(0,false);
+ }
+ function show(n,animate=true){
+  const p=$('page');
+  const draw=()=>{
+   pageNo=Math.max(0,Math.min(view.pages.length-1,n));
+   const pg=view.pages[pageNo],last=pageNo===view.pages.length-1;
+   const firstHint=!HSB.store.get('keyHint',false)&&pg.keys.length;
+   p.innerHTML=`<div class="pic"><img src="${esc(pg.img)}" alt="${esc(pg.title)} 장면 그림">${pg.keys.map((k,i)=>`<button class="key" style="left:${+k.x}%;top:${+k.y}%" data-i="${i}" aria-pressed="false" aria-label="마음 열쇠 ${i+1}">${keyIcon}</button>`).join('')}<div class="keytext" id="keytext" role="status"></div></div>
+    ${firstHint?'<p class="hint" id="hint">그림 속 반짝이는 열쇠를 누르면, 보이는 모습이 한 줄로 열려요. 마음을 맞히지 않아도 괜찮아요.</p>':''}
+    <p class="chap">${pageNo+1}장 · ${esc(view.narrator)}의 이야기${pageNo===0?' · '+esc(book.place):''}</p>
+    <h2>${esc(pg.title)}</h2><p class="story">${esc(pg.text)}</p>${last?ending():''}`;
+   document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===pageNo));
+   $('prev').disabled=pageNo===0;$('next').disabled=last;
+   $('next').textContent=last?'마지막 장':'다음 장 →';
+   if(last)stamp();
+  };
+  if(!animate){draw();return;}
+  if(sound)HSB.rustle();
+  p.classList.add('leave');
+  setTimeout(()=>{draw();scrollTo({top:0});p.classList.remove('leave');p.classList.add('enter');requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('enter')));},230);
+ }
+ function ending(){
+  const others=Object.keys(book.views).filter(k=>k!==viewId);
+  const again=others.map(k=>{const o=book.views[k];const h=book.id+(k==='main'?'':'-'+k);
+   return `<a class="choice" href="read.html#${esc(h)}" data-again><strong>${esc(o.narrator)}의 자리에서 다시 읽기</strong><span>같은 하루를 ${esc(o.narrator)}의 마음으로 처음부터 만나요.</span></a>`;}).join('');
+  return `<section class="ending" id="ending" aria-label="다 읽었어요">
+   <span class="seal">${HSB.sealSvg(HSB.today())}</span>
+   <p class="note">${esc(book.note)}</p>
+   <h3>이제 무엇을 해 볼까요?</h3>
+   ${again}
+   <a class="choice" href="${esc(HSB.site+book.sharing)}"><strong>마음 건네보기</strong><span>이야기 속 인물이 되어 내 마음을 전해 봐요.</span></a>
+   <a class="choice quiet" href="index.html#${esc(book.shelf||'adult-shelf')}">책장으로 돌아가기</a>
+  </section>`;
+ }
+ function stamp(){
+  const read=HSB.store.get('read',{});read[book.id]=read[book.id]||{};read[book.id][viewId]=HSB.today();HSB.store.set('read',read);
+  setTimeout(()=>$('ending')?.classList.add('stamped'),350);
+ }
+ $('page').addEventListener('click',e=>{
+  const k=e.target.closest('.key');
+  if(k){
+   const box=$('keytext'),on=k.getAttribute('aria-pressed')==='true';
+   document.querySelectorAll('.key').forEach(x=>x.setAttribute('aria-pressed','false'));
+   if(on){box.classList.remove('show');return;}
+   k.setAttribute('aria-pressed','true');box.textContent=view.pages[pageNo].keys[+k.dataset.i].text;box.classList.add('show');
+   HSB.store.set('keyHint',true);$('hint')?.remove();
+   return;
+  }
+  if(e.target.closest('.pic')){$('keytext')?.classList.remove('show');document.querySelectorAll('.key').forEach(x=>x.setAttribute('aria-pressed','false'));}
+ });
+ $('prev').onclick=()=>show(pageNo-1);
+ $('next').onclick=()=>show(pageNo+1);
+ addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(pageNo+1);if(e.key==='ArrowLeft')show(pageNo-1);});
+ let sx=null,sy=0;
+ $('page').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ $('page').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)show(pageNo+(dx<0?1:-1));},{passive:true});
+ const applySize=()=>document.documentElement.style.setProperty('--fs',sizes[size]+'px');
+ $('size').onclick=()=>{size=(size+1)%sizes.length;HSB.store.set('size',size);applySize();HSB.toast(['작은 글씨로 바꿨어요','보통 글씨로 바꿨어요','큰 글씨로 바꿨어요'][size]);};
+ const applySound=()=>{$('sound').setAttribute('aria-pressed',sound);$('wave').style.display=sound?'':'none';$('mute').style.display=sound?'none':'';};
+ $('sound').onclick=()=>{sound=!sound;HSB.store.set('sound',sound);applySound();if(sound)HSB.rustle();HSB.toast(sound?'책장 넘기는 소리를 켰어요':'책장 넘기는 소리를 껐어요');};
+ applySize();applySound();
+ addEventListener('hashchange',route);
+ HSB.dock('shelf');
+ route();
+}
+</script>
+</body>
+</html>
