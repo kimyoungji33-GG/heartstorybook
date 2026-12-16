@@ -5,8 +5,9 @@
   // ===== 설정: 여기만 고치면 돼요 =====
   const PUBLIC = !roomSettings.testing; // Local test mode only.
   const URLS = {
-    sameDay: 'https://kimyoungji33-gg.github.io/heartstorybook/previous-home.html#same-day', // '같은 하루, 다른 마음' 페이지 주소로 바꾸세요
-    whatIf: 'https://kimyoungji33-gg.github.io/heartstorybook/previous-home.html#tales',      // '만약 이랬다면 어땠을까' 페이지 주소(없으면 비워 두면 버튼이 안 보여요)
+    // 12-16: 한국어는 새 도서관(v2) 할머니 방으로, 영어·스페인어는 아직 이전 도서관으로 가요.
+    sameDay: () => document.documentElement.lang === 'ko' ? 'https://kimyoungji33-gg.github.io/heartstorybook/v2/index.html#same-day' : 'https://kimyoungji33-gg.github.io/heartstorybook/previous-home.html#same-day',
+    whatIf: () => document.documentElement.lang === 'ko' ? 'https://kimyoungji33-gg.github.io/heartstorybook/v2/index.html#what-if' : 'https://kimyoungji33-gg.github.io/heartstorybook/previous-home.html#tales',
     heartVoice: 'https://kimyoungji33-gg.github.io/heartstorybook/perspective-games.html' // '마음의 소리' 페이지 주소로 바꾸세요
   };
   // x, y = 발 위치(그림 가로세로의 %), w = 가로 크기(%)
@@ -242,7 +243,7 @@
   }
   function link(label, url) {
     const a = document.createElement('a');
-    a.className = 'fam-btn'; a.textContent = text(label); a.href = localizedLink(url);
+    a.className = 'fam-btn'; a.textContent = text(label); a.href = localizedLink(typeof url === 'function' ? url() : url);
     // 12-13: 새 창이 쌓이지 않게 같은 창에서 열어요.
     return a;
   }
