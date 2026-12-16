@@ -126,3 +126,15 @@ body.reading{padding-bottom:calc(var(--bar) + var(--safe) + 80px)}
 .pager .pg{min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;font:16px var(--ui);color:var(--soft);cursor:pointer}
 .pager .pg.on{background:#fffaf0;color:var(--ink);box-shadow:0 0 0 1px #e2cba3}
 .pager .pg:disabled{opacity:.3;cursor:default}
+
+/* 첫 화면: 할머니·할아버지가 함께 있는 한 장의 대문 그림, 왼쪽 반·오른쪽 반이 각각 문 */
+.gate{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0;border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 8px 20px rgba(80,50,20,.12)}
+.gate a{display:grid;gap:3px;padding:0 0 12px;text-decoration:none;color:var(--ink);transition:background .2s}
+.gate a+a{box-shadow:inset 1px 0 0 var(--line)}
+.gate .half{display:block;aspect-ratio:700/933;background:url('img/gate-together.webp') 0 0/200% 100% no-repeat;transition:filter .2s}
+.gate .half.right{background-position:100% 0}
+.gate strong{padding:8px 8px 0;font:400 21px/1.2 var(--title)}
+.gate small{padding:0 8px;font-size:13px;color:var(--soft)}
+.gate a:hover,.gate a:focus-visible{background:#fbf3e4}
+.gate a:hover .half,.gate a:focus-visible .half{filter:brightness(1.05) saturate(1.05)}
+.gate-hint{margin:10px 0 0;font-size:14px;color:var(--soft)}

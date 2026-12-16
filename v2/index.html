@@ -16,10 +16,11 @@
  <p class="kicker">마음을 읽는 작은 도서관</p>
  <h1>마음동화책방</h1>
  <p class="welcome">여기서는, 마음도 쉬어가요.</p>
- <nav class="rooms" aria-label="두 갈래 길">
-  <a href="#same-day"><span class="door" style="background-image:url('img/door-sameday.webp')"></span><strong>같은 하루, 다른 마음</strong><small>할머니가 읽어 주는 이야기</small></a>
-  <a href="#heart-sound"><span class="door" style="background-image:url('img/door-sound.webp')"></span><strong>마음의 소리</strong><small>할아버지와 듣는 소리</small></a>
+ <nav class="gate" aria-label="두 갈래 대문">
+  <a href="#same-day"><span class="half left" role="img" aria-label="할머니가 아이들에게 그림책을 읽어 주는 그림"></span><strong>같은 하루, 다른 마음</strong><small>할머니가 읽어 주는 이야기</small></a>
+  <a href="#heart-sound"><span class="half right" role="img" aria-label="할아버지가 라디오 곁에서 아이들과 소리를 듣는 그림"></span><strong>마음의 소리</strong><small>할아버지와 듣는 소리</small></a>
  </nav>
+ <p class="gate-hint">할머니나 할아버지 쪽을 눌러 들어가요</p>
 </header>
 
 <section class="room" id="same-day" aria-labelledby="same-day-title" hidden>
@@ -115,7 +116,7 @@
  HSB.dock('shelf');
  const opening=document.querySelector('.opening');
  const done=()=>opening.classList.add('gone');
- const img=new Image();img.onload=img.onerror=()=>setTimeout(done,500);img.src='img/door-sameday.webp';
+ const img=new Image();img.onload=img.onerror=()=>setTimeout(done,500);img.src='img/gate-together.webp';
  setTimeout(done,2200);
  addEventListener('pageshow',()=>{done();document.querySelectorAll('.book.pop').forEach(b=>b.classList.remove('pop'));});
 }
