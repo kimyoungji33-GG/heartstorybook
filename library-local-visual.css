@@ -48,3 +48,8 @@
 
 /* User-approved hand-drawn bakery tone entrance. */
 .entry:not(.same-day-entry) .gate-art{background-image:url("./images/library-bakery-tone92.png")}
+
+/* 12-16: 이용안내 창 - 제목과 단추만 손글씨, 아래 간격 넓히기 */
+body #welcome-guide .guide-eyebrow{font-family:"Noto Sans KR","Malgun Gothic",sans-serif!important;font-size:13px;letter-spacing:0}
+body #welcome-guide .guide-details{margin-bottom:22px}
+body #welcome-guide .guide-start{font-size:22px;padding:13px;margin-top:6px}

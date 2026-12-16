@@ -2,6 +2,8 @@
 window.StorySoundRows = [
  ['할아버지와 아이들이 따뜻한 방에서 라디오 음악을 함께 듣고 있어요.','A grandfather and children listen to radio music together in a warm room.','Un abuelo y unos niños escuchan música de la radio juntos en una habitación acogedora.'],
  ['소리로 떠올리는 풍경','Scenes imagined through sound','Paisajes que imaginamos con sonidos'],
+ ['← 소리로 떠올리는 풍경으로','← Back to sound scenes','← Volver a los paisajes sonoros'],
+ ['소리로 떠올리는 풍경으로','Back to sound scenes','Volver a los paisajes sonoros'],
  ['이야기 속 소리 탐험','Explore sounds in a story','Explora los sonidos de un cuento'],
  ['오늘은 어떤 소리를 만나볼까요?','Which sounds would you like to explore today?','¿Qué sonidos te gustaría explorar hoy?'],
  ['소리만 듣고 풍경을 떠올리거나, 이야기 속 장면을 살펴보세요.','Imagine a scene from a sound, or explore sounds within a story.','Imagina un paisaje al escuchar un sonido o explora los sonidos de un cuento.'],

@@ -30,6 +30,6 @@
   }
   window.heartNarration={stop,mount};
   const slot=document.getElementById('narration-slot');
-  if(slot)mount(slot,{book:slot.dataset.book,view:slot.dataset.listenView,page:Number(slot.dataset.listenPage),showPending:document.body.dataset.audience==='adult'});
+  if(slot)mount(slot,{book:slot.dataset.book,view:slot.dataset.listenView,page:Number(slot.dataset.listenPage),showPending:slot.dataset.pending==='1'||document.body.dataset.audience==='adult'});
   window.addEventListener('pagehide',stop);
 })();

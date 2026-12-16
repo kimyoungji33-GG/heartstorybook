@@ -109,7 +109,16 @@
     }
   }
 
+  // 12-16: 다른 방문자에게는 그냥 등불. 빠르게 세 번 눌러야 로그인 창이 떠요(이미 들어와 있으면 한 번에).
+  let doorTaps = 0, doorTapTimer = 0;
   door.addEventListener('click', () => {
+    const signedIn = Boolean(pair && pair.isOn && pair.isOn());
+    if (!signedIn) {
+      doorTaps += 1;
+      clearTimeout(doorTapTimer);
+      if (doorTaps < 3) { doorTapTimer = setTimeout(() => { doorTaps = 0; }, 1500); return; }
+      doorTaps = 0;
+    }
     message.textContent = '';
     showSignedIn(Boolean(pair && pair.isOn && pair.isOn()));
     dialog.showModal();
