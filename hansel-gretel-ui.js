@@ -4,6 +4,8 @@ window.HanselUIRows = [
  ['마음동화책방','Heart Storybook Library','Biblioteca de cuentos del corazón'],
  ['책방 입구로 돌아가기','Return to the library entrance','Volver a la entrada de la biblioteca'],
  ['책방 입구로','Library entrance','Entrada de la biblioteca'],
+ ['처음으로 돌아가기','Return to the library entrance','Volver a la entrada de la biblioteca'],
+ ['처음으로','Library entrance','Entrada de la biblioteca'],
  ['책방 입구','Library entrance','Entrada de la biblioteca'],
  ['책 목록','Book menu','Menú de libros'],['닫기','Close','Cerrar'],['언어','Language','Idioma'],
  ['청개구리의 무거운 마음','Little Frog’s Heavy Heart','El corazón pesado de la ranita'],

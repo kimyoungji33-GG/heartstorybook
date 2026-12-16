@@ -1,1 +1,1 @@
-(()=>{const r=document.getElementById('nature-app')||document.getElementById('plant-app');if(r)r.innerHTML='<a class="back" href="./index.html">← 책방 입구로</a><div class="heading"><h1>자연에도 마음이 있어요</h1><h2>준비 중입니다</h2><p>새로운 이야기를 천천히 준비하고 있어요.</p></div>';})();
+(()=>{const r=document.getElementById('nature-app')||document.getElementById('plant-app');if(r)r.innerHTML='<a class="back" href="./index.html">← 처음으로</a><div class="heading"><h1>자연에도 마음이 있어요</h1><h2>준비 중입니다</h2><p>새로운 이야기를 천천히 준비하고 있어요.</p></div>';})();
