@@ -8,7 +8,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=sound5">
+<link rel="stylesheet" href="style.css?v=taste6">
 </head>
 <body>
 <div class="opening" aria-hidden="true"><span>책방 문을 열고 있어요</span></div>
@@ -44,6 +44,7 @@
   <div class="shelf two" id="tales"></div>
   <p class="later">이 두 책은 지금은 원래 책방의 읽기 화면으로 열려요.</p>
  </div>
+ <a class="taste-card" id="taste-keys" href="#"><small>맛보기</small><strong>마음 열쇠 알아보기</strong><span>표정, 행동, 말 열쇠로 마음을 살펴봐요</span><i aria-hidden="true">→</i></a>
 </section>
 
 
@@ -62,7 +63,7 @@
   <p class="sub">소리에 귀를 기울이고, 동물과 식물의 마음을 상상해요.</p>
   <div class="shelf" id="listen-books"></div>
  </div>
- <p class="taste"><a id="taste-landscape" href="#">맛보기 · 소리로 떠올리는 풍경 →</a></p>
+ <a class="taste-card" id="taste-landscape" href="#"><small>맛보기</small><strong>소리로 떠올리는 풍경</strong><span>눈을 감고 들으며 어떤 풍경인지 떠올려 봐요</span><i aria-hidden="true">→</i></a>
 </section>
 
 <script src="common.js"></script>
@@ -125,7 +126,7 @@
   ['거인 나무와 떠나는 시간 여행','첫 번째 이야기 · 나무','general-sherman.html?v=2','img/covers/s-sherman.webp','72% center']
  ].map(soundCard).join('');
  pager(stories,'이야기 속 소리 탐험');pager(listens,'소리로 헤아리는 마음');
- document.getElementById('taste-landscape').href=live('perspective-games.html?lang=ko');
+ document.getElementById('taste-landscape').href=live('perspective-games.html?lang=ko');document.getElementById('taste-keys').href=live('heart-keys.html');
  const rooms={'same-day':'same-day','child-shelf':'same-day','child-room':'same-day','adult-shelf':'same-day','shelf-room':'same-day','what-if':'same-day','tale-shelf':'same-day','heart-sound':'heart-sound','story-sound':'heart-sound','story-sound-shelf':'heart-sound','listening':'heart-sound','listening-shelf':'heart-sound'};
  const hello=document.querySelector('.hello');
  function show(){const h=decodeURIComponent(location.hash.slice(1));const r=rooms[h];
