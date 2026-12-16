@@ -8,7 +8,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=gate1">
+<link rel="stylesheet" href="style.css?v=sound2">
 </head>
 <body>
 <div class="opening" aria-hidden="true"><span>책방 문을 열고 있어요</span></div>
@@ -52,7 +52,10 @@
  <img class="room-art" src="img/door-sound.webp" width="1400" height="933" alt="할아버지와 아이들이 따뜻한 방에서 라디오 음악을 함께 듣는 그림">
  <h2 id="heart-sound-title">마음의 소리</h2>
  <p class="intro">오늘은 어떤 소리를 만나볼까요?</p>
- <div class="sounds" id="sounds"></div>
+ <div class="wall" id="sound-room">
+  <p class="sub">마음이 가는 그림을 누르면 바로 열려요</p>
+  <div class="shelf" id="sounds"></div>
+ </div>
 </section>
 
 <script src="common.js"></script>
@@ -102,12 +105,14 @@
   go(cur);
  }
  pager(kids,'아이 마음 책장');pager(shelf,'어른 마음 책장');pager(document.getElementById('tales'),'전래동화');
- document.getElementById('sounds').innerHTML=[
-  ['이야기 속 소리 탐험','장면을 보고 소리를 들으며 새로운 단서를 발견해요.','story-sounds.html','img/pick-storysound.webp'],
-  ['소리로 헤아리는 마음','동물과 식물 곁에서 듣고, 다른 마음을 상상해요.','listening-hearts.html?v=3','img/pick-listening.webp'],
-  ['소리로 떠올리는 풍경','소리를 듣고 각자의 기억과 풍경을 상상해요.','perspective-games.html?lang=ko']
- ].map(([t,d,p,img])=>`<a class="sound${img?' pic-card':''}" href="${esc(live(p))}">${img?`<span class="thumb" style="background-image:url('${esc(img)}')"></span>`:''}<strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('');
- const rooms={'same-day':'same-day','child-shelf':'same-day','child-room':'same-day','adult-shelf':'same-day','shelf-room':'same-day','what-if':'same-day','tale-shelf':'same-day','heart-sound':'heart-sound','sounds':'heart-sound'};
+ const sounds=document.getElementById('sounds');
+ sounds.innerHTML=[
+  ['이야기 속 소리 탐험','장면 속 소리로 단서 찾기','story-sounds.html','img/pick-storysound.webp','center'],
+  ['소리로 헤아리는 마음','동물과 식물의 마음 듣기','listening-hearts.html?v=3','img/pick-listening.webp','center'],
+  ['소리로 떠올리는 풍경','소리로 기억과 풍경 그리기','perspective-games.html?lang=ko','img/pick-landscape.webp','38% center']
+ ].map(([t,d,p,img,pos])=>`<a class="book" href="${esc(live(p))}"><span class="cover" style="background-image:url('${esc(img)}');background-position:${pos}"></span><span class="name">${esc(t)}</span><span class="place">${esc(d)}</span></a>`).join('');
+ pager(sounds,'마음의 소리');
+ const rooms={'same-day':'same-day','child-shelf':'same-day','child-room':'same-day','adult-shelf':'same-day','shelf-room':'same-day','what-if':'same-day','tale-shelf':'same-day','heart-sound':'heart-sound','sounds':'heart-sound','sound-room':'heart-sound'};
  const hello=document.querySelector('.hello');
  function show(){const h=decodeURIComponent(location.hash.slice(1));const r=rooms[h];
   hello.hidden=!!r;document.querySelectorAll('section.room').forEach(sec=>sec.hidden=(sec.id!==r));
