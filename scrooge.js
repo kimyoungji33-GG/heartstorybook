@@ -5,7 +5,7 @@ const w=(ko,en,es)=>({ko,en,es}[lang]);document.documentElement.lang=lang;
 const img=n=>`./images/story-sounds/scrooge/${n}.webp`;
 const shelf=`./story-sounds.html?lang=${lang}#shelf`;
 const root=document.getElementById('scrooge-app');
-const KEY='scrooge-game-v1';
+const KEY='scrooge-game-v2';
 
 /* 소리: audio/story-sounds/scrooge/ 의 배경음악 mp3 10곡. 파일이 없으면 조용히 넘어가요. */
 const SOUND_READY=true;
@@ -39,8 +39,10 @@ const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(s));}catch{}};
 const warm=()=>[1,2,3].filter(n=>s.houses[n].lit).length;
 
 /* 보드판 위 돌길 자리(그림 기준 %) */
-const path=[[24.5,52],[33,54.5],[40.5,58],[46.5,67],[49,75],[58,79],[69,81],[75,78],[89,60],[82,42]];
-const stops=[{at:2,go:'house-1-out',house:1},{at:5,go:'humbug'},{at:7,go:'house-2-out',house:2},{at:8,go:'chestnut'},{at:9,go:'house-3-out',house:3}];
+// 보드판 그림의 디딤돌 하나하나가 한 칸이에요. 둘째 집 다음에는 큰길(9~13)로 저절로 돌아와요.
+const path=[[24.5,51.6],[33,54.6],[40.6,57.6],[49.4,59.8],[49.2,67.1],[49,75],[58,78.9],[68.4,80.9],[75.2,77.8],[68.4,80.9],[58,78.9],[49,75],[49.2,67.1],[49.4,59.8],[53.5,53.1],[60,47],[66.2,43.5],[74.6,42],[81.9,42]];
+const BACK_TO=13;
+const stops=[{at:2,go:'house-1-out',house:1},{at:5,go:'humbug'},{at:8,go:'house-2-out',house:2},{at:15,go:'chestnut'},{at:18,go:'house-3-out',house:3}];
 const houseSpot={1:[25,68],2:[80,64],3:[82,22]};
 
 const houses={
@@ -97,7 +99,7 @@ function render(){
     const stones=stops.map(st=>`<span class="stop-mark${st.house?'':' surprise'}" style="left:${path[st.at][0]}%;top:${path[st.at][1]}%"></span>`).join('');
     root.innerHTML=frame(w('주사위를 굴려요','Roll the dice','Lanza el dado'),`<div class="board-layout">${fig('board',w('눈 덮인 마을 보드판','A snowy town game board','Un tablero de un pueblo nevado'),`${stones}${marks}<img class="token" id="token" src="${img('token')}" alt="${w('스크루지 말','Scrooge game piece','Ficha de Scrooge')}" style="left:${x}%;top:${y}%">`)}${heart()}</div>${next?`<div class="dice-area"><div class="die" id="die" aria-live="polite">?</div><button type="button" class="roll primary" id="roll">${w('주사위 굴리기','Roll the dice','Lanzar el dado')}</button></div><p class="listen-status" id="board-msg" role="status">${s.pos===0?w('출발! 반짝이는 돌이 들를 곳이에요.','Let’s go! The glowing stones are places to stop.','¡Vamos! Las piedras brillantes son paradas.'):w('다음 집을 향해 주사위를 굴려요.','Roll toward the next house.','Lanza hacia la siguiente casa.')}</p><nav class="sound-actions" id="board-go" hidden></nav>`:actions(go('globe',w('스노볼 완성하기 →','Finish the snow globe →','Completar la bola de nieve →')))}`,'board-screen');}
   else if(h==='humbug'){playMusic(music.humbug);const p=s.humbug;root.innerHTML=frame(w('깜짝 칸: 심술 칸!','Surprise square: Bah Humbug!','Casilla sorpresa: ¡Bah, tonterías!'),`${fig(p===null?'humbug':'humbug-smile',p===null?w('스크루지가 찡그리며 “흥, 쓸데없어!”라고 말하는 장면','Scrooge frowning and saying “Bah! Humbug!”','Scrooge frunciendo el ceño y diciendo “¡Bah! ¡Tonterías!”'):w('따뜻한 말에 미소 짓는 사람들','People smiling at kind words','Gente sonriendo con palabras amables'))}${say(p===null?w('앗, 스크루지가 또 “흥, 쓸데없어!”라고 말했어요.\n어떤 따뜻한 말로 바꿔 줄까요?','Oops! Scrooge said “Bah! Humbug!” again.\nWhich kind words should we say instead?','¡Uy! Scrooge dijo otra vez “¡Bah! ¡Tonterías!”.\n¿Qué palabras amables decimos en su lugar?'):w('따뜻한 말이 눈송이처럼 퍼졌어요.\n함께 소리 내어 말해 볼까요?','The kind words spread like snowflakes.\nShall we say them out loud together?','Las palabras amables se esparcen como copos de nieve.\n¿Las decimos juntos en voz alta?'))}${choices('humbug',[w('메리 크리스마스!','Merry Christmas!','¡Feliz Navidad!'),w('좋은 하루 보내세요!','Have a nice day!','¡Que tengas un buen día!'),w('고마워요!','Thank you!','¡Gracias!')],p)}${p!==null?actions(go('board',w('보드판으로 돌아가기 →','Back to the board →','Volver al tablero →'))):''}`);}
-  else if(h==='chestnut'){if(s.pos<8){location.hash='board';return;}playMusic(music.chestnut);const p=s.chestnut??null;root.innerHTML=frame(w('깜짝 칸: 군밤 칸!','Surprise square: Hot chestnuts!','Casilla sorpresa: ¡Castañas calientes!'),`${fig('chestnut',w('눈 내리는 거리에서 군밤 장수가 따끈한 군밤을 들고 웃는 장면','A chestnut seller smiling with hot chestnuts on a snowy street','Un vendedor de castañas sonriendo con castañas calientes en una calle nevada'))}${say(p===null?w('군밤 장수 아저씨가 외쳐요.\n“따끈한 군밤이요! 좀 드셔 보세요, 손님!”\n스크루지는 뭐라고 대답할까요?','The chestnut seller calls out,\n“Hot chestnuts! Have some, sir!”\nWhat will Scrooge say?','El vendedor de castañas grita:\n“¡Castañas calientes! ¡Pruebe unas, señor!”\n¿Qué dirá Scrooge?'):w('“나한테? ...고맙네.”\n스크루지가 쑥스럽게 웃었어요.\n누군가 먼저 건넨 따뜻함이 마음을 녹여요.','“For me? ...Thank you.”\nScrooge smiled shyly.\nWarmth that someone shares first can melt a cold heart.','“¿Para mí? ...Gracias.”\nScrooge sonrió con timidez.\nEl cariño que alguien comparte primero derrite un corazón frío.'))}${choices('chestnut',[w('나한테? ...고맙네.','For me? ...Thank you.','¿Para mí? ...Gracias.'),w('고마워요, 아저씨!','Thank you, kind sir!','¡Gracias, señor!'),w('같이 나눠 먹어요!','Let’s share them!','¡Compartámoslas!')],p)}${p!==null?actions(go('board',w('보드판으로 돌아가기 →','Back to the board →','Volver al tablero →'))):''}`);}
+  else if(h==='chestnut'){if(s.pos<15){location.hash='board';return;}playMusic(music.chestnut);const p=s.chestnut??null;root.innerHTML=frame(w('깜짝 칸: 군밤 칸!','Surprise square: Hot chestnuts!','Casilla sorpresa: ¡Castañas calientes!'),`${fig('chestnut',w('눈 내리는 거리에서 군밤 장수가 따끈한 군밤을 들고 웃는 장면','A chestnut seller smiling with hot chestnuts on a snowy street','Un vendedor de castañas sonriendo con castañas calientes en una calle nevada'))}${say(p===null?w('군밤 장수 아저씨가 외쳐요.\n“따끈한 군밤이요! 좀 드셔 보세요, 손님!”\n스크루지는 뭐라고 대답할까요?','The chestnut seller calls out,\n“Hot chestnuts! Have some, sir!”\nWhat will Scrooge say?','El vendedor de castañas grita:\n“¡Castañas calientes! ¡Pruebe unas, señor!”\n¿Qué dirá Scrooge?'):w('“나한테? ...고맙네.”\n스크루지가 쑥스럽게 웃었어요.\n누군가 먼저 건넨 따뜻함이 마음을 녹여요.','“For me? ...Thank you.”\nScrooge smiled shyly.\nWarmth that someone shares first can melt a cold heart.','“¿Para mí? ...Gracias.”\nScrooge sonrió con timidez.\nEl cariño que alguien comparte primero derrite un corazón frío.'))}${choices('chestnut',[w('나한테? ...고맙네.','For me? ...Thank you.','¿Para mí? ...Gracias.'),w('고마워요, 아저씨!','Thank you, kind sir!','¡Gracias, señor!'),w('같이 나눠 먹어요!','Let’s share them!','¡Compartámoslas!')],p)}${p!==null?actions(go('board',w('보드판으로 돌아가기 →','Back to the board →','Volver al tablero →'))):''}`);}
   else if((m=h.match(/^house-([123])-(out|look|gift|lit)$/))){const n=+m[1],part=m[2],H=houses[n],st=s.houses[n];
     if(!s.done.includes(`house-${n}-out`)&&s.pos<stops.find(x=>x.house===n).at){location.hash='board';return;}
     playMusic(music[part]);
@@ -143,14 +145,23 @@ function bind(h){
     if(s.pos>=next.at){showArrive(next);return;}
     roll.disabled=true;const die=root.querySelector('#die'),num=next.at-s.pos,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
     let t=0;die.classList.add('rolling');const spin=setInterval(()=>{die.textContent=1+Math.floor(Math.random()*6);if(++t>(reduce?1:9)){clearInterval(spin);die.classList.remove('rolling');die.textContent=num;hop(num,next);}},90);});}
-  const next=stops.find(x=>!s.done.includes(x.go));if(h==='board'&&next&&s.pos>=next.at)showArrive(next);
+  const next=stops.find(x=>!s.done.includes(x.go));
+  if(h==='board'&&next&&next.go==='chestnut'&&s.pos<BACK_TO)walkBack();
+  else if(h==='board'&&next&&s.pos>=next.at)showArrive(next);
 }
 let arriveTimer=null;
 function hop(steps,next){const token=root.querySelector('#token'),msg=root.querySelector('#board-msg');let left=steps;
   msg.textContent=w(`${steps}칸 앞으로!`,`${steps} steps forward!`,`¡${steps} pasos adelante!`);
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const stepOnce=()=>{if(left<=0){save();showArrive(next);const at=location.hash;arriveTimer=setTimeout(()=>{if(location.hash===at)location.hash=next.go;},reduce?400:2200);return;}s.pos++;left--;const [x,y]=path[s.pos];token.style.left=x+'%';token.style.top=y+'%';token.classList.remove('jump');void token.offsetWidth;token.classList.add('jump');setTimeout(stepOnce,reduce?60:420);};
+  const stepOnce=()=>{if(left<=0){save();showArrive(next);const at=location.hash;arriveTimer=setTimeout(()=>{if(location.hash===at)location.hash=next.go;},reduce?400:2200);return;}s.pos++;left--;const [x,y]=path[s.pos];token.style.left=x+'%';token.style.top=y+'%';stepBadge(steps-left);token.classList.remove('jump');void token.offsetWidth;token.classList.add('jump');setTimeout(stepOnce,reduce?60:420);};
   setTimeout(stepOnce,250);}
+function stepBadge(k){const wrap=root.querySelector('.board-layout .scene-wrap');if(!wrap)return;const [x,y]=path[s.pos];const b=document.createElement('span');b.className='step-count';b.textContent=k;b.style.left=(x+3.6)+'%';b.style.top=(y-7)+'%';wrap.appendChild(b);setTimeout(()=>b.remove(),1400);}
+function walkBack(){const token=root.querySelector('#token'),msg=root.querySelector('#board-msg'),roll=root.querySelector('#roll');if(!token)return;if(roll)roll.disabled=true;
+  if(msg)msg.textContent=w('스크루지가 큰길로 돌아가요.','Scrooge walks back to the main street.','Scrooge vuelve a la calle principal.');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const stepOnce=()=>{if(s.pos>=BACK_TO){save();if(roll)roll.disabled=false;if(msg)msg.textContent=w('큰길로 돌아왔어요. 다음 집을 향해 주사위를 굴려요.','Back on the main street. Roll toward the next house.','De vuelta en la calle principal. Lanza hacia la siguiente casa.');return;}
+    s.pos++;const [x,y]=path[s.pos];token.style.left=x+'%';token.style.top=y+'%';setTimeout(stepOnce,reduce?40:260);};
+  setTimeout(stepOnce,400);}
 function showArrive(next){const msg=root.querySelector('#board-msg'),nav=root.querySelector('#board-go'),roll=root.querySelector('#roll');if(!msg||!nav)return;if(roll)roll.disabled=true;
   if(next.house){msg.textContent=houses[next.house].arrive;nav.innerHTML=go(next.go,w('집 앞으로 가기 →','Go to the house →','Ir a la casa →'));}
   else{msg.textContent=w('깜짝 칸에 멈췄어요!','You landed on a surprise square!','¡Caíste en una casilla sorpresa!');nav.innerHTML=go(next.go,w('깜짝 칸 열기 →','Open the surprise →','Abrir la sorpresa →'));}
