@@ -472,7 +472,20 @@ html[lang="es"] .top h1 { font-size: clamp(13px, 4cqi, 36px); }
   }
 }
 @media not ((orientation: portrait) and (max-width: 650px)) { .room-pan-hint { display: none; } }
+/* 12-16: 세로 휴대폰에서 거실 아래가 크게 비었어요. 머리줄과 아래 단추 사이 높이를 거실이 모두 쓰게 키워요.
+   안내 문구는 거실 그림 아래쪽 위에 겹쳐 보여서, 문구가 사라져도 거실 크기가 바뀌지 않아요. */
+@supports (height: 1cqh) {
+  @media (orientation: portrait) and (max-width: 650px) {
+    html[lang] .experience, .experience { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+    html[lang] .experience:not(:has(.room-pan-hint)), .experience:not(:has(.room-pan-hint)) { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .room-pan { container-type: size; height: 100%; }
+    .room-pan > .room { height: max(260px, 100cqh); width: calc(max(260px, 100cqh) * 1.7768); }
+    .room-pan-hint { position: relative; z-index: 40; margin: -44px auto 14px; }
+  }
+}
 /* 12-14: 앉아 있으면 방석 이름표가 다리를 가리지 않게 숨겨요. */
 .room.is-resting .chair-target span { opacity: 0; }
 /* 12-14: 누른 물건의 이름표는 마우스가 떠날 때까지 숨겨요(감·군고구마 이름표가 오래 남거나 걷는 아바타에 잘리지 않게). */
 .room .furniture-target.is-label-quiet span { opacity: 0; }
+/* 12-16: 걷거나 앉아 있는 동안 아바타 고르기 단추는 흐리게만 */
+.visitors.is-resting button { opacity: .42; cursor: default; }

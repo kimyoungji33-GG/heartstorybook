@@ -538,7 +538,11 @@ function showState() {
   windowBird.update(sitting);
   stand.hidden = !sitting;
   element('home-story-open').hidden = !sitting || !bookshelf?.hasBook();
-  visitors.hidden = mode !== 'idle';
+  // 12-16: 걷거나 앉아 있을 때도 단추줄은 그 자리에 두고, 흐리게 해서 눌리지 않게만 해요(줄이 들썩이지 않게).
+  const resting = mode !== 'idle';
+  visitors.hidden = false;
+  visitors.inert = resting;
+  visitors.classList.toggle('is-resting', resting);
   for (const seat of Object.values(seats)) {
     const button = element(seat.button);
     const selected = sitting && activeSeat === seat;
