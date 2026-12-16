@@ -22,11 +22,23 @@
       const r = stage.getBoundingClientRect();
       button.style.bottom = Math.max(8, innerHeight - r.bottom + 18) + 'px';
     },
+    // 12-16: 쪽지도 방 그림 안쪽 아래에 놓아요. 아래 아바타 고르기 줄과 일어나기 단추를 덮지 않게요.
+    placePanel: panel => {
+      const r = stage.getBoundingClientRect();
+      panel.style.bottom = Math.max(8, innerHeight - r.bottom + 14) + 'px';
+    },
   });
   new MutationObserver(() => {
     // 불멍에서 일어나면 쓰던 쪽지도 닫아요(날아가는 중에는 그대로)
     if (!document.body.classList.contains('is-firewatching') && !api.busy) api.closePanel();
     api.refresh();
   }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', () => {
+    const panel = document.querySelector('.sl-panel');
+    if (panel && !panel.hidden) {
+      const r = stage.getBoundingClientRect();
+      panel.style.bottom = Math.max(8, innerHeight - r.bottom + 14) + 'px';
+    }
+  });
   window.roomStarlight = api;
 })();

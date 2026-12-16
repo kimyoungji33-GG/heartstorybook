@@ -664,6 +664,7 @@
         ? (o.sharedSky ? t('글은 이 컴퓨터에만 · 다른 사람에겐 별빛만 보여요') : t('이 컴퓨터에만 남아요 · 나만 볼 수 있어요'))
         : t('두 분만 서로 읽을 수 있게 남아요');
       panel.hidden = false;
+      if (o.placePanel) o.placePanel(panel); // 12-16: 거실은 쪽지를 방 그림 안에 놓아요(아래 단추를 가리지 않게)
       panel.classList.remove('fold', 'unfold'); void panel.offsetWidth; panel.classList.add('unfold');
       refreshOpen();
       line.focus();
