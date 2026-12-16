@@ -278,7 +278,7 @@
   clip-path: url("#weather-glass-panes");
 }
 .weather-window[data-weather="cloudy"] { background: #68727d38; }
-.weather-window[data-weather="rainy"] { background: #23374d50; }
+.weather-window[data-weather="rainy"] { background: #23374d80; } /* 12-16: 비를 더 잘 보이게 (원래 #23374d50) */
 .weather-window[data-weather="snowy"] { background: #edf3f455; }
 .weather-window::after {
   content: "";
@@ -288,8 +288,9 @@
 }
 .weather-window[data-weather="rainy"]::after {
   background:
-    repeating-linear-gradient(111deg, transparent 0 14px, #e2ebf283 15px, transparent 16px 23px);
-  mask-image: repeating-linear-gradient(8deg, transparent 0 11px, #000 12px 21px, transparent 23px 31px);
+    repeating-linear-gradient(111deg, transparent 0 11px, #eef4f8d9 12px 13.5px, transparent 14.5px 19px),
+    repeating-linear-gradient(104deg, transparent 0 17px, #dfe9f0a6 18px 19px, transparent 20px 29px);
+  mask-image: repeating-linear-gradient(8deg, transparent 0 7px, #000 8px 24px, transparent 26px 31px);
   animation: window-precipitation .8s linear infinite;
 }
 .weather-window[data-weather="snowy"]::after {
