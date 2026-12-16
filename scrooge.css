@@ -25,7 +25,7 @@
 
 /* 보드판 */
 .scrooge-game .board-layout,.scrooge-game .globe-done{display:grid;grid-template-columns:1fr 200px;gap:16px;align-items:start}
-.scrooge-game .token{position:absolute;width:9%;height:auto;transform:translate(-50%,-88%);transition:left .38s ease,top .38s ease;filter:drop-shadow(0 4px 4px #0007);z-index:3;pointer-events:none}
+.scrooge-game .token{position:absolute;width:5.5%;height:auto;transform:translate(-50%,-88%);transition:left .38s ease,top .38s ease;filter:drop-shadow(0 4px 4px #0007);z-index:3;pointer-events:none}
 .scrooge-game .token.jump{animation:sc-jump .38s ease}
 @keyframes sc-jump{50%{transform:translate(-50%,-118%)}}
 .scrooge-game .house-mark{position:absolute;transform:translate(-50%,-50%);width:clamp(28px,4vw,44px);aspect-ratio:1;border-radius:50%;background:#2b2a3dcc;color:#fff;display:grid;place-items:center;font:bold clamp(14px,2vw,22px)/1 'Nunito',sans-serif;border:2px solid #fff8;line-height:1}
@@ -94,3 +94,6 @@
 .scrooge-game .game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .scrooge-game .sound-toggle{font:inherit;font-size:15px;padding:6px 14px;border:2px solid #e2d3bd;border-radius:999px;background:#fffaf1;color:var(--ink);cursor:pointer}
 .scrooge-game .sound-toggle[aria-pressed="false"]{background:#f3ece0;color:#7a6a58}
+.scrooge-game .clue-card .clue-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.scrooge-game .clue-card button.ghost{background:#fffaf1;color:#7e3b34;border:2px solid #7e3b34}
+.scrooge-game .voice-again{margin-left:8px}
