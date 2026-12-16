@@ -7,11 +7,13 @@ const shelf=`./story-sounds.html?lang=${lang}#shelf`;
 const root=document.getElementById('scrooge-app');
 const KEY='scrooge-game-v1';
 
-/* 소리: 파일이 준비되면 SOUND_READY를 true로 바꾸고 audio/story-sounds/scrooge/ 에 mp3를 넣으면 돼요. */
-const SOUND_READY=false;
+/* 소리: audio/story-sounds/scrooge/ 의 배경음악 mp3 10곡. 파일이 없으면 조용히 넘어가요. */
+const SOUND_READY=true;
+let muted=false;try{muted=sessionStorage.getItem('scrooge-mute')==='1';}catch{}
 const music={start:'01_cover',office:'M02_montage_wind',caroler:'08_caroler',room:'M03_room_clock',candle:'M03_room_clock',photo:'M03_room_clock',drawer:'M03_room_clock',ghost:'04_ghost_past',present:'05_board_town',board:'05_board_town',humbug:'05_board_town',chestnut:'05_board_town',out:'06_house_before',look:'06_house_before',gift:'07_house_after',lit:'07_house_after',globe:'09_party',party:'09_party',end:'35_our_world'};
 let player=null;
-const playMusic=name=>{if(!SOUND_READY||!name)return;const src=`./audio/story-sounds/scrooge/${name}.mp3`;if(player&&player.dataset.src===src)return;player?.pause();player=new Audio(src);player.dataset.src=src;player.loop=true;player.volume=.5;player.play().catch(()=>{});};
+const tryPlay=a=>{try{const r=a.play();r?.catch?.(()=>{});}catch{}};
+const playMusic=name=>{if(!SOUND_READY||!name)return;if(muted){player?.pause();return;}const src=`./audio/story-sounds/scrooge/${name}.mp3`;if(player&&player.dataset.src===src){if(player.paused)tryPlay(player);return;}player?.pause();player=new Audio(src);player.dataset.src=src;player.loop=true;player.volume=.5;tryPlay(player);};
 
 const fresh=()=>({first:null,keys:[],candle:null,photo:null,pos:0,done:[],humbug:null,chestnut:null,houses:{1:{guess:null,found:[],item:null,lit:false},2:{guess:null,found:[],item:null,lit:false},3:{guess:null,found:[],item:null,lit:false,say:false}},fav:null});
 let s;try{s=JSON.parse(sessionStorage.getItem(KEY))||fresh();}catch{s=fresh();}
@@ -45,7 +47,7 @@ const houses={
 };
 const guessChoices=[w('맞아요','Yes, he’s right','Sí, tiene razón'),w('아닐 것 같아요','I don’t think so','Creo que no'),w('잘 모르겠어요','I’m not sure','No estoy seguro')];
 
-const frame=(title,body,extra='')=>`<section class="story-sound-reader scrooge-game ${extra}"><a class="back-link" href="${shelf}">← ${w('이야기 책장으로','Back to the story shelf','Volver a la estantería')}</a><h1 tabindex="-1">${title}</h1>${body}</section>`;
+const frame=(title,body,extra='')=>`<section class="story-sound-reader scrooge-game ${extra}"><div class="game-top"><a class="back-link" href="${shelf}">← ${w('이야기 책장으로','Back to the story shelf','Volver a la estantería')}</a>${SOUND_READY?`<button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="${!muted}">${muted?w('음악 켜기','Music on','Activar música'):w('음악 끄기','Music off','Apagar música')}</button>`:''}</div><h1 tabindex="-1">${title}</h1>${body}</section>`;
 const fig=(name,alt,inner='')=>`<figure class="story-scene scrooge-scene"><div class="scene-wrap"><img src="${img(name)}" alt="${alt}">${inner}</div></figure>`;
 const go=(hash,label,primary=true)=>`<a class="${primary?'primary':''}" href="#${hash}">${label}</a>`;
 const actions=(...a)=>`<nav class="sound-actions">${a.join('')}</nav>`;
@@ -100,6 +102,7 @@ function bind(h){
     if(id==='first')s.first=i;else if(id==='candle'||id==='photo'){s[id]=i;if(!s.keys.includes(id))s.keys.push(id);}else if(id==='humbug')s.humbug=i;else if(id==='chestnut')s.chestnut=i;else if(id==='fav')s.fav=i;else if(id.startsWith('guess-'))s.houses[id.slice(6)].guess=i;
     save();render();}));
   root.querySelectorAll('.hotspot[data-go]').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.go;if(g==='drawer'&&s.keys.length<2){const k=root.querySelector('.key-count');k?.classList.remove('shake');void k?.offsetWidth;k?.classList.add('shake');return;}location.hash=g;}));
+  root.querySelector('#sound-toggle')?.addEventListener('click',()=>{muted=!muted;try{sessionStorage.setItem('scrooge-mute',muted?'1':'0');}catch{}if(muted)player?.pause();render();root.querySelector('#sound-toggle')?.focus();});
   root.querySelector('#restart')?.addEventListener('click',()=>{s=fresh();save();location.hash='office';});
   let m=h.match(/^house-([123])-(look|gift)$/);
   if(m){const n=+m[1],st=s.houses[n],H=houses[n];

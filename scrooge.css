@@ -91,3 +91,6 @@
  .scrooge-game .choice{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){.scrooge-game *{animation:none!important;transition:none!important}}
+.scrooge-game .game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.scrooge-game .sound-toggle{font:inherit;font-size:15px;padding:6px 14px;border:2px solid #e2d3bd;border-radius:999px;background:#fffaf1;color:var(--ink);cursor:pointer}
+.scrooge-game .sound-toggle[aria-pressed="false"]{background:#f3ece0;color:#7a6a58}
