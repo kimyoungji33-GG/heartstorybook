@@ -7,37 +7,37 @@
 <meta name="claude:search" content="마음동화책방의 모든 책이 함께 쓰는 읽기 화면이에요. 위에는 수채화 그림과 반짝이는 마음 열쇠, 아래에는 또렷한 글씨의 본문이 있고, 마지막 장에서 다 읽었어요 도장을 받고 다른 사람의 마음으로 다시 읽거나 마음 건네보기를 고를 수 있어요.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=taste6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&family=Nunito:wght@400;600&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css?v=20261223-tr">
 </head>
 <body class="reading">
 <header class="top">
- <a class="back" href="index.html#child-shelf">← 책장</a>
- <div class="booktitle" id="booktitle">책 읽기</div>
- <button class="tool" id="size" aria-label="글자 크기 바꾸기">가<small>가</small></button>
- <button class="tool" id="sound" aria-pressed="false" aria-label="책장 넘기는 소리">
+ <a class="back" href="index.html#child-shelf" data-t="backShelf">← 책장</a>
+ <div class="booktitle" id="booktitle" data-t="readTitle">책 읽기</div>
+ <button class="tool" id="size" aria-label="글자 크기 바꾸기" data-t-aria="sizeLabel">가<small>가</small></button>
+ <button class="tool" id="sound" aria-pressed="false" aria-label="책장 넘기는 소리" data-t-aria="soundLabel">
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wave" d="M16.5 9a4 4 0 0 1 0 6"/><path id="mute" d="m16 9 5 6m0-6-5 6"/></svg>
  </button>
 </header>
 <main class="page" id="page" aria-live="polite"></main>
-<nav class="turn" aria-label="책장 넘기기">
- <button id="prev">← 앞 장</button>
+<nav class="turn" aria-label="책장 넘기기" data-t-aria="turnLabel">
+ <button id="prev" data-t="prevPage">← 앞 장</button>
  <div class="dots" id="dots" aria-hidden="true"></div>
- <button class="next" id="next">다음 장 →</button>
+ <button class="next" id="next" data-t="nextPage">다음 장 →</button>
 </nav>
 <dialog class="keyguide" id="keyguide" aria-labelledby="keyguide-title">
- <form method="dialog"><button class="keyguide-close" aria-label="마음 열쇠 안내 닫기">×</button></form>
- <h2 id="keyguide-title">마음 열쇠가 뭐예요?</h2>
- <p><b>표정 열쇠</b> 눈·입·눈썹에 나타난 모습을 살펴봐요.</p>
- <p><b>행동 열쇠</b> 손짓·몸짓과 무엇을 했는지 살펴봐요. 냄새를 맡거나 음식을 맛보는 모습도 행동이에요.</p>
- <p><b>말 열쇠</b> 무슨 말을 했는지, 어떤 목소리로 말했는지 들어봐요.</p>
- <p>동화에서는 모두 마음 열쇠라고 불러요. 종류를 맞히지 않아도 괜찮아요. 찾은 모습을 보고 그 사람의 이야기를 들어보세요.</p>
- <p class="soft">마음을 꼭 맞히는 답은 아니에요. 다른 마음일 수도 있다는 틈을 남겨요.</p>
- <div class="keyguide-go"><form method="dialog"><button class="keyguide-read">책 읽으러 가기</button></form>
- <a class="keyguide-more" id="keyguide-more" href="../heart-keys.html">그림으로 함께 배워보기 →</a></div>
+ <form method="dialog"><button class="keyguide-close" aria-label="마음 열쇠 안내 닫기" data-t-aria="guideClose">×</button></form>
+ <h2 id="keyguide-title" data-t="guideTitle">마음 열쇠가 뭐예요?</h2>
+ <p><b data-t="guideFaceKey">표정 열쇠</b> <span data-t="guideFace">눈·입·눈썹에 나타난 모습을 살펴봐요.</span></p>
+ <p><b data-t="guideActionKey">행동 열쇠</b> <span data-t="guideAction">손짓·몸짓과 무엇을 했는지 살펴봐요. 냄새를 맡거나 음식을 맛보는 모습도 행동이에요.</span></p>
+ <p><b data-t="guideWordsKey">말 열쇠</b> <span data-t="guideWords">무슨 말을 했는지, 어떤 목소리로 말했는지 들어봐요.</span></p>
+ <p data-t="guideAll">동화에서는 모두 마음 열쇠라고 불러요. 종류를 맞히지 않아도 괜찮아요. 찾은 모습을 보고 그 사람의 이야기를 들어보세요.</p>
+ <p class="soft" data-t="guideSoft">마음을 꼭 맞히는 답은 아니에요. 다른 마음일 수도 있다는 틈을 남겨요.</p>
+ <div class="keyguide-go"><form method="dialog"><button class="keyguide-read" data-t="guideRead">책 읽으러 가기</button></form>
+ <a class="keyguide-more" id="keyguide-more" href="../heart-keys.html" data-t="guideMore">그림으로 함께 배워보기 →</a></div>
 </dialog>
-<script src="common.js"></script>
-<script src="books.js"></script>
+<script src="common.js?v=20261223-tr"></script>
+<script src="books.js?v=20261223-tr"></script>
 <script>
 {
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -46,11 +46,17 @@
  const sizes=[17,18.5,20.5];
  let size=HSB.store.get('size',1),sound=HSB.store.get('sound',false);
  let book,viewId,view,pageNo=0;
+ const t=HSB.t,L=HSB.lang;
+ HSB.apply();
+ if(L!=='ko')$('size').innerHTML='A<small>A</small>';
+ HSB.picker(document.querySelector('.top'),{compact:true});
+ // 다른 사람 이름이 문장 가운데 들어갈 때(영어·스페인어는 'the baker', 'la panadera'처럼 작은 글자로 시작해요)
+ const who=v=>(L==='ko'?v.narrator:(v.inline||v.narrator));
 
  function route(){
   const [id,v]=(decodeURIComponent(location.hash.slice(1))||'errand').split('-');
   book=HSB_BOOKS[id];if(!book||book.shelf==='adult-shelf')book=HSB_BOOKS.errand;viewId=(v&&book.views[v])?v:'main';view=book.views[viewId];
-  $('booktitle').textContent=book.title;document.querySelector('.back').setAttribute('href','index.html#'+(book.shelf||'adult-shelf'));document.title=book.title+' · 마음동화책방';
+  $('booktitle').textContent=book.title;document.querySelector('.back').setAttribute('href',HSB.link('index.html#'+(book.shelf||'adult-shelf')));document.title=book.title+' · '+t('siteName');
   $('dots').innerHTML=view.pages.map(()=>'<i></i>').join('');
   show(0,false);
  }
@@ -60,14 +66,14 @@
    pageNo=Math.max(0,Math.min(view.pages.length-1,n));
    const pg=view.pages[pageNo],last=pageNo===view.pages.length-1;
    const firstHint=!HSB.store.get('keyHint',false)&&pg.keys.length;
-   p.innerHTML=`<div class="pic"><img src="${esc(pg.img)}" alt="${esc(pg.title)} 장면 그림">${pg.keys.map((k,i)=>`<button class="key" style="left:${+k.x}%;top:${+k.y}%" data-i="${i}" aria-pressed="false" aria-label="마음 열쇠 ${i+1}">${keyIcon}</button>`).join('')}<div class="keytext" id="keytext" role="status"></div></div>
-    ${pg.keys.length?'<button class="keyhelp" id="keyhelp" type="button">🔑 마음 열쇠가 뭐예요?</button>':''}
-    ${firstHint?'<p class="hint" id="hint">그림 속 반짝이는 열쇠를 누르면, 보이는 모습이 한 줄로 열려요. 마음을 맞히지 않아도 괜찮아요.</p>':''}
-    <p class="chap">${pageNo+1}장 · ${esc(view.narrator)}의 이야기${pageNo===0?' · '+esc(book.place):''}</p>
+   p.innerHTML=`<div class="pic"><img src="${esc(pg.img)}" alt="${esc(t('picAlt',{t:pg.title}))}">${pg.keys.map((k,i)=>`<button class="key" style="left:${+k.x}%;top:${+k.y}%" data-i="${i}" aria-pressed="false" aria-label="${esc(t('keyLabel',{n:i+1}))}">${keyIcon}</button>`).join('')}<div class="keytext" id="keytext" role="status"></div></div>
+    ${pg.keys.length?`<button class="keyhelp" id="keyhelp" type="button">${esc(t('keyHelp'))}</button>`:''}
+    ${firstHint?`<p class="hint" id="hint">${esc(t('keyHint'))}</p>`:''}
+    <p class="chap">${esc(t('chap',{n:pageNo+1,who:who(view)}))}${pageNo===0?' · '+esc(book.place):''}</p>
     <h2>${esc(pg.title)}</h2><p class="story">${esc(pg.text)}</p>${last?ending():''}`;
    document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===pageNo));
    $('prev').disabled=pageNo===0;$('next').disabled=last;
-   $('next').textContent=last?'마지막 장':'다음 장 →';
+   $('next').textContent=last?t('lastPage'):t('nextPage');
    if(last)stamp();
   };
   if(!animate){draw();return;}
@@ -78,14 +84,14 @@
  function ending(){
   const others=Object.keys(book.views).filter(k=>k!==viewId);
   const again=others.map(k=>{const o=book.views[k];const h=book.id+(k==='main'?'':'-'+k);
-   return `<a class="choice" href="read.html#${esc(h)}" data-again><strong>${esc(o.narrator)}의 자리에서 다시 읽기</strong><span>같은 하루를 ${esc(o.narrator)}의 마음으로 처음부터 만나요.</span></a>`;}).join('');
-  return `<section class="ending" id="ending" aria-label="다 읽었어요">
+   return `<a class="choice" href="${esc(HSB.link('read.html#'+h))}" data-again><strong>${esc(t('againTitle',{who:who(o)}))}</strong><span>${esc(t('againSub',{who:who(o)}))}</span></a>`;}).join('');
+  return `<section class="ending" id="ending" aria-label="${esc(t('endLabel'))}">
    <span class="seal">${HSB.sealSvg(HSB.today())}</span>
    <p class="note">${esc(book.note)}</p>
-   <h3>이제 무엇을 해 볼까요?</h3>
+   <h3>${esc(t('endAsk'))}</h3>
    ${again}
-   <a class="choice" href="${esc(HSB.site+book.sharing)}"><strong>마음 건네보기</strong><span>이야기 속 인물이 되어 내 마음을 전해 봐요.</span></a>
-   <a class="choice quiet" href="index.html#${esc(book.shelf||'adult-shelf')}">책장으로 돌아가기</a>
+   <a class="choice" href="${esc(HSB.link(HSB.site+book.sharing))}"><strong>${esc(t('share'))}</strong><span>${esc(t('shareSub'))}</span></a>
+   <a class="choice quiet" href="${esc(HSB.link('index.html#'+(book.shelf||'adult-shelf')))}">${esc(t('backToShelf'))}</a>
   </section>`;
  }
  function stamp(){
@@ -108,16 +114,16 @@
  $('next').onclick=()=>show(pageNo+1);
  $('page').addEventListener('click',e=>{if(e.target.closest('#keyhelp')){const d=$('keyguide');d.showModal?d.showModal():d.setAttribute('open','');}});
  $('keyguide').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
- $('keyguide-more').href=HSB.site+'heart-keys.html';
+ $('keyguide-more').href=HSB.link(HSB.site+'heart-keys.html');
  $('keyguide').addEventListener('close',()=>HSB.store.set('keyGuideSeen',true));
  addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(pageNo+1);if(e.key==='ArrowLeft')show(pageNo-1);});
  let sx=null,sy=0;
  $('page').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
  $('page').addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)show(pageNo+(dx<0?1:-1));},{passive:true});
  const applySize=()=>document.documentElement.style.setProperty('--fs',sizes[size]+'px');
- $('size').onclick=()=>{size=(size+1)%sizes.length;HSB.store.set('size',size);applySize();HSB.toast(['작은 글씨로 바꿨어요','보통 글씨로 바꿨어요','큰 글씨로 바꿨어요'][size]);};
+ $('size').onclick=()=>{size=(size+1)%sizes.length;HSB.store.set('size',size);applySize();HSB.toast(t('sizeToast')[size]);};
  const applySound=()=>{$('sound').setAttribute('aria-pressed',sound);$('wave').style.display=sound?'':'none';$('mute').style.display=sound?'none':'';};
- $('sound').onclick=()=>{sound=!sound;HSB.store.set('sound',sound);applySound();if(sound)HSB.rustle();HSB.toast(sound?'책장 넘기는 소리를 켰어요':'책장 넘기는 소리를 껐어요');};
+ $('sound').onclick=()=>{sound=!sound;HSB.store.set('sound',sound);applySound();if(sound)HSB.rustle();HSB.toast(sound?t('soundOn'):t('soundOff'));};
  applySize();applySound();
  addEventListener('hashchange',route);
  HSB.dock('shelf');

@@ -7,30 +7,30 @@
 <meta name="claude:search" content="마음동화책방의 새 도서관 책장 방 시험판이에요. 첫 화면에는 할머니와 할아버지 두 갈래 대문 그림만 있고, 할머니 대문으로 들어가면 아이·어른 책장과 전래동화 책장이, 할아버지 대문으로 들어가면 마음의 소리가 있어요. 표지가 크게 놓여 있고, 표지를 누르면 책이 살짝 튀어나온 뒤 바로 첫 장이 열려요. 아이보리와 나무색의 조용한 동화책 분위기예요.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=taste6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&family=Nunito:wght@400;600&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="style.css?v=20261223-tr">
 </head>
 <body>
-<div class="opening" aria-hidden="true"><span>책방 문을 열고 있어요</span></div>
+<div class="opening" aria-hidden="true"><span data-t="opening">책방 문을 열고 있어요</span></div>
 <header class="hello">
- <p class="kicker">마음을 읽는 작은 도서관</p>
- <h1>마음동화책방</h1>
- <p class="welcome">여기서는, 마음도 쉬어가요.</p>
- <nav class="gate" aria-label="두 갈래 대문">
-  <a href="#same-day"><span class="half left" role="img" aria-label="할머니가 아이들에게 그림책을 읽어 주는 그림"></span><strong>같은 하루, 다른 마음</strong><small>할머니가 읽어 주는 이야기</small></a>
-  <a href="#heart-sound"><span class="half right" role="img" aria-label="할아버지가 라디오 곁에서 아이들과 소리를 듣는 그림"></span><strong>마음의 소리</strong><small>할아버지와 듣는 소리</small></a>
+ <p class="kicker" data-t="kicker">마음을 읽는 작은 도서관</p>
+ <h1 data-t="siteName">마음동화책방</h1>
+ <p class="welcome" data-t="welcome">여기서는, 마음도 쉬어가요.</p>
+ <nav class="gate" aria-label="두 갈래 대문" data-t-aria="gateLabel">
+  <a href="#same-day"><span class="half left" role="img" aria-label="할머니가 아이들에게 그림책을 읽어 주는 그림" data-t-aria="gateGrandmaArt"></span><strong data-t="sameDay">같은 하루, 다른 마음</strong><small data-t="sameDaySub">할머니가 읽어 주는 이야기</small></a>
+  <a href="#heart-sound"><span class="half right" role="img" aria-label="할아버지가 라디오 곁에서 아이들과 소리를 듣는 그림" data-t-aria="gateGrandpaArt"></span><strong data-t="heartSound">마음의 소리</strong><small data-t="heartSoundSub">할아버지와 듣는 소리</small></a>
  </nav>
- <p class="gate-hint">할머니나 할아버지 쪽을 눌러 들어가요</p>
+ <p class="gate-hint" data-t="gateHint">할머니나 할아버지 쪽을 눌러 들어가요</p>
 </header>
 
 <section class="room" id="same-day" aria-labelledby="same-day-title" hidden>
- <a class="gate-back" href="#">← 두 갈래 대문으로</a>
- <img class="room-art" src="img/door-sameday.webp" width="1400" height="933" alt="할머니가 읽어 주는 책을 아이들이 강아지, 고양이와 함께 듣는 따뜻한 거실 그림">
- <h2 id="same-day-title">같은 하루, 다른 마음</h2>
- <p class="intro">같은 이야기도 다른 마음으로 읽으면 달라져요.</p>
+ <a class="gate-back" href="#" data-t="gateBack">← 두 갈래 대문으로</a>
+ <img class="room-art" src="img/door-sameday.webp" width="1400" height="933" alt="할머니가 읽어 주는 책을 아이들이 강아지, 고양이와 함께 듣는 따뜻한 거실 그림" data-t-alt="sameDayArt">
+ <h2 id="same-day-title" data-t="sameDay">같은 하루, 다른 마음</h2>
+ <p class="intro" data-t="sameDayIntro">같은 이야기도 다른 마음으로 읽으면 달라져요.</p>
  <div class="wall" id="child-room">
-  <h3 id="child-shelf">아이 마음 책장</h3>
-  <p class="sub">마음이 가는 표지를 누르면 바로 첫 장이 열려요</p>
+  <h3 id="child-shelf" data-t="childShelf">아이 마음 책장</h3>
+  <p class="sub" data-t="childShelfSub">마음이 가는 표지를 누르면 바로 첫 장이 열려요</p>
   <div class="shelf" id="child-books"></div>
  </div>
  <div class="wall" id="shelf-room" hidden>
@@ -39,43 +39,46 @@
   <div class="shelf" id="shelf"></div>
  </div>
  <div class="wall" id="what-if">
-  <h3 id="tale-shelf">전래동화, 다시 펼쳐보기</h3>
-  <p class="sub">만약 이랬다면 어땠을까? 마음을 알아주는 작은 선택이 슬픈 결말에 따뜻한 새 길을 열어요</p>
+  <h3 id="tale-shelf" data-t="taleShelf">전래동화, 다시 펼쳐보기</h3>
+  <p class="sub" data-t="taleShelfSub">만약 이랬다면 어땠을까? 마음을 알아주는 작은 선택이 슬픈 결말에 따뜻한 새 길을 열어요</p>
   <div class="shelf two" id="tales"></div>
-  <p class="later">이 두 책은 지금은 원래 책방의 읽기 화면으로 열려요.</p>
+  <p class="later" data-t="taleLater">이 두 책은 지금은 원래 책방의 읽기 화면으로 열려요.</p>
  </div>
- <a class="taste-card" id="taste-keys" href="#"><small>맛보기</small><strong>마음 열쇠 알아보기</strong><span>표정, 행동, 말 열쇠로 마음을 살펴봐요</span><i aria-hidden="true">→</i></a>
+ <a class="taste-card" id="taste-keys" href="#"><small data-t="taste">맛보기</small><strong data-t="keysTaste">마음 열쇠 알아보기</strong><span data-t="keysTasteSub">표정, 행동, 말 열쇠로 마음을 살펴봐요</span><i aria-hidden="true">→</i></a>
 </section>
 
 
 <section class="room" id="heart-sound" aria-labelledby="heart-sound-title" hidden>
- <a class="gate-back" href="#">← 두 갈래 대문으로</a>
- <img class="room-art" src="img/door-sound.webp" width="1400" height="933" alt="할아버지와 아이들이 따뜻한 방에서 라디오 음악을 함께 듣는 그림">
- <h2 id="heart-sound-title">마음의 소리</h2>
- <p class="intro">오늘은 어떤 소리를 만나볼까요?</p>
+ <a class="gate-back" href="#" data-t="gateBack">← 두 갈래 대문으로</a>
+ <img class="room-art" src="img/door-sound.webp" width="1400" height="933" alt="할아버지와 아이들이 따뜻한 방에서 라디오 음악을 함께 듣는 그림" data-t-alt="soundArt">
+ <h2 id="heart-sound-title" data-t="heartSound">마음의 소리</h2>
+ <p class="intro" data-t="soundIntro">오늘은 어떤 소리를 만나볼까요?</p>
  <div class="wall" id="story-sound" hidden>
   <h3 id="story-sound-shelf">이야기 속 소리 탐험</h3>
   <p class="sub">잠깐 듣고, 상상하고, 그림을 펼쳐요. 정답이나 점수는 없어요.</p>
   <div class="shelf" id="sound-stories"></div>
  </div>
  <div class="wall" id="listening">
-  <h3 id="listening-shelf">소리로 헤아리는 마음</h3>
-  <p class="sub">소리에 귀를 기울이고, 동물과 식물의 마음을 상상해요.</p>
+  <h3 id="listening-shelf" data-t="listening">소리로 헤아리는 마음</h3>
+  <p class="sub" data-t="listeningSub">소리에 귀를 기울이고, 동물과 식물의 마음을 상상해요.</p>
   <div class="shelf" id="listen-books"></div>
  </div>
- <a class="taste-card" id="taste-landscape" href="#"><small>맛보기</small><strong>소리로 떠올리는 풍경</strong><span>눈을 감고 들으며 어떤 풍경인지 떠올려 봐요</span><i aria-hidden="true">→</i></a>
+ <a class="taste-card" id="taste-landscape" href="#"><small data-t="taste">맛보기</small><strong data-t="landscapeTaste">소리로 떠올리는 풍경</strong><span data-t="landscapeTasteSub">눈을 감고 들으며 어떤 풍경인지 떠올려 봐요</span><i aria-hidden="true">→</i></a>
 </section>
 
-<script src="common.js"></script>
-<script src="books.js"></script>
+<script src="common.js?v=20261223-tr"></script>
+<script src="books.js?v=20261223-tr"></script>
 <script>
 {
  const shelf=document.getElementById('shelf');
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const read=HSB.store.get('read',{});
- const live=p=>HSB.site+p;
- const card=b=>`<button class="book ${b.open?'today':'wait'}" data-id="${esc(b.id)}" data-open="${b.open}" aria-label="${esc(b.title)}${b.open?' 읽기':' · 곧 옮겨 와요'}">
-  ${b.open?'':'<span class="tag">곧 옮겨 와요</span>'}
+ const live=p=>HSB.link(HSB.site+p);
+ const t=HSB.t;
+ HSB.apply();document.title=t('pageTitle');
+ HSB.picker(document.body,{before:document.body.firstChild});
+ const card=b=>`<button class="book ${b.open?'today':'wait'}" data-id="${esc(b.id)}" data-open="${b.open}" aria-label="${esc(b.open?t('readBook',{t:b.title}):b.title+' · '+t('comingSoon'))}">
+  ${b.open?'':`<span class="tag">${esc(t('comingSoon'))}</span>`}
   <span class="cover" style="background-image:url('${esc(b.cover)}')"></span>
   ${read[b.id]?`<span class="stamp-mini">${HSB.sealSvg('')}</span>`:''}
   <span class="name">${esc(b.title)}</span><span class="place">${esc(b.place)}</span></button>`;
@@ -85,24 +88,24 @@
   const btn=e.target.closest('.book');if(!btn)return;
   if(btn.dataset.open!=='true'){
    btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');
-   HSB.toast('이 책은 곧 새 책장으로 옮겨 와요. 지금은 「아직 남겨 둔 의자」를 먼저 펼쳐 볼 수 있어요.');
+   HSB.toast(t('comingSoonToast'));
    return;
   }
   btn.classList.add('pop');
   try{sessionStorage.setItem('hsb-last',btn.dataset.id)}catch(_){}
-  setTimeout(()=>{location.href='read.html#'+encodeURIComponent(btn.dataset.id);},520);
+  setTimeout(()=>{location.href=HSB.link('read.html#'+encodeURIComponent(btn.dataset.id));},520);
  };
  shelf.addEventListener('click',onShelf);kids.addEventListener('click',onShelf);
  document.getElementById('tales').innerHTML=[
-  {title:'청개구리의 무거운 마음',place:'원작: 한국 청개구리 설화',cover:'img/covers/frog.webp',pos:'12% center',href:live('index.html?book=frog&lang=ko')},
-  {title:'헨젤과 그레텔의 두근거리는 마음',place:'원작: 독일 전래동화 · 그림 형제',cover:'img/covers/hansel.webp',pos:'40% center',href:live('hansel-gretel.html?lang=ko')}
+  {title:t('frogTitle'),place:t('frogFrom'),cover:'img/covers/frog.webp',pos:'12% center',href:live('index.html?book=frog')},
+  {title:t('hanselTitle'),place:t('hanselFrom'),cover:'img/covers/hansel.webp',pos:'40% center',href:live('hansel-gretel.html')}
  ].map(b=>`<a class="book wide" href="${esc(b.href)}"><span class="cover" style="background-image:url('${esc(b.cover)}');background-position:${b.pos||'center'}"></span><span class="name">${esc(b.title)}</span><span class="place">${esc(b.place)}</span></a>`).join('');
  const last=(()=>{try{return sessionStorage.getItem('hsb-last')}catch(_){return null}})();
  function pager(el,label){
   const items=[...el.children],per=2,pages=Math.ceil(items.length/per);let cur=0;
   const at=items.findIndex(x=>x.dataset&&x.dataset.id===last);if(at>=0)cur=Math.floor(at/per);
-  const nav=document.createElement('nav');nav.className='pager';nav.setAttribute('aria-label',label+' 쪽 넘기기');
-  if(pages>1){nav.innerHTML=`<button class="pg prev" aria-label="앞쪽">‹</button>`+Array.from({length:pages},(_,i)=>`<button class="pg num" data-p="${i}">${i+1}</button>`).join('')+`<button class="pg next" aria-label="뒤쪽">›</button>`;}
+  const nav=document.createElement('nav');nav.className='pager';nav.setAttribute('aria-label',t('pagerLabel',{t:label}));
+  if(pages>1){nav.innerHTML=`<button class="pg prev" aria-label="${esc(t('pagerPrev'))}">‹</button>`+Array.from({length:pages},(_,i)=>`<button class="pg num" data-p="${i}">${i+1}</button>`).join('')+`<button class="pg next" aria-label="${esc(t('pagerNext'))}">›</button>`;}
   el.after(nav);
   const go=n=>{cur=Math.max(0,Math.min(pages-1,n));items.forEach((x,i)=>x.hidden=Math.floor(i/per)!==cur);
    nav.querySelectorAll('.num').forEach(b=>{const on=+b.dataset.p===cur;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
@@ -112,17 +115,17 @@
   el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));});
   go(cur);
  }
- pager(kids,'아이 마음 책장');pager(shelf,'어른 마음 책장');pager(document.getElementById('tales'),'전래동화');
+ pager(kids,t('childShelf'));pager(shelf,t('adultShelf'));pager(document.getElementById('tales'),t('taleShelf'));
  const soundCard=([t,d,p,img,pos])=>`<a class="book" href="${esc(live(p))}"><span class="cover" style="background-image:url('${esc(img)}');background-position:${pos}"></span><span class="name">${esc(t)}</span><span class="place">${esc(d)}</span></a>`;
  const stories=document.getElementById('sound-stories');
  stories.innerHTML=[
  ].map(soundCard).join('');
  const listens=document.getElementById('listen-books');
  listens.innerHTML=[
-  ['거인 나무와 떠나는 시간 여행','첫 번째 이야기 · 나무','general-sherman.html?v=2','img/covers/s-sherman.webp','72% center']
+  [t('shermanTitle'),t('shermanPlace'),'general-sherman.html?v=2','img/covers/s-sherman.webp','72% center']
  ].map(soundCard).join('');
- pager(stories,'이야기 속 소리 탐험');pager(listens,'소리로 헤아리는 마음');
- document.getElementById('taste-landscape').href=live('perspective-games.html?lang=ko&from=v2#landscapes');document.getElementById('taste-keys').href=live('heart-keys.html');
+ pager(stories,t('storySound'));pager(listens,t('listening'));
+ document.getElementById('taste-landscape').href=live('perspective-games.html?from=v2#landscapes');document.getElementById('taste-keys').href=live('heart-keys.html');
  const rooms={'same-day':'same-day','child-shelf':'same-day','child-room':'same-day','adult-shelf':'same-day','shelf-room':'same-day','what-if':'same-day','tale-shelf':'same-day','heart-sound':'heart-sound','story-sound':'heart-sound','story-sound-shelf':'heart-sound','listening':'heart-sound','listening-shelf':'heart-sound'};
  const hello=document.querySelector('.hello');
  function show(){const h=decodeURIComponent(location.hash.slice(1));const r=rooms[h];

@@ -3104,3 +3104,2130 @@ window.HSB_BOOKS={
   "sharing": "pilot/play.html?book=stars&role=main&lang=ko&v=published130"
  }
 };
+
+/* 영어·스페인어: 아이 책 여섯 권만 옮겼어요(2026-12-23). 어른 책 네 권은 한국어로만 두고, 책장에서도 숨겨 둬요.
+   English and Spanish for the six child books. The page reads HSB.lang (common.js) and swaps the words in place. */
+window.HSB_BOOKS_I18N={
+ "errand": {
+  "en": {
+   "title": "Warm Bread in Little Hands",
+   "place": "Bakery",
+   "blurb": "A first little errand",
+   "note": "On the very same day, each person had different thoughts.",
+   "people": [
+    "Jiwoo",
+    "Junho",
+    "The baker"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Jiwoo",
+     "inline": "Jiwoo",
+     "pages": [
+      {
+       "title": "A first errand for bread",
+       "text": "I came to buy the soft bread Grandpa loves. I held my picture note tight and waited for my turn. The baker smiled and looked at me. Behind me, Junho said hi, holding a yellow book.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "Jiwoo is holding a note with pictures of bread."
+       ]
+      },
+      {
+       "title": "Which bread should I choose?",
+       "text": "Two loaves on the shelf looked almost the same. The baker pointed to one of them. I wondered if she meant “Hurry up and choose,” so I couldn’t say anything. What I really wanted was to ask which one was soft.",
+       "keys": [
+        "Jiwoo is gently biting a finger.",
+        "The baker’s finger points to one loaf of bread."
+       ]
+      },
+      {
+       "title": "Am I taking too long?",
+       "text": "Junho looked at the clock and held his book tight. I wondered if he was mad because I was taking so long to choose. I looked down and gripped my backpack straps. Junho kept looking at his book more than at me.",
+       "keys": [
+        "Jiwoo’s head is bent down.",
+        "Jiwoo is holding her backpack straps tight with both hands.",
+        "Junho’s head is bent as he looks down at his book."
+       ]
+      },
+      {
+       "title": "A little glimpse between the pages",
+       "text": "A blue bookmark was poking out of the yellow book. Junho kept smoothing out its crumpled end. That didn’t look quite like someone trying to hurry me. I started to wonder what Junho was worried about.",
+       "keys": [
+        "Jiwoo’s mouth is a little open.",
+        "A blue star bookmark is sticking out of the yellow book."
+       ]
+      },
+      {
+       "title": "Saying it in a small voice",
+       "text": "“This bread is for my grandpa. Which one is soft?” I asked. The baker looked at my note and explained slowly. Junho said, “I was worried I’d lose the library bookmark.” His feelings were different from what I had thought.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "Jiwoo is holding a note with pictures of bread.",
+        "Junho’s palm is open."
+       ]
+      },
+      {
+       "title": "Holding a warm bag",
+       "text": "The baker put the bag of bread into my small hands. I thanked her for explaining. While Junho tucked his bookmark back in, I told him a little about how nervous I had felt. Even with the bag in my arms, I still had more things I wanted to ask him.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "The baker is handing over a bag of bread."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Junho",
+     "inline": "Junho",
+     "pages": [
+      {
+       "title": "A first errand for bread",
+       "text": "I saw Jiwoo at the bakery and said hi. She was looking at her note and didn’t seem to see me. I wondered if she wasn’t happy to see me.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "Jiwoo is holding a note with pictures of bread."
+       ]
+      },
+      {
+       "title": "Which bread should I choose?",
+       "text": "The bookmark kept slipping out of my library book. I looked down at the book and tucked it back in. Jiwoo looked like she was having a hard time choosing something too.",
+       "keys": [
+        "Jiwoo is gently biting a finger.",
+        "The baker’s finger points to one loaf of bread."
+       ]
+      },
+      {
+       "title": "Am I taking too long?",
+       "text": "I looked at the clock to see how much time I had left before the book was due back. I held the book tight so the bookmark wouldn’t get lost. I wasn’t trying to make Jiwoo hurry.",
+       "keys": [
+        "Jiwoo’s head is bent down.",
+        "Jiwoo is holding her backpack straps tight with both hands."
+       ]
+      },
+      {
+       "title": "A little glimpse between the pages",
+       "text": "While I was smoothing the crumpled end of my bookmark, I saw Jiwoo’s note. It had lots of pictures of bread on it. Was she unsure because it was her first errand?",
+       "keys": [
+        "Jiwoo’s mouth is a little open.",
+        "A blue star bookmark is sticking out of the yellow book."
+       ]
+      },
+      {
+       "title": "Saying it in a small voice",
+       "text": "Jiwoo asked the baker about the bread. I said I had been worried about my bookmark. Jiwoo said she thought I was trying to hurry her. I was surprised my feelings had looked that way.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "Jiwoo is holding a note with pictures of bread."
+       ]
+      },
+      {
+       "title": "Holding a warm bag",
+       "text": "Jiwoo and I smiled as I tucked my bookmark back in. She said she hadn’t heard my hello earlier because she was looking at her note. Hearing a different reason from the one I had guessed made my heart feel lighter.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "The baker is handing over a bag of bread."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "The baker",
+     "inline": "the baker",
+     "pages": [
+      {
+       "title": "A first errand for bread",
+       "text": "A child came into the bakery holding a picture note. I smiled and waited while she took her time to choose. It looked like a little errand she wanted to try on her own.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "Jiwoo is holding a note with pictures of bread."
+       ]
+      },
+      {
+       "title": "Which bread should I choose?",
+       "text": "I pointed to one loaf to show her. I wanted to let her know which bread was soft. Jiwoo went quiet, so I waited a moment. I wondered if it had sounded like I was telling her to hurry, so I got ready to ask if she had a question.",
+       "keys": [
+        "Jiwoo’s mouth is a little open."
+       ]
+      },
+      {
+       "title": "Am I taking too long?",
+       "text": "Jiwoo was holding her backpack straps tight, and Junho was holding his book tight. The two children were so quiet that I wondered what they were thinking. Instead of asking right away, I decided to wait a little.",
+       "keys": [
+        "Jiwoo’s head is bent down.",
+        "Jiwoo is holding her backpack straps tight with both hands.",
+        "Junho’s head is bent as he looks down at his book."
+       ]
+      },
+      {
+       "title": "A little glimpse between the pages",
+       "text": "I saw a blue star bookmark in the yellow book. When Jiwoo pointed to it, Junho was smoothing out its crumpled end. I watched a little longer to see what the two of them would say to each other.",
+       "keys": [
+        "Jiwoo’s mouth is a little open.",
+        "A blue star bookmark is sticking out of the yellow book."
+       ]
+      },
+      {
+       "title": "Saying it in a small voice",
+       "text": "The girl asked me about soft bread for her grandpa. Now I finally knew what she wanted to find out. I explained slowly, and I listened to both children too.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "Jiwoo is holding a note with pictures of bread.",
+        "The corners of Junho’s mouth turn up."
+       ]
+      },
+      {
+       "title": "Holding a warm bag",
+       "text": "I put the bag of bread into the girl’s small hands. The two children talked as they gathered up the note and the book. While I was packing bread for the next customer, I looked over at them again. It seemed they still had more to say, so I left them a little space to stay a while longer.",
+       "keys": [
+        "The corners of Jiwoo’s mouth turn up.",
+        "The baker is handing over a bag of bread."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "es": {
+   "title": "Pan tibio en manos pequeñas",
+   "place": "Panadería",
+   "blurb": "Un primer encargo pequeñito",
+   "note": "En un mismo día, cada persona tenía pensamientos distintos.",
+   "people": [
+    "Jiwoo",
+    "Junho",
+    "La panadera"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Jiwoo",
+     "inline": "Jiwoo",
+     "pages": [
+      {
+       "title": "Un primer encargo de pan",
+       "text": "Vine a comprar el pan suave que le gusta al abuelo. Apreté mi nota de dibujos y esperé mi turno. La panadera me miró con una sonrisa. Detrás de mí, Junho me saludó con un libro amarillo en la mano.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "Jiwoo tiene en la mano una nota con dibujos de pan."
+       ]
+      },
+      {
+       "title": "¿Qué pan elijo?",
+       "text": "En la vitrina, dos panes se veían casi iguales. La panadera señaló uno. Pensé que quería decir “elige rápido”, y no pude decir nada. En realidad, yo quería preguntar cuál era el más suave.",
+       "keys": [
+        "Jiwoo se muerde un poquito el dedo.",
+        "El dedo de la panadera señala un pan."
+       ]
+      },
+      {
+       "title": "¿Estoy tardando mucho?",
+       "text": "Junho miró el reloj y apretó su libro. Pensé que tal vez estaba enojado porque yo tardaba mucho en elegir. Bajé la cabeza y apreté las correas de mi mochila. Junho miraba su libro más que a mí.",
+       "keys": [
+        "Jiwoo tiene la cabeza baja.",
+        "Jiwoo aprieta las correas de la mochila con las dos manos.",
+        "Junho baja la cabeza y mira su libro."
+       ]
+      },
+      {
+       "title": "Algo pequeño entre las páginas",
+       "text": "Del libro amarillo asomaba un separador azul. Junho alisaba una y otra vez la punta arrugada. Eso no parecía alguien que quisiera apurarme. Empecé a preguntarme qué le preocupaba a Junho.",
+       "keys": [
+        "Jiwoo tiene la boca un poco abierta.",
+        "Un separador azul con forma de estrella asoma del libro amarillo."
+       ]
+      },
+      {
+       "title": "Decirlo en voz bajita",
+       "text": "“Es un pan para mi abuelo. ¿Cuál es suave?”, pregunté. La panadera miró mi nota y me lo explicó despacio. Junho dijo: “Tenía miedo de perder el separador de la biblioteca”. Lo que él sentía era distinto de lo que yo había pensado.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "Jiwoo tiene en la mano una nota con dibujos de pan.",
+        "Junho tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Con una bolsa tibia",
+       "text": "La panadera puso la bolsa de pan en mis manos pequeñas. Le di las gracias por explicarme. Mientras Junho volvía a poner su separador, le conté un poco lo nerviosa que me había sentido. Aunque ya tenía la bolsa en brazos, todavía quería preguntarle más cosas.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "La panadera está entregando una bolsa de pan."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Junho",
+     "inline": "Junho",
+     "pages": [
+      {
+       "title": "Un primer encargo de pan",
+       "text": "Vi a Jiwoo en la panadería y la saludé. Ella miraba su nota y parecía que no me veía. Pensé que tal vez no le alegraba verme.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "Jiwoo tiene en la mano una nota con dibujos de pan."
+       ]
+      },
+      {
+       "title": "¿Qué pan elijo?",
+       "text": "El separador se salía una y otra vez del libro de la biblioteca. Miré el libro y volví a ponerlo. Jiwoo también tenía cara de que le costaba elegir algo.",
+       "keys": [
+        "Jiwoo se muerde un poquito el dedo.",
+        "El dedo de la panadera señala un pan."
+       ]
+      },
+      {
+       "title": "¿Estoy tardando mucho?",
+       "text": "Miré el reloj para ver cuánto tiempo me quedaba para devolver el libro. Apreté el libro para que no se perdiera el separador. No quería apurar a Jiwoo.",
+       "keys": [
+        "Jiwoo tiene la cabeza baja.",
+        "Jiwoo aprieta las correas de la mochila con las dos manos."
+       ]
+      },
+      {
+       "title": "Algo pequeño entre las páginas",
+       "text": "Mientras alisaba la punta arrugada del separador, vi la nota de Jiwoo. Tenía muchos dibujos de panes. ¿Dudaba porque era su primer encargo?",
+       "keys": [
+        "Jiwoo tiene la boca un poco abierta.",
+        "Un separador azul con forma de estrella asoma del libro amarillo."
+       ]
+      },
+      {
+       "title": "Decirlo en voz bajita",
+       "text": "Jiwoo le preguntó a la panadera por el pan. Yo dije que me había preocupado mi separador. Jiwoo me contó que pensaba que yo la estaba apurando. Me sorprendió que lo que yo sentía se viera así.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "Jiwoo tiene en la mano una nota con dibujos de pan."
+       ]
+      },
+      {
+       "title": "Con una bolsa tibia",
+       "text": "Jiwoo y yo sonreímos mientras yo volvía a poner el separador. Ella me dijo que antes no había oído mi saludo porque estaba mirando su nota. Al escuchar una razón distinta de la que yo imaginaba, sentí el corazón más ligero.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "La panadera está entregando una bolsa de pan."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "La panadera",
+     "inline": "la panadera",
+     "pages": [
+      {
+       "title": "Un primer encargo de pan",
+       "text": "Una niña entró en la panadería con una nota de dibujos. Le sonreí y esperé a que eligiera con calma. Parecía un pequeño encargo que quería hacer ella sola.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "Jiwoo tiene en la mano una nota con dibujos de pan."
+       ]
+      },
+      {
+       "title": "¿Qué pan elijo?",
+       "text": "Señalé un pan para mostrárselo. Quería decirle cuál era suave. Jiwoo se quedó callada, así que esperé un momento. Pensé que quizás le había parecido que yo le pedía que se apurara, así que quise preguntarle si tenía alguna duda.",
+       "keys": [
+        "Jiwoo tiene la boca un poco abierta."
+       ]
+      },
+      {
+       "title": "¿Estoy tardando mucho?",
+       "text": "Jiwoo apretaba las correas de su mochila, y Junho, su libro. Los dos estaban tan callados que me pregunté qué estarían pensando. En lugar de preguntar enseguida, decidí esperar un poco.",
+       "keys": [
+        "Jiwoo tiene la cabeza baja.",
+        "Jiwoo aprieta las correas de la mochila con las dos manos.",
+        "Junho baja la cabeza y mira su libro."
+       ]
+      },
+      {
+       "title": "Algo pequeño entre las páginas",
+       "text": "Vi un separador azul con forma de estrella en el libro amarillo. Cuando Jiwoo lo señaló, Junho estaba alisando la punta arrugada. Seguí mirando un poco más para ver qué se iban a decir.",
+       "keys": [
+        "Jiwoo tiene la boca un poco abierta.",
+        "Un separador azul con forma de estrella asoma del libro amarillo."
+       ]
+      },
+      {
+       "title": "Decirlo en voz bajita",
+       "text": "La niña me preguntó por un pan suave para su abuelo. Por fin entendí lo que quería saber. Se lo expliqué despacio y también escuché a los dos.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "Jiwoo tiene en la mano una nota con dibujos de pan.",
+        "Junho tiene las comisuras de la boca hacia arriba."
+       ]
+      },
+      {
+       "title": "Con una bolsa tibia",
+       "text": "Puse la bolsa de pan en las manos pequeñas de la niña. Los dos conversaban mientras guardaban la nota y el libro. Mientras le servía el pan al siguiente cliente, volví a mirarlos. Parecía que todavía tenían cosas que contarse, así que les dejé un lugarcito para quedarse un poco más.",
+       "keys": [
+        "Jiwoo tiene las comisuras de la boca hacia arriba.",
+        "La panadera está entregando una bolsa de pan."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "cups": {
+  "en": {
+   "title": "Two Cups on a Birthday",
+   "place": "Birthday party",
+   "blurb": "A small feeling between two cups",
+   "note": "On the very same day, each person had different thoughts.",
+   "people": [
+    "Minseo",
+    "Yuna",
+    "The party host"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Minseo",
+     "inline": "Minseo",
+     "pages": [
+      {
+       "title": "Two cups side by side",
+       "text": "I went to a friend’s birthday party. Yuna and I decided to drink milk and talk. I picked a blue cup, and Yuna picked an orange one. Putting our cups side by side made me happy. I couldn’t wait to tell her about my day.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up."
+       ]
+      },
+      {
+       "title": "Eyes on the side of the cup",
+       "text": "But Yuna kept peering at the side of my blue cup. She seemed to spend more time looking at it than listening to me. I stopped talking and looked at Yuna’s face. Her eyebrows were raised.",
+       "keys": [
+        "Minseo’s mouth is a little open.",
+        "You can see a thin crack on the side of the blue cup."
+       ]
+      },
+      {
+       "title": "Stiff shoulders",
+       "text": "I wondered if she didn’t like the cup I had picked. I also wondered if she didn’t want to hear my story. The corners of my mouth went down, and my shoulders went stiff. Yuna started to touch the side of the cup, then stopped her hand.",
+       "keys": [
+        "The corners of Minseo’s mouth turn down.",
+        "Yuna’s hand has stopped in front of the blue cup."
+       ]
+      },
+      {
+       "title": "A closer look at the cup",
+       "text": "The party host came over to us and looked at the cup. Yuna pointed to a thin line on its side. Only then did I lean down close to the cup. I wanted to know what Yuna had been looking at all this time.",
+       "keys": [
+        "Minseo’s head is bent down.",
+        "You can see a thin crack on the side of the blue cup."
+       ]
+      },
+      {
+       "title": "A thin crack in the cup",
+       "text": "There was a thin crack on the side. “I was worried your cup might break,” Yuna said. The party host gave me a new cup. “I thought you didn’t like my story,” I said quietly.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up.",
+        "A new blue cup without a crack has been brought over.",
+        "Yuna’s palm is open."
+       ]
+      },
+      {
+       "title": "A new cup in both hands",
+       "text": "“Next time, I’ll tell you first what I’m looking at,” Yuna said. I wrapped both hands around the new cup. “I felt a little hurt before.” Yuna turned toward me. I thought for a moment about where to start the story I had stopped telling.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Yuna",
+     "inline": "Yuna",
+     "pages": [
+      {
+       "title": "Two cups side by side",
+       "text": "I was happy to sit next to Minseo. I wanted to take my time and hear all about his day.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up."
+       ]
+      },
+      {
+       "title": "Eyes on the side of the cup",
+       "text": "I saw a thin line on the side of the blue cup. I kept looking at it because I wondered if it was a crack. It wasn’t that I didn’t want to hear Minseo’s story.",
+       "keys": [
+        "Minseo has his hands on his chin.",
+        "You can see a thin crack on the side of the blue cup."
+       ]
+      },
+      {
+       "title": "Stiff shoulders",
+       "text": "The corners of Minseo’s mouth had gone down. I was worried about the cup, but did Minseo think I wasn’t listening to him?",
+       "keys": [
+        "The corners of Minseo’s mouth turn down.",
+        "Yuna’s hand has stopped in front of the blue cup."
+       ]
+      },
+      {
+       "title": "A closer look at the cup",
+       "text": "I pointed out the side of the cup to the party host. I thought it would have been better if I had told Minseo what I was worried about, too.",
+       "keys": [
+        "Minseo’s head is bent down.",
+        "You can see a thin crack on the side of the blue cup."
+       ]
+      },
+      {
+       "title": "A thin crack in the cup",
+       "text": "“I was worried your cup might break,” I said. Minseo said he had thought I didn’t like his story. That was the first time I knew how Minseo felt, too.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up.",
+        "A new blue cup without a crack has been brought over."
+       ]
+      },
+      {
+       "title": "A new cup in both hands",
+       "text": "I talked about the feelings I hadn’t been able to share right away. Holding the new cup, I listened to Minseo’s story again. Next time, I want to say my worries out loud, too.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up.",
+        "Yuna’s palm is open."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "The party host",
+     "inline": "the party host",
+     "pages": [
+      {
+       "title": "Two cups side by side",
+       "text": "Two children at the birthday party picked out cups and sat side by side. I hoped they could talk together and feel at ease. While I was getting the cake ready, I looked over at them and found myself smiling.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up."
+       ]
+      },
+      {
+       "title": "Eyes on the side of the cup",
+       "text": "Yuna’s eyes stayed on the blue cup for a long time. For a moment, I worried that she might not be comfortable at the party. I wondered if I had missed something, so I looked a little more closely at what the children were looking at.",
+       "keys": [
+        "The corners of Minseo’s mouth turn down.",
+        "You can see a thin crack on the side of the blue cup."
+       ]
+      },
+      {
+       "title": "Stiff shoulders",
+       "text": "Minseo pressed his lips together, and Yuna’s hand stopped in front of the cup. I had hoped the children would have fun at the party, so seeing them sit there without a word made me worry too. I wanted to jump in and say something, but first I looked at what they were looking at.",
+       "keys": [
+        "Minseo’s head is bent down."
+       ]
+      },
+      {
+       "title": "A closer look at the cup",
+       "text": "I went over to the children and looked where Yuna was pointing. There was a thin crack in the blue cup. I worried the children might hurt their hands. I calmly checked the cup and got a new one ready.",
+       "keys": [
+        "The corners of Minseo’s mouth turn down.",
+        "You can see a thin crack on the side of the blue cup."
+       ]
+      },
+      {
+       "title": "A thin crack in the cup",
+       "text": "I swapped in a new cup and listened to the two children. Minseo said he had thought Yuna didn’t like his story, and Yuna said she had been worried the cup might break. Once the two of them talked to each other, my worry eased a little too.",
+       "keys": [
+        "The corners of Yuna’s mouth turn up.",
+        "A new blue cup without a crack has been brought over."
+       ]
+      },
+      {
+       "title": "A new cup in both hands",
+       "text": "I set down the new cup and put a plate of cake beside it. The two children started to talk again, then went quiet for a moment. I kept getting the party ready nearby. It was a spot where they could stay if they found more things to say.",
+       "keys": [
+        "The corners of Minseo’s mouth turn up."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "es": {
+   "title": "Dos tazas en un cumpleaños",
+   "place": "Fiesta de cumpleaños",
+   "blurb": "Un pequeño sentimiento entre dos tazas",
+   "note": "En un mismo día, cada persona tenía pensamientos distintos.",
+   "people": [
+    "Minseo",
+    "Yuna",
+    "La anfitriona"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Minseo",
+     "inline": "Minseo",
+     "pages": [
+      {
+       "title": "Dos tazas una al lado de la otra",
+       "text": "Fui a la fiesta de cumpleaños de un amigo. Yuna y yo decidimos tomar leche y conversar. Yo elegí una taza azul y Yuna, una naranja. Me puso contento ver las tazas una al lado de la otra. Tenía muchas ganas de contarle lo que me había pasado ese día.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba."
+       ]
+      },
+      {
+       "title": "Una mirada en el costado de la taza",
+       "text": "Pero Yuna no dejaba de mirar el costado de mi taza azul. Parecía que pasaba más tiempo mirándolo que escuchándome. Dejé de hablar y miré la cara de Yuna. Tenía las cejas levantadas.",
+       "keys": [
+        "Minseo tiene la boca un poco abierta.",
+        "Se ve una grieta fina en el costado de la taza azul."
+       ]
+      },
+      {
+       "title": "Hombros tensos",
+       "text": "Pensé que tal vez no le gustaba la taza que yo había elegido. También pensé que quizás no quería escuchar mi historia. Se me bajaron las comisuras de la boca y se me pusieron tensos los hombros. Yuna estiró la mano para tocar el costado de la taza, pero se detuvo.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia abajo.",
+        "La mano de Yuna se quedó quieta frente a la taza azul."
+       ]
+      },
+      {
+       "title": "Mirar la taza de cerca",
+       "text": "La anfitriona se acercó a nosotros y miró la taza. Yuna señaló una línea fina en el costado. Solo entonces me incliné para ver la taza de cerca. Me dio curiosidad saber qué había estado mirando Yuna todo ese tiempo.",
+       "keys": [
+        "Minseo tiene la cabeza baja.",
+        "Se ve una grieta fina en el costado de la taza azul."
+       ]
+      },
+      {
+       "title": "Una grieta fina en la taza",
+       "text": "En el costado había una grieta fina. “Me preocupaba que tu taza se rompiera”, dijo Yuna. La anfitriona me cambió la taza por una nueva. “Yo pensé que no te gustaba mi historia”, dije en voz baja.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba.",
+        "Trajeron una taza azul nueva, sin grietas.",
+        "Yuna tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Una taza nueva entre las manos",
+       "text": "“La próxima vez, te voy a decir primero qué estoy mirando”, dijo Yuna. Rodeé la taza nueva con las dos manos. “Hace un rato me puse un poco triste”. Yuna se giró hacia mí. Pensé un momento por dónde retomar la historia que había dejado a medias.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Yuna",
+     "inline": "Yuna",
+     "pages": [
+      {
+       "title": "Dos tazas una al lado de la otra",
+       "text": "Me alegró sentarme junto a Minseo. Quería escuchar con calma lo que le había pasado ese día.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba."
+       ]
+      },
+      {
+       "title": "Una mirada en el costado de la taza",
+       "text": "Vi una línea fina en el costado de la taza azul. Seguí mirándola porque quería saber si era una grieta. No era que no quisiera escuchar la historia de Minseo.",
+       "keys": [
+        "Minseo tiene las manos en la barbilla.",
+        "Se ve una grieta fina en el costado de la taza azul."
+       ]
+      },
+      {
+       "title": "Hombros tensos",
+       "text": "Minseo tenía las comisuras de la boca hacia abajo. Yo estaba preocupada por la taza, pero ¿Minseo pensó que no lo estaba escuchando?",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia abajo.",
+        "La mano de Yuna se quedó quieta frente a la taza azul."
+       ]
+      },
+      {
+       "title": "Mirar la taza de cerca",
+       "text": "Le señalé el costado de la taza a la anfitriona. Pensé que habría sido mejor contarle también a Minseo lo que me preocupaba.",
+       "keys": [
+        "Minseo tiene la cabeza baja.",
+        "Se ve una grieta fina en el costado de la taza azul."
+       ]
+      },
+      {
+       "title": "Una grieta fina en la taza",
+       "text": "“Me preocupaba que tu taza se rompiera”, le dije. Minseo me contó que había pensado que no me gustaba su historia. Yo también supe por primera vez lo que sentía Minseo.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba.",
+        "Trajeron una taza azul nueva, sin grietas."
+       ]
+      },
+      {
+       "title": "Una taza nueva entre las manos",
+       "text": "Conté lo que no había podido decir enseguida. Con la taza nueva en la mano, volví a escuchar la historia de Minseo. La próxima vez, también quiero decir con palabras lo que me preocupa.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba.",
+        "Yuna tiene la palma de la mano abierta."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "La anfitriona",
+     "inline": "la anfitriona",
+     "pages": [
+      {
+       "title": "Dos tazas una al lado de la otra",
+       "text": "Dos niños que vinieron a la fiesta de cumpleaños eligieron sus tazas y se sentaron uno al lado del otro. Yo quería que pudieran conversar a gusto. Mientras preparaba el pastel, los miré y sonreí sin darme cuenta.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba."
+       ]
+      },
+      {
+       "title": "Una mirada en el costado de la taza",
+       "text": "Yuna se quedó mirando la taza azul un buen rato. Por un momento me preocupó que no se sintiera a gusto en la fiesta. Pensé que tal vez se me había escapado algo, así que me fijé un poco más en lo que miraban los niños.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia abajo.",
+        "Se ve una grieta fina en el costado de la taza azul."
+       ]
+      },
+      {
+       "title": "Hombros tensos",
+       "text": "Minseo cerró los labios, y la mano de Yuna se detuvo frente a la taza. Yo quería que los niños la pasaran bien en la fiesta, así que verlos sentados sin decir nada también me preocupó. Tenía ganas de decir algo enseguida, pero primero me fijé en lo que estaban mirando.",
+       "keys": [
+        "Minseo tiene la cabeza baja."
+       ]
+      },
+      {
+       "title": "Mirar la taza de cerca",
+       "text": "Me acerqué a los niños y miré donde señalaba Yuna. La taza azul tenía una grieta fina. Me preocupó que se lastimaran las manos. Revisé la taza con calma y preparé una nueva.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia abajo.",
+        "Se ve una grieta fina en el costado de la taza azul."
+       ]
+      },
+      {
+       "title": "Una grieta fina en la taza",
+       "text": "Les cambié la taza por una nueva y escuché a los dos. Minseo dijo que había pensado que a Yuna no le gustaba su historia, y Yuna dijo que le preocupaba que la taza se rompiera. Cuando ellos mismos hablaron, mi preocupación también se calmó un poco.",
+       "keys": [
+        "Yuna tiene las comisuras de la boca hacia arriba.",
+        "Trajeron una taza azul nueva, sin grietas."
+       ]
+      },
+      {
+       "title": "Una taza nueva entre las manos",
+       "text": "Puse la taza nueva y dejé un plato de pastel al lado. Los dos niños empezaron a hablar otra vez y luego se quedaron callados un momento. Yo seguí preparando la fiesta cerca de ellos. Era un buen lugar para quedarse si querían decirse algo más.",
+       "keys": [
+        "Minseo tiene las comisuras de la boca hacia arriba."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "plate": {
+  "en": {
+   "title": "Who Is the Last Piece For?",
+   "place": "Restaurant",
+   "blurb": "A story about the last piece",
+   "note": "On the very same day, each person had different thoughts.",
+   "people": [
+    "Sofia",
+    "Noah",
+    "The restaurant owner"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Sofia",
+     "inline": "Sofia",
+     "pages": [
+      {
+       "title": "One piece of bread left",
+       "text": "Noah and I ate a meal at a restaurant. One piece of bread was left on the plate. I smelled the bread and smiled a little. It was nice to eat and talk with Noah.",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "One piece of bread is left between the two of them."
+       ]
+      },
+      {
+       "title": "A plate pushed across the table",
+       "text": "Noah pushed the bread plate toward me. But Noah had his head down and his mouth closed. I started to reach out, then stopped. I wondered why he wanted me to eat it all by myself.",
+       "keys": [
+        "Noah’s head is bent down.",
+        "Noah’s hand is touching the side of the plate."
+       ]
+      },
+      {
+       "title": "A hand on the chest",
+       "text": "I thought Noah didn’t want to eat with me. I pressed my hands together and looked at Noah. Noah put one hand on his chest. Even when I saw his hand, I still couldn’t tell why he had pushed the plate.",
+       "keys": [
+        "Sofia’s hands are held close together.",
+        "One of Noah’s hands is on his chest."
+       ]
+      },
+      {
+       "title": "A thought said for the first time",
+       "text": "The restaurant owner leaned toward us to listen. I said, “I thought he didn’t want to eat with me.” Noah looked at me with wide eyes. He looked like he was hearing my thought for the very first time.",
+       "keys": [
+        "Noah’s mouth is a little open.",
+        "Sofia’s palm is open."
+       ]
+      },
+      {
+       "title": "Bread saved for each other",
+       "text": "Noah said, “You walked a lot, so I thought you might be hungry.” I had been saving the bread too, because I thought Noah might be hungry. We were looking at the same bread and thinking different things! I said, “I was hungry too, but I saved it in case you were hungry.”",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "Sofia’s finger points to her friend.",
+        "Noah is smiling."
+       ]
+      },
+      {
+       "title": "The plate in the middle",
+       "text": "We decided to share the bread. “I saved it because I wanted you to have some too.” When Noah heard that, he put the plate in the middle. I picked up a piece of bread and looked at Noah. I wanted to talk a little more about how hurt I had felt before.",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "Each of them is holding a piece of the shared bread."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Noah",
+     "inline": "Noah",
+     "pages": [
+      {
+       "title": "One piece of bread left",
+       "text": "I liked eating with Sofia. When I saw the last piece of bread, I remembered that Sofia had walked a lot.",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "One piece of bread is left between the two of them."
+       ]
+      },
+      {
+       "title": "A plate pushed across the table",
+       "text": "I pushed the plate because I wanted to give the bread to Sofia. I thought she would understand without me saying anything.",
+       "keys": [
+        "One of Sofia’s hands is open.",
+        "Noah’s hand is touching the side of the plate."
+       ]
+      },
+      {
+       "title": "A hand on the chest",
+       "text": "Sofia pressed her hands together and looked at me. I wanted to give it to her, so why did she stop her hand? Then I realized I hadn’t told her yet why I had pushed the plate.",
+       "keys": [
+        "Sofia is looking toward Noah.",
+        "Sofia’s hands are held close together."
+       ]
+      },
+      {
+       "title": "A thought said for the first time",
+       "text": "Sofia said she had thought I didn’t want to eat with her. I looked at Sofia with wide eyes. I never knew it could look like that.",
+       "keys": [
+        "Sofia’s mouth is a little open.",
+        "Sofia’s palm is open."
+       ]
+      },
+      {
+       "title": "Bread saved for each other",
+       "text": "I said I had thought Sofia might be hungry. Sofia said she had saved the bread because she was thinking of me too. I was thinking of Sofia, and Sofia was thinking of me. We didn’t know that until we talked.",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "Noah’s finger points to his friend."
+       ]
+      },
+      {
+       "title": "The plate in the middle",
+       "text": "We split the bread and put it on the plate. Sofia told me a little more about what she had been thinking earlier. I put down the hand holding my bread and listened. There was still time for the two of us to sit together at the table.",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "Each of them is holding a piece of the shared bread."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "The restaurant owner",
+     "inline": "the restaurant owner",
+     "pages": [
+      {
+       "title": "One piece of bread left",
+       "text": "Two children sat with the last piece of bread between them. Seeing them smile as they ate made me feel calm and happy too. I didn’t clear the plate, so they would have time to decide.",
+       "keys": [
+        "The corners of Noah’s mouth turn up.",
+        "One piece of bread is left between the two of them."
+       ]
+      },
+      {
+       "title": "A plate pushed across the table",
+       "text": "Noah pushed the plate toward Sofia. Sofia’s hand stopped in front of the bread. I wondered why Sofia didn’t pick up the bread right away.",
+       "keys": [
+        "Noah’s head is bent down.",
+        "Sofia’s palm is open."
+       ]
+      },
+      {
+       "title": "A hand on the chest",
+       "text": "Noah put one hand on his chest. Sofia held her arms close together and looked at Noah. I wanted to hear from the children themselves what they were thinking.",
+       "keys": [
+        "Noah’s head is bent down.",
+        "One of Noah’s hands is on his chest."
+       ]
+      },
+      {
+       "title": "A thought said for the first time",
+       "text": "I leaned toward the children and listened. When Noah heard what Sofia said, his eyes grew wide. I waited to hear what the two of them wanted to say to each other.",
+       "keys": [
+        "Noah’s mouth is a little open.",
+        "Sofia’s palm is open."
+       ]
+      },
+      {
+       "title": "Bread saved for each other",
+       "text": "Both children had been saving the bread in case the other was hungry. Only after they talked did they find out they had been thinking of each other. Hearing them warmed my heart too.",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "Sofia’s finger points to Noah."
+       ]
+      },
+      {
+       "title": "The plate in the middle",
+       "text": "The two children split the bread and put it on the plate. I filled their water glasses and set an empty plate beside them. When Sofia started to speak, Noah looked up from the bread. While their talk went on, I didn’t clear the plates.",
+       "keys": [
+        "The corners of Sofia’s mouth turn up.",
+        "Each of them is holding a piece of the shared bread."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "es": {
+   "title": "¿Para quién es el último trocito?",
+   "place": "Restaurante",
+   "blurb": "La historia del último trocito",
+   "note": "En un mismo día, cada persona tenía pensamientos distintos.",
+   "people": [
+    "Sofía",
+    "Noah",
+    "La dueña del restaurante"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Sofía",
+     "inline": "Sofía",
+     "pages": [
+      {
+       "title": "Queda un trozo de pan",
+       "text": "Noah y yo comimos en un restaurante. En el plato quedaba un trozo de pan. Olí el pan y sonreí un poquito. Me gustaba comer y conversar con Noah.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "Entre los dos queda un trozo de pan."
+       ]
+      },
+      {
+       "title": "Un plato empujado al otro lado",
+       "text": "Noah empujó el plato de pan hacia mí. Pero tenía la cabeza baja y la boca cerrada. Fui a estirar la mano, pero me detuve. Me pregunté por qué quería que me lo comiera yo sola.",
+       "keys": [
+        "Noah tiene la cabeza baja.",
+        "La mano de Noah toca el borde del plato."
+       ]
+      },
+      {
+       "title": "Una mano en el pecho",
+       "text": "Pensé que Noah no quería comer conmigo. Junté bien las manos y lo miré. Noah se puso una mano en el pecho. Aunque vi su mano, todavía no entendía por qué había empujado el plato.",
+       "keys": [
+        "Sofía tiene las dos manos juntas.",
+        "Noah tiene una mano sobre el pecho."
+       ]
+      },
+      {
+       "title": "Un pensamiento dicho por primera vez",
+       "text": "La dueña del restaurante se inclinó hacia nosotros para escucharnos. Dije: “Pensé que él no quería comer conmigo”. Noah abrió mucho los ojos y me miró. Parecía que escuchaba lo que yo pensaba por primera vez.",
+       "keys": [
+        "Noah tiene la boca un poco abierta.",
+        "Sofía tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Pan guardado para el otro",
+       "text": "Noah dijo: “Caminaste mucho, así que pensé que tendrías hambre”. Yo también estaba guardando el pan porque pensé que Noah tendría hambre. ¡Mirábamos el mismo pan y pensábamos cosas distintas! Dije: “Yo también tenía hambre, pero lo guardé por si tú tenías hambre”.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "El dedo de Sofía señala a su amigo.",
+        "Noah está sonriendo."
+       ]
+      },
+      {
+       "title": "El plato en el medio",
+       "text": "Decidimos compartir el pan. “Yo también lo guardé porque quería que tú comieras”. Al oírme, Noah puso el plato en el medio. Tomé un trozo de pan y miré a Noah. Quería hablar un poco más de lo triste que me había sentido antes.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "Cada uno tiene en la mano un trozo del pan que compartieron."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Noah",
+     "inline": "Noah",
+     "pages": [
+      {
+       "title": "Queda un trozo de pan",
+       "text": "Me gustaba comer con Sofía. Al ver el último trozo de pan, me acordé de que Sofía había caminado mucho.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "Entre los dos queda un trozo de pan."
+       ]
+      },
+      {
+       "title": "Un plato empujado al otro lado",
+       "text": "Empujé el plato porque quería darle el pan a Sofía. Pensé que ella entendería sin que yo dijera nada.",
+       "keys": [
+        "Sofía tiene una mano abierta.",
+        "La mano de Noah toca el borde del plato."
+       ]
+      },
+      {
+       "title": "Una mano en el pecho",
+       "text": "Sofía juntó las manos y me miró. Yo quería dárselo, entonces, ¿por qué detuvo la mano? Me di cuenta de que todavía no le había dicho por qué había empujado el plato.",
+       "keys": [
+        "Sofía está mirando hacia Noah.",
+        "Sofía tiene las dos manos juntas."
+       ]
+      },
+      {
+       "title": "Un pensamiento dicho por primera vez",
+       "text": "Sofía dijo que había pensado que yo no quería comer con ella. La miré con los ojos muy abiertos. No sabía que podía parecer eso.",
+       "keys": [
+        "Sofía tiene la boca un poco abierta.",
+        "Sofía tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Pan guardado para el otro",
+       "text": "Le dije que había pensado que ella tendría hambre. Sofía me contó que también había guardado el pan pensando en mí. Yo pensaba en Sofía, y Sofía pensaba en mí. No lo supimos hasta que hablamos.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "El dedo de Noah señala a su amiga."
+       ]
+      },
+      {
+       "title": "El plato en el medio",
+       "text": "Partimos el pan y lo pusimos en el plato. Sofía me contó un poco más de lo que había pensado antes. Bajé la mano con el pan y la escuché. Todavía nos quedaba tiempo para seguir sentados juntos a la mesa.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "Cada uno tiene en la mano un trozo del pan que compartieron."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "La dueña del restaurante",
+     "inline": "la dueña del restaurante",
+     "pages": [
+      {
+       "title": "Queda un trozo de pan",
+       "text": "Dos niños estaban sentados con el último trozo de pan entre ellos. Verlos comer sonriendo también me hizo sentir tranquila. No retiré el plato para que tuvieran tiempo de decidir.",
+       "keys": [
+        "Noah tiene las comisuras de la boca hacia arriba.",
+        "Entre los dos queda un trozo de pan."
+       ]
+      },
+      {
+       "title": "Un plato empujado al otro lado",
+       "text": "Noah empujó el plato hacia Sofía. La mano de Sofía se detuvo frente al pan. Me pregunté por qué Sofía no tomaba el pan enseguida.",
+       "keys": [
+        "Noah tiene la cabeza baja.",
+        "Sofía tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Una mano en el pecho",
+       "text": "Noah se puso una mano en el pecho. Sofía juntó los brazos y miró a Noah. Yo quería que los niños mismos me contaran qué estaban pensando.",
+       "keys": [
+        "Noah tiene la cabeza baja.",
+        "Noah tiene una mano sobre el pecho."
+       ]
+      },
+      {
+       "title": "Un pensamiento dicho por primera vez",
+       "text": "Me incliné hacia los niños y los escuché. Cuando Noah oyó lo que dijo Sofía, abrió mucho los ojos. Esperé a ver qué querían decirse.",
+       "keys": [
+        "Noah tiene la boca un poco abierta.",
+        "Sofía tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Pan guardado para el otro",
+       "text": "Los dos niños habían guardado el pan por si el otro tenía hambre. Solo después de hablar descubrieron que habían estado pensando el uno en el otro. Escucharlos también me alegró el corazón.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "El dedo de Sofía señala a Noah."
+       ]
+      },
+      {
+       "title": "El plato en el medio",
+       "text": "Los dos niños partieron el pan y lo pusieron en el plato. Les llené los vasos de agua y dejé un plato vacío al lado. Cuando Sofía empezó a hablar, Noah levantó la vista del pan. Mientras seguían conversando, no retiré los platos.",
+       "keys": [
+        "Sofía tiene las comisuras de la boca hacia arriba.",
+        "Cada uno tiene en la mano un trozo del pan que compartieron."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "door": {
+  "en": {
+   "title": "The Star Behind the Door",
+   "place": "Home",
+   "blurb": "A paper star and a little welcome",
+   "note": "On the very same day, each person had different thoughts.",
+   "people": [
+    "Sora",
+    "Mom",
+    "Sua"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Sora",
+     "inline": "Sora",
+     "pages": [
+      {
+       "title": "A yellow paper star",
+       "text": "Today Sua, who just moved here, is coming over to play. I made a yellow paper star. I wanted to show Sua how happy I was to meet her. As I glued the points of the star, the corners of my mouth turned up a little.",
+       "keys": [
+        "The corners of Sora’s mouth turn up.",
+        "Sora is holding a yellow paper star."
+       ]
+      },
+      {
+       "title": "The star hidden behind her back",
+       "text": "I heard Sua’s voice by the door. Mom opened the door a little. I hid the star I hadn’t finished behind my back. My heart was pounding, and my eyes grew wide.",
+       "keys": [
+        "Sora’s eyes are big and round. You can see the whites of her eyes too.",
+        "You can see the tip of a yellow star hidden behind her back."
+       ]
+      },
+      {
+       "title": "Lips pressed tight",
+       "text": "Mom saw the scraps of paper everywhere and drew her eyebrows together. I thought Mom was annoyed by my present. I pressed my lips tight and held the star even tighter. Sua waited quietly at the door.",
+       "keys": [
+        "Sora’s head is bent down.",
+        "You can see the tip of a yellow star hidden behind her back."
+       ]
+      },
+      {
+       "title": "Mom at eye level",
+       "text": "Mom sat down at my eye level and opened her hand to me. I couldn’t say anything right away. A tip of the yellow star peeked out from behind my back. Mom waited for me to speak and didn’t clean up the paper.",
+       "keys": [
+        "Sora’s face is turned toward her mom.",
+        "Mom’s palm is open."
+       ]
+      },
+      {
+       "title": "A present not finished yet",
+       "text": "I held out the unfinished star. “I want to give this to Sua, but I haven’t finished it yet,” I said. Mom said, “Oh, you were making a present. I didn’t know.” Sua said quietly, “I thought you were hiding because you didn’t like me.”",
+       "keys": [
+        "Sora is holding the yellow star out in front to show it."
+       ]
+      },
+      {
+       "title": "A star made together",
+       "text": "We finished the star together. As I handed it to Sua, I said, “I was so nervous because I hadn’t finished it.” Sua looked at the points of the star, then looked at me. I wanted to ask what we should make next, but for a moment we just looked at the star together.",
+       "keys": [
+        "The corners of Sora’s mouth turn up.",
+        "Sora’s and Sua’s hands are both touching the yellow star."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Mom",
+     "inline": "Mom",
+     "pages": [
+      {
+       "title": "A yellow paper star",
+       "text": "It was the day the new girl in our neighborhood was coming over to play. Sora was smiling as she played with yellow paper. Before asking what she was making, I watched for a moment.",
+       "keys": [
+        "Sora is looking down.",
+        "Sora is holding a yellow paper star.",
+        "Mom is standing by the door, holding the blue door open."
+       ]
+      },
+      {
+       "title": "The star hidden behind her back",
+       "text": "Sua came to the door, and I opened it a little. Sora hid something behind her back. I wondered if she wasn’t ready yet.",
+       "keys": [
+        "Sora’s mouth is a little open.",
+        "You can see the tip of a yellow star behind Sora’s back.",
+        "Mom is standing by the door, holding the blue door open."
+       ]
+      },
+      {
+       "title": "Lips pressed tight",
+       "text": "I noticed the scraps of paper all over the floor and drew my eyebrows together. Sora pressed her lips tight. I stopped to think about how my face must have looked to her.",
+       "keys": [
+        "Sora’s head is bent down.",
+        "You can see the tip of a yellow star hidden behind her back."
+       ]
+      },
+      {
+       "title": "Mom at eye level",
+       "text": "I sat down at Sora’s eye level and showed her my open hand. I could see the tip of a yellow star behind her back. Instead of cleaning up the paper, I wanted to wait for her to speak.",
+       "keys": [
+        "Sora’s mouth is a little open.",
+        "Mom’s palm is open."
+       ]
+      },
+      {
+       "title": "A present not finished yet",
+       "text": "Sora said the star for Sua wasn’t finished yet. Sua said she had thought Sora was hiding because she didn’t like her. One girl was busy getting ready, but to the other girl, it looked like she was staying away.",
+       "keys": [
+        "Sora is holding the yellow star out in front to show it."
+       ]
+      },
+      {
+       "title": "A star made together",
+       "text": "The two girls looked at the finished star side by side. A little yellow paper was still left on the floor. As I gathered it up, I asked Sora, “Where should we put the leftover paper?” I stopped my hands and waited for her answer.",
+       "keys": [
+        "The corners of Sora’s mouth turn up.",
+        "Sora is reaching toward the star being made."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "Sua",
+     "inline": "Sua",
+     "pages": [
+      {
+       "title": "A yellow paper star",
+       "text": "I arrived at Sora’s house. Sora’s mom opened the door for me. Inside, Sora was making a yellow star. I wondered what we would do together.",
+       "keys": [
+        "Sora is looking down.",
+        "Sora is holding a yellow paper star.",
+        "Mom is standing by the door, holding the blue door open."
+       ]
+      },
+      {
+       "title": "The star hidden behind her back",
+       "text": "The door opened a little, and Sora held a star tight, close to her body. When she saw me, she seemed to look surprised.",
+       "keys": [
+        "Sora’s mouth is a little open.",
+        "You can see the tip of a yellow star behind Sora’s back.",
+        "Mom is standing by the door, holding the blue door open."
+       ]
+      },
+      {
+       "title": "Lips pressed tight",
+       "text": "Sora looked down without saying a word. I wondered if she didn’t want to play with me, but I didn’t ask yet.",
+       "keys": [
+        "Sora’s head is bent down.",
+        "Mom is kneeling next to Sora."
+       ]
+      },
+      {
+       "title": "Mom at eye level",
+       "text": "Sora’s mom opened her hand and waited for Sora to speak. Sora lifted her head, but she still didn’t say anything. I started to wonder what Sora had been doing.",
+       "keys": [
+        "Sora’s mouth is a little open.",
+        "Mom’s palm is open."
+       ]
+      },
+      {
+       "title": "A present not finished yet",
+       "text": "Sora said she had been making a star for me. When I saw her quietly looking down, I had thought she didn’t want to play with me.",
+       "keys": [
+        "Sora is holding the yellow star out in front to show it."
+       ]
+      },
+      {
+       "title": "A star made together",
+       "text": "Sora gave me the star. “Before, I thought you were avoiding me.” Sora told me she had hidden the star because she hadn’t finished it. I set the star on my palm. Before we played, I wanted to talk a little more.",
+       "keys": [
+        "The corners of Sora’s mouth turn up.",
+        "Sora’s and Sua’s hands are both touching the yellow star."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "es": {
+   "title": "La estrella detrás de la puerta",
+   "place": "Casa",
+   "blurb": "Una estrella de papel y una pequeña bienvenida",
+   "note": "En un mismo día, cada persona tenía pensamientos distintos.",
+   "people": [
+    "Sora",
+    "Mamá",
+    "Sua"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Sora",
+     "inline": "Sora",
+     "pages": [
+      {
+       "title": "Una estrella de papel amarilla",
+       "text": "Hoy viene a jugar Sua, que acaba de mudarse cerca. Hice una estrella de papel amarilla. Quería mostrarle a Sua lo contenta que estaba de que viniera. Mientras pegaba las puntas de la estrella, se me levantaron un poquito las comisuras de la boca.",
+       "keys": [
+        "Sora tiene las comisuras de la boca hacia arriba.",
+        "Sora tiene en la mano una estrella de papel amarilla."
+       ]
+      },
+      {
+       "title": "La estrella escondida detrás de la espalda",
+       "text": "Escuché la voz de Sua junto a la puerta. Mamá abrió la puerta un poco. Escondí detrás de la espalda la estrella que todavía no había terminado. El corazón me latía rápido y abrí mucho los ojos.",
+       "keys": [
+        "Los ojos de Sora se ven grandes y redondos. También se ve lo blanco de sus ojos.",
+        "Se ve la punta de una estrella amarilla escondida detrás de la espalda."
+       ]
+      },
+      {
+       "title": "Labios bien apretados",
+       "text": "Mamá vio los papeles tirados por todos lados y juntó las cejas. Pensé que a mamá le molestaba mi regalo. Apreté los labios y agarré la estrella con más fuerza. Sua esperaba quietecita en la puerta.",
+       "keys": [
+        "Sora tiene la cabeza baja.",
+        "Se ve la punta de una estrella amarilla escondida detrás de la espalda."
+       ]
+      },
+      {
+       "title": "Mamá a la altura de mis ojos",
+       "text": "Mamá se sentó a mi altura y me mostró la mano abierta. No pude hablar enseguida. Detrás de mi espalda se asomaba un poquito la punta de la estrella amarilla. Mamá esperó a que yo hablara y no recogió los papeles.",
+       "keys": [
+        "Sora tiene la cara girada hacia su mamá.",
+        "Mamá tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Un regalo sin terminar",
+       "text": "Saqué la estrella sin terminar y la mostré. “Quiero dársela a Sua, pero todavía no la terminé”, dije. Mamá dijo: “Estabas haciendo un regalo. No lo sabía”. Sua también dijo en voz baja: “Yo pensé que te escondías porque no te caía bien”.",
+       "keys": [
+        "Sora sostiene la estrella amarilla hacia adelante para mostrarla."
+       ]
+      },
+      {
+       "title": "Una estrella hecha entre dos",
+       "text": "Terminamos la estrella juntas. Al dársela a Sua, le dije: “Estaba muy nerviosa porque no la había terminado”. Sua miró las puntas de la estrella y luego me miró a mí. Quería preguntarle qué haríamos después, pero por un momento solo miramos la estrella juntas.",
+       "keys": [
+        "Sora tiene las comisuras de la boca hacia arriba.",
+        "Las manos de Sora y de Sua tocan la estrella amarilla."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Mamá",
+     "inline": "mamá",
+     "pages": [
+      {
+       "title": "Una estrella de papel amarilla",
+       "text": "Era el día en que la niña nueva del vecindario venía a jugar. Sora sonreía mientras tocaba un papel amarillo. Antes de preguntarle qué estaba haciendo, la observé un momento.",
+       "keys": [
+        "Sora está mirando hacia abajo.",
+        "Sora tiene en la mano una estrella de papel amarilla.",
+        "Mamá está de pie junto a la puerta azul y la sostiene."
+       ]
+      },
+      {
+       "title": "La estrella escondida detrás de la espalda",
+       "text": "Sua llegó a la puerta y yo la abrí un poco. Sora escondió algo detrás de la espalda. Pensé que quizás todavía no estaba lista.",
+       "keys": [
+        "Sora tiene la boca un poco abierta.",
+        "Detrás de la espalda de Sora se ve la punta de una estrella amarilla.",
+        "Mamá está de pie junto a la puerta azul y la sostiene."
+       ]
+      },
+      {
+       "title": "Labios bien apretados",
+       "text": "Vi los papeles tirados por el piso y junté las cejas. Sora apretó los labios. Me puse a pensar cómo habría visto ella mi cara.",
+       "keys": [
+        "Sora tiene la cabeza baja.",
+        "Se ve la punta de una estrella amarilla escondida detrás de la espalda."
+       ]
+      },
+      {
+       "title": "Mamá a la altura de mis ojos",
+       "text": "Me senté a la altura de Sora y le mostré la mano abierta. Detrás de su espalda se veía la punta de una estrella amarilla. En lugar de recoger los papeles, quise esperar a que ella hablara.",
+       "keys": [
+        "Sora tiene la boca un poco abierta.",
+        "Mamá tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Un regalo sin terminar",
+       "text": "Sora dijo que la estrella para Sua todavía no estaba terminada. Sua dijo que había pensado que Sora se escondía porque no le caía bien. Una niña se estaba preparando, pero a la otra le pareció que se estaba alejando de ella.",
+       "keys": [
+        "Sora sostiene la estrella amarilla hacia adelante para mostrarla."
+       ]
+      },
+      {
+       "title": "Una estrella hecha entre dos",
+       "text": "Las dos niñas miraron juntas la estrella terminada. En el piso todavía quedaba un poco de papel amarillo. Mientras lo juntaba, le pregunté a Sora: “¿Dónde guardamos el papel que sobró?”. Me quedé quieta esperando su respuesta.",
+       "keys": [
+        "Sora tiene las comisuras de la boca hacia arriba.",
+        "Sora estira la mano hacia la estrella que están haciendo."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "Sua",
+     "inline": "Sua",
+     "pages": [
+      {
+       "title": "Una estrella de papel amarilla",
+       "text": "Llegué a la casa de Sora. La mamá de Sora me abrió la puerta. Adentro, Sora estaba haciendo una estrella amarilla. Me pregunté qué haríamos juntas.",
+       "keys": [
+        "Sora está mirando hacia abajo.",
+        "Sora tiene en la mano una estrella de papel amarilla.",
+        "Mamá está de pie junto a la puerta azul y la sostiene."
+       ]
+      },
+      {
+       "title": "La estrella escondida detrás de la espalda",
+       "text": "La puerta se abrió un poco, y Sora apretó una estrella contra su cuerpo. Cuando me vio, me pareció que ponía cara de sorpresa.",
+       "keys": [
+        "Sora tiene la boca un poco abierta.",
+        "Detrás de la espalda de Sora se ve la punta de una estrella amarilla.",
+        "Mamá está de pie junto a la puerta azul y la sostiene."
+       ]
+      },
+      {
+       "title": "Labios bien apretados",
+       "text": "Sora bajó la cabeza sin decir nada. Pensé que tal vez no quería jugar conmigo, pero todavía no se lo pregunté.",
+       "keys": [
+        "Sora tiene la cabeza baja.",
+        "Mamá está de rodillas junto a Sora."
+       ]
+      },
+      {
+       "title": "Mamá a la altura de mis ojos",
+       "text": "La mamá de Sora abrió la mano y esperó a que Sora hablara. Sora levantó la cabeza, pero todavía no decía nada. Empecé a preguntarme qué había estado haciendo Sora.",
+       "keys": [
+        "Sora tiene la boca un poco abierta.",
+        "Mamá tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Un regalo sin terminar",
+       "text": "Sora me dijo que estaba haciendo una estrella para mí. Cuando la vi bajar la cabeza en silencio, yo había pensado que no quería jugar conmigo.",
+       "keys": [
+        "Sora sostiene la estrella amarilla hacia adelante para mostrarla."
+       ]
+      },
+      {
+       "title": "Una estrella hecha entre dos",
+       "text": "Sora me dio la estrella. “Hace un rato pensé que me estabas evitando”. Sora me contó que había escondido la estrella porque no la había terminado. Puse la estrella sobre la palma de mi mano. Antes de jugar, quería hablar un poco más.",
+       "keys": [
+        "Sora tiene las comisuras de la boca hacia arriba.",
+        "Las manos de Sora y de Sua tocan la estrella amarilla."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "ball": {
+  "en": {
+   "title": "The Day the Yellow Ball Waited",
+   "place": "Playground",
+   "blurb": "Getting closer, little by little",
+   "note": "On the very same day, each person had different thoughts.",
+   "people": [
+    "Gia",
+    "Luca",
+    "The park helper"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Gia",
+     "inline": "Gia",
+     "pages": [
+      {
+       "title": "Meeting Luca on the grass",
+       "text": "I met Luca on the grass next to the playground. My dog was sniffing the grass. I saw a yellow ball in Luca’s hand. I smiled a little, thinking about playing together.",
+       "keys": [
+        "The corners of Gia’s mouth turn up.",
+        "Luca is holding the yellow ball in his hands."
+       ]
+      },
+      {
+       "title": "The ball that stays still",
+       "text": "Luca was holding the ball, but he didn’t roll it. Luca’s dog sniffed the grass close to his legs. I looked at the ball with wide eyes. I wondered if he didn’t want to play with me.",
+       "keys": [
+        "Gia’s eyes are big and round. You can see the whites of her eyes too.",
+        "Luca is holding the yellow ball in his hands."
+       ]
+      },
+      {
+       "title": "Hunched shoulders",
+       "text": "The corners of my mouth went down, and I pulled my arms in close. Luca hunched his shoulders a little. Luca’s dog put his nose down and sniffed the strange new grass. I still didn’t know why the ball wasn’t moving.",
+       "keys": [
+        "The corners of Gia’s mouth turn down.",
+        "The dog with the blue leash has his nose close to the grass."
+       ]
+      },
+      {
+       "title": "A dog on new grass",
+       "text": "The park helper crouched down next to us and pointed to the dog. Luca said, “It’s my dog’s first time here, so I want to give him a little time.” I looked again at the dog’s nose and his still paws. I had only been looking at the ball, but the dog was still checking out the new grass.",
+       "keys": [
+        "Gia’s face is turned toward the person next to her.",
+        "The dog with the blue leash has his nose close to the grass.",
+        "Luca’s mouth is a little open."
+       ]
+      },
+      {
+       "title": "A heart that waits",
+       "text": "I relaxed my stiff hands and waited from a comfortable distance. Luca set the yellow ball down on the grass. The dog came up to the ball at his own pace and sniffed it. I thought, “Oh, some hearts want to wait first, instead of playing right away.”",
+       "keys": [
+        "The corners of Gia’s mouth turn up.",
+        "The yellow ball has been set down on the grass."
+       ]
+      },
+      {
+       "title": "Sniffing the ball side by side",
+       "text": "The two dogs sniffed the ball side by side. Luca thanked me for waiting. I said, “I wanted to play with you, so I felt a little hurt before.” We didn’t roll the ball right away. We watched the dogs move around and talked a little more.",
+       "keys": [
+        "The corners of Gia’s mouth turn up.",
+        "Both dogs have their noses pointed at the same ball."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Luca",
+     "inline": "Luca",
+     "pages": [
+      {
+       "title": "Meeting Luca on the grass",
+       "text": "It’s my dog’s first time at this playground. I held the yellow ball and slowly looked around.",
+       "keys": [
+        "The corners of Gia’s mouth are turned up.",
+        "Luca is holding the yellow ball in his hands."
+       ]
+      },
+      {
+       "title": "The ball that stays still",
+       "text": "My dog was sniffing the grass, so I didn’t roll the ball right away. I hadn’t seen yet how Gia’s face had changed.",
+       "keys": [
+        "Gia’s eyes are big and round.",
+        "Luca is holding the yellow ball in his hands."
+       ]
+      },
+      {
+       "title": "Hunched shoulders",
+       "text": "Gia pulled her arms in close, and the corners of her mouth went down. I was waiting for my dog, but did Gia think I didn’t want to play with her?",
+       "keys": [
+        "The corners of Gia’s mouth turn down.",
+        "The dog with the blue leash has his nose close to the grass."
+       ]
+      },
+      {
+       "title": "A dog on new grass",
+       "text": "I told Gia, “It’s my dog’s first time here. I want to give him a little time.” I told her that was why I hadn’t rolled the ball right away.",
+       "keys": [
+        "Gia is looking down.",
+        "The dog with the blue leash has his nose close to the grass."
+       ]
+      },
+      {
+       "title": "A heart that waits",
+       "text": "Gia waited with me. When I put the ball down, my dog came over at his own pace.",
+       "keys": [
+        "The corners of Gia’s mouth are turned up.",
+        "The yellow ball is on the grass in front of the two dogs."
+       ]
+      },
+      {
+       "title": "Sniffing the ball side by side",
+       "text": "I thanked Gia for waiting. When she told me she had felt hurt at first, I finally understood. Next time, I want to tell Gia first why I’m waiting.",
+       "keys": [
+        "The corners of Gia’s mouth are turned up.",
+        "Both dogs have their noses pointed at the same ball."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "The park helper",
+     "inline": "the park helper",
+     "pages": [
+      {
+       "title": "Meeting Luca on the grass",
+       "text": "Two children and their dogs came to the grass next to the playground. The dogs’ noses were busy sniffing new smells. I thought the children might need time to settle in slowly, too.",
+       "keys": [
+        "The corners of Gia’s mouth are turned up.",
+        "Luca is holding the yellow ball in his hands."
+       ]
+      },
+      {
+       "title": "The ball that stays still",
+       "text": "Luca’s hand holding the ball was still. Gia looked at the ball with big, round eyes. She seemed to be wondering why the ball wasn’t being rolled.",
+       "keys": [
+        "Gia’s mouth is a little open.",
+        "Luca is holding the yellow ball in his hands."
+       ]
+      },
+      {
+       "title": "Hunched shoulders",
+       "text": "Gia pulled her arms in close, and Luca hunched his shoulders. The dog had his head down, sniffing the grass. I wanted to ask the children what was going on.",
+       "keys": [
+        "The corners of Gia’s mouth turn down.",
+        "Luca is holding the yellow ball in his hands."
+       ]
+      },
+      {
+       "title": "A dog on new grass",
+       "text": "I crouched down next to the children and pointed to the dog. Luca said he wanted to wait because it was the dog’s first time there. Gia moved her eyes from the ball to the dog, too.",
+       "keys": [
+        "Luca’s mouth is a little open.",
+        "Luca’s palm is open."
+       ]
+      },
+      {
+       "title": "A heart that waits",
+       "text": "Gia’s hands relaxed, and the ball was set down on the grass. The dog came closer at his own pace. Even without rolling the ball right away, the children smiled together as they waited for the dog.",
+       "keys": [
+        "The corners of Gia’s mouth are turned up.",
+        "The yellow ball is on the grass in front of the two dogs."
+       ]
+      },
+      {
+       "title": "Sniffing the ball side by side",
+       "text": "The two dogs sniffed the ball side by side. Gia had wanted to play ball right away, and Luca had wanted to wait until his dog got used to the playground. After hearing both children, I understood why Luca hadn’t thrown the ball. Watching them smile together, I smiled too.",
+       "keys": [
+        "The corners of Gia’s mouth are turned up.",
+        "Both dogs have their noses pointed at the same ball."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "es": {
+   "title": "El día que la pelota amarilla esperó",
+   "place": "Parque de juegos",
+   "blurb": "Acercarse poco a poco",
+   "note": "En un mismo día, cada persona tenía pensamientos distintos.",
+   "people": [
+    "Gia",
+    "Luca",
+    "La encargada del parque"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Gia",
+     "inline": "Gia",
+     "pages": [
+      {
+       "title": "Encuentro con Luca en el pasto",
+       "text": "Me encontré con Luca en el pasto junto al parque de juegos. Mi perrito estaba oliendo el pasto. Vi una pelota amarilla en la mano de Luca. Sonreí un poquito al pensar que íbamos a jugar juntos.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "Luca tiene la pelota amarilla en las manos."
+       ]
+      },
+      {
+       "title": "La pelota que no rueda",
+       "text": "Luca tenía la pelota, pero no la hacía rodar. Su perrito olía el pasto cerca de sus piernas. Miré la pelota con los ojos muy abiertos. Pensé que tal vez no quería jugar conmigo.",
+       "keys": [
+        "Los ojos de Gia se ven grandes y redondos. También se ve lo blanco de sus ojos.",
+        "Luca tiene la pelota amarilla en las manos."
+       ]
+      },
+      {
+       "title": "Hombros encogidos",
+       "text": "Se me bajaron las comisuras de la boca y pegué los brazos al cuerpo. Luca encogió un poco los hombros. Su perrito bajó la nariz y olió el pasto, que no conocía. Yo todavía no sabía por qué la pelota no se movía.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia abajo.",
+        "El perrito de la correa azul tiene la nariz pegada al pasto."
+       ]
+      },
+      {
+       "title": "Un perrito en un pasto nuevo",
+       "text": "La encargada del parque se agachó a nuestro lado y señaló al perrito. Luca dijo: “Es la primera vez que mi perrito viene aquí, así que quiero esperarlo un poco”. Volví a mirar la nariz del perrito y sus patas quietas. Yo solo había mirado la pelota, pero el perrito todavía estaba conociendo ese pasto nuevo.",
+       "keys": [
+        "Gia tiene la cara girada hacia la persona que está a su lado.",
+        "El perrito de la correa azul tiene la nariz pegada al pasto.",
+        "Luca tiene la boca un poco abierta."
+       ]
+      },
+      {
+       "title": "Un corazón que espera",
+       "text": "Relajé las manos, que tenía tensas, y esperé a una distancia cómoda. Luca dejó la pelota amarilla en el pasto. El perrito se acercó a la pelota a su propio ritmo y la olió. Pensé: “Ah, algunos corazones quieren esperar primero, en vez de jugar enseguida”.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "La pelota amarilla quedó sobre el pasto."
+       ]
+      },
+      {
+       "title": "Oliendo la pelota uno al lado del otro",
+       "text": "Los dos perritos olieron la pelota uno al lado del otro. Luca me dio las gracias por esperar. Le dije: “Quería jugar contigo, por eso hace un rato me puse un poco triste”. No hicimos rodar la pelota enseguida; miramos cómo se movían los perritos y seguimos conversando un poco más.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "Los dos perritos acercan la nariz a la misma pelota."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Luca",
+     "inline": "Luca",
+     "pages": [
+      {
+       "title": "Encuentro con Luca en el pasto",
+       "text": "Es la primera vez que mi perrito viene a este parque. Con la pelota amarilla en la mano, miré a mi alrededor con calma.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "Luca tiene la pelota amarilla en las manos."
+       ]
+      },
+      {
+       "title": "La pelota que no rueda",
+       "text": "Mi perrito estaba oliendo el pasto, así que no hice rodar la pelota enseguida. Todavía no había visto cómo había cambiado la cara de Gia.",
+       "keys": [
+        "Los ojos de Gia se ven grandes y redondos.",
+        "Luca tiene la pelota amarilla en las manos."
+       ]
+      },
+      {
+       "title": "Hombros encogidos",
+       "text": "Gia pegó los brazos al cuerpo y se le bajaron las comisuras de la boca. Yo estaba esperando a mi perrito, pero ¿Gia pensó que yo no quería jugar con ella?",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia abajo.",
+        "El perrito de la correa azul tiene la nariz pegada al pasto."
+       ]
+      },
+      {
+       "title": "Un perrito en un pasto nuevo",
+       "text": "Le dije a Gia: “Es la primera vez que mi perrito viene aquí. Quiero esperarlo un poco”. Le expliqué que por eso no había hecho rodar la pelota enseguida.",
+       "keys": [
+        "Gia está mirando hacia abajo.",
+        "El perrito de la correa azul tiene la nariz pegada al pasto."
+       ]
+      },
+      {
+       "title": "Un corazón que espera",
+       "text": "Gia esperó conmigo. Cuando dejé la pelota en el pasto, mi perrito se acercó a su propio ritmo.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "La pelota amarilla está en el pasto, frente a los dos perritos."
+       ]
+      },
+      {
+       "title": "Oliendo la pelota uno al lado del otro",
+       "text": "Le di las gracias a Gia por esperar. Cuando me dijo que al principio se había puesto triste, por fin lo entendí. La próxima vez, quiero decirle primero a Gia por qué estoy esperando.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "Los dos perritos acercan la nariz a la misma pelota."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "La encargada del parque",
+     "inline": "la encargada del parque",
+     "pages": [
+      {
+       "title": "Encuentro con Luca en el pasto",
+       "text": "Dos niños y sus perritos llegaron al pasto junto al parque de juegos. Las narices de los perritos se movían sin parar, oliendo cosas nuevas. Pensé que los niños también necesitarían tiempo para estar ahí con calma.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "Luca tiene la pelota amarilla en las manos."
+       ]
+      },
+      {
+       "title": "La pelota que no rueda",
+       "text": "La mano de Luca, con la pelota, estaba quieta. Gia miraba la pelota con los ojos grandes y redondos. Parecía preguntarse por qué nadie hacía rodar la pelota.",
+       "keys": [
+        "Gia tiene la boca un poco abierta.",
+        "Luca tiene la pelota amarilla en las manos."
+       ]
+      },
+      {
+       "title": "Hombros encogidos",
+       "text": "Gia pegó los brazos al cuerpo y Luca encogió los hombros. El perrito tenía la cabeza baja y olía el pasto. Yo quería preguntarles a los niños qué estaba pasando.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia abajo.",
+        "Luca tiene la pelota amarilla en las manos."
+       ]
+      },
+      {
+       "title": "Un perrito en un pasto nuevo",
+       "text": "Me agaché junto a los niños y señalé al perrito. Luca dijo que quería esperar porque era la primera vez que el perrito venía. Gia también pasó la mirada de la pelota al perrito.",
+       "keys": [
+        "Luca tiene la boca un poco abierta.",
+        "Luca tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Un corazón que espera",
+       "text": "Las manos de Gia se relajaron y la pelota quedó en el pasto. El perrito se acercó a su propio ritmo. Aunque no hicieron rodar la pelota enseguida, los niños sonrieron juntos mientras esperaban al perrito.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "La pelota amarilla está en el pasto, frente a los dos perritos."
+       ]
+      },
+      {
+       "title": "Oliendo la pelota uno al lado del otro",
+       "text": "Los dos perritos olieron la pelota uno al lado del otro. Gia quería jugar a la pelota enseguida, y Luca quería esperar a que su perrito se acostumbrara al parque. Después de escuchar a los dos, entendí por qué Luca no había lanzado la pelota. Al verlos sonreír juntos, yo también sonreí.",
+       "keys": [
+        "Gia tiene las comisuras de la boca hacia arriba.",
+        "Los dos perritos acercan la nariz a la misma pelota."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "stars": {
+  "en": {
+   "title": "Our Wonderfully Wobbly Stars",
+   "place": "School",
+   "blurb": "A drawing not shown yet",
+   "note": "On the very same day, each person had different thoughts.",
+   "people": [
+    "Jun",
+    "Harin",
+    "The teacher"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Jun",
+     "inline": "Jun",
+     "pages": [
+      {
+       "title": "Making a star picture together",
+       "text": "Harin and I decided to make a star picture together. I cut out a yellow star, and Harin drew. Putting our papers side by side made me happy. I wondered what kinds of stars would come together.",
+       "keys": [
+        "The corners of Jun’s mouth turn up.",
+        "Jun is holding a yellow star."
+       ]
+      },
+      {
+       "title": "A hand that keeps erasing",
+       "text": "Harin covered her drawing with her hand and kept erasing. Little eraser crumbs were scattered next to the paper. I looked at Harin with my mouth a little open. I wondered why she wouldn’t show me.",
+       "keys": [
+        "Jun’s mouth is a little open.",
+        "There is an eraser and little crumbs next to the paper."
+       ]
+      },
+      {
+       "title": "The covered paper",
+       "text": "I thought Harin didn’t want to make it with me. The corners of my mouth went down, and I pulled my arms in close. Harin kept her head down and covered the paper. All I could think about was that I couldn’t see the paper.",
+       "keys": [
+        "The corners of Jun’s mouth turn down.",
+        "Harin’s head is bent down over her arms."
+       ]
+      },
+      {
+       "title": "The teacher gets down low",
+       "text": "Our teacher got down low near us and waited for us to talk. I said, “I thought she didn’t want to do it with me.” Harin couldn’t move her hands away right away. Our teacher told Harin to let us know when she was ready to show it.",
+       "keys": [
+        "Jun’s mouth is a little open.",
+        "Harin’s head is bent down over her arms."
+       ]
+      },
+      {
+       "title": "One crooked star",
+       "text": "Harin showed me a star that was a little crooked. She said, “I felt like I had to draw it really well, so I kept erasing.” I said, “I felt hurt because I thought you didn’t want to make it with me.” We were looking at the same paper, but we had different worries.",
+       "keys": [
+        "The corners of Harin’s mouth turn up.",
+        "You can see a slightly crooked star in Harin’s hand."
+       ]
+      },
+      {
+       "title": "Stars of different shapes",
+       "text": "Together we glued on stars of different shapes. Harin rested her hand next to her own star. I said, “I wanted to see your drawing. But if you feel nervous, I’ll wait a little.” We left one side of the paper empty and decided to think about where to put the next star.",
+       "keys": [
+        "The corners of Jun’s mouth turn up.",
+        "The teacher’s hand is touching a red heart."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Harin",
+     "inline": "Harin",
+     "pages": [
+      {
+       "title": "Making a star picture together",
+       "text": "Jun and I decided to make a star picture together. I wanted to show him a pretty star.",
+       "keys": [
+        "The corners of Jun’s mouth are turned up.",
+        "Harin is holding a blue star."
+       ]
+      },
+      {
+       "title": "A hand that keeps erasing",
+       "text": "My star didn’t look the way I had pictured it, so I kept erasing. I wasn’t sure I wanted to show it, so I covered it with my hand.",
+       "keys": [
+        "Jun’s mouth is a little open.",
+        "Harin is erasing her drawing. You can see little crumbs next to the paper too."
+       ]
+      },
+      {
+       "title": "The covered paper",
+       "text": "The corners of Jun’s mouth went down. I was so worried about my drawing that I didn’t notice Jun’s face.",
+       "keys": [
+        "The corners of Jun’s mouth turn down.",
+        "Harin’s head is bent down over her arms."
+       ]
+      },
+      {
+       "title": "The teacher gets down low",
+       "text": "Our teacher waited for us. I heard Jun say he had thought he was doing it all alone. I just wanted to hide my drawing, but Jun thought I covered it because I didn’t want to make it with him.",
+       "keys": [
+        "Jun’s mouth is a little open.",
+        "Jun’s palm is open."
+       ]
+      },
+      {
+       "title": "One crooked star",
+       "text": "I said I had felt like I needed to draw the star really well. Jun told me how hurt he had felt, too.",
+       "keys": [
+        "The corners of Jun’s mouth are turned up.",
+        "Harin is holding up a slightly crooked yellow star."
+       ]
+      },
+      {
+       "title": "Stars of different shapes",
+       "text": "I didn’t erase my star again. We glued it on together. Different shapes could all fit in one picture. I was glad I could talk about my worry.",
+       "keys": [
+        "The corners of Jun’s mouth are turned up.",
+        "The teacher’s hand is touching a red heart."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "The teacher",
+     "inline": "the teacher",
+     "pages": [
+      {
+       "title": "Making a star picture together",
+       "text": "Two children were making stars side by side. I wondered what kinds of stars would come from their different hands. More than the finished shapes, I wanted to see how they made them.",
+       "keys": [
+        "Harin is holding a blue star.",
+        "Jun is holding a yellow star."
+       ]
+      },
+      {
+       "title": "A hand that keeps erasing",
+       "text": "Harin’s drawing was hidden under her hand. Little eraser crumbs were scattered next to the paper. I wondered if she was feeling a little unsure about showing it.",
+       "keys": [
+        "Harin is erasing her drawing. You can see little crumbs next to the paper too.",
+        "Harin is looking down."
+       ]
+      },
+      {
+       "title": "The covered paper",
+       "text": "Jun pulled his arms in close, and Harin looked down. Just because Harin was covering her drawing didn’t tell me whether she wanted to work with Jun. I wanted to hear from both children first.",
+       "keys": [
+        "Harin’s head is bent down over her arms."
+       ]
+      },
+      {
+       "title": "The teacher gets down low",
+       "text": "I got down low near the children and listened. Jun said he had felt hurt because it seemed like he was doing it alone. I told Harin she could tell us when she was ready to show it.",
+       "keys": [
+        "Jun’s palm is open.",
+        "Harin’s head is bent down over her arms."
+       ]
+      },
+      {
+       "title": "One crooked star",
+       "text": "Harin showed a slightly crooked star. She said she had kept erasing because she wanted to draw it well. Jun said he had thought Harin was covering her drawing because she didn’t want to make it with him. As the two children looked at each other and talked, I couldn’t help smiling.",
+       "keys": [
+        "Harin is holding up a slightly crooked yellow star.",
+        "Jun’s face is turned toward Harin."
+       ]
+      },
+      {
+       "title": "Stars of different shapes",
+       "text": "Stars of different shapes were glued onto one sheet of paper. Harin rested her hand next to a star, and Jun looked at an empty spot. I put the glue close to them. The two children were still talking about where to put the next star.",
+       "keys": [
+        "A yellow star is lying under Harin’s hand."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "es": {
+   "title": "Nuestras estrellas un poquito torcidas",
+   "place": "Escuela",
+   "blurb": "Un dibujo que todavía no se mostró",
+   "note": "En un mismo día, cada persona tenía pensamientos distintos.",
+   "people": [
+    "Jun",
+    "Harin",
+    "La maestra"
+   ],
+   "views": {
+    "main": {
+     "narrator": "Jun",
+     "inline": "Jun",
+     "pages": [
+      {
+       "title": "Un dibujo de estrellas en equipo",
+       "text": "Harin y yo decidimos hacer juntos un dibujo de estrellas. Yo recorté una estrella amarilla y Harin dibujó. Me puso contento poner nuestros papeles uno al lado del otro. Me preguntaba qué estrellas se iban a juntar.",
+       "keys": [
+        "Jun tiene las comisuras de la boca hacia arriba.",
+        "Jun tiene una estrella amarilla en la mano."
+       ]
+      },
+      {
+       "title": "Una mano que borra y borra",
+       "text": "Harin tapaba su dibujo con la mano y borraba una y otra vez. Junto al papel había pedacitos de borrador por todos lados. Miré a Harin con la boca un poco abierta. Me pregunté por qué no me lo quería mostrar.",
+       "keys": [
+        "Jun tiene la boca un poco abierta.",
+        "Junto al papel hay un borrador y unos pedacitos."
+       ]
+      },
+      {
+       "title": "El papel tapado",
+       "text": "Pensé que Harin no quería hacerlo conmigo. Se me bajaron las comisuras de la boca y pegué los brazos al cuerpo. Harin seguía con la cabeza baja, tapando el papel. Yo solo pensaba en que no podía ver el papel.",
+       "keys": [
+        "Jun tiene las comisuras de la boca hacia abajo.",
+        "Harin tiene la cabeza apoyada sobre los brazos."
+       ]
+      },
+      {
+       "title": "La maestra se agacha",
+       "text": "La maestra se agachó cerca de nosotros y esperó a que habláramos. Dije: “Pensé que ella no quería hacerlo conmigo”. Harin no pudo quitar las manos enseguida. La maestra le dijo a Harin que nos avisara cuando estuviera lista para mostrarlo.",
+       "keys": [
+        "Jun tiene la boca un poco abierta.",
+        "Harin tiene la cabeza apoyada sobre los brazos."
+       ]
+      },
+      {
+       "title": "Una estrella torcida",
+       "text": "Harin me mostró una estrella un poco torcida. Dijo: “Sentía que tenía que dibujarla muy bien, por eso borraba y borraba”. Yo le dije: “Me puse triste porque pensé que no querías hacerlo conmigo”. Mirábamos el mismo papel, pero teníamos preocupaciones distintas.",
+       "keys": [
+        "Harin tiene las comisuras de la boca hacia arriba.",
+        "En la mano de Harin se ve una estrella un poco torcida."
+       ]
+      },
+      {
+       "title": "Estrellas de distintas formas",
+       "text": "Pegamos juntos estrellas de formas distintas. Harin puso la mano junto a su estrella. Le dije: “Quería ver tu dibujo. Pero si te da nervios, espero un poco”. Dejamos un lado del papel libre para pensar dónde pegar la siguiente estrella.",
+       "keys": [
+        "Jun tiene las comisuras de la boca hacia arriba.",
+        "La mano de la maestra toca un corazón rojo."
+       ]
+      }
+     ]
+    },
+    "other": {
+     "narrator": "Harin",
+     "inline": "Harin",
+     "pages": [
+      {
+       "title": "Un dibujo de estrellas en equipo",
+       "text": "Jun y yo decidimos hacer juntos un dibujo de estrellas. Quería mostrarle una estrella bonita.",
+       "keys": [
+        "Jun tiene las comisuras de la boca hacia arriba.",
+        "Harin tiene una estrella azul en la mano."
+       ]
+      },
+      {
+       "title": "Una mano que borra y borra",
+       "text": "Mi estrella no quedaba como yo la imaginaba, así que borraba y borraba. No me animaba a mostrarla, así que la tapé con la mano.",
+       "keys": [
+        "Jun tiene la boca un poco abierta.",
+        "Harin está borrando su dibujo. Junto al papel también se ven pedacitos de borrador."
+       ]
+      },
+      {
+       "title": "El papel tapado",
+       "text": "A Jun se le bajaron las comisuras de la boca. Yo estaba tan preocupada por mi dibujo que no me fijé en la cara de Jun.",
+       "keys": [
+        "Jun tiene las comisuras de la boca hacia abajo.",
+        "Harin tiene la cabeza apoyada sobre los brazos."
+       ]
+      },
+      {
+       "title": "La maestra se agacha",
+       "text": "La maestra nos esperó. Escuché que Jun pensaba que lo estaba haciendo solo. Yo solo quería esconder mi dibujo, pero Jun creyó que lo tapaba porque no quería hacerlo con él.",
+       "keys": [
+        "Jun tiene la boca un poco abierta.",
+        "Jun tiene la palma de la mano abierta."
+       ]
+      },
+      {
+       "title": "Una estrella torcida",
+       "text": "Le dije que sentía que tenía que dibujar la estrella muy bien. Jun también me contó que se había puesto triste.",
+       "keys": [
+        "Jun tiene las comisuras de la boca hacia arriba.",
+        "Harin levanta una estrella amarilla un poco torcida para mostrarla."
+       ]
+      },
+      {
+       "title": "Estrellas de distintas formas",
+       "text": "No volví a borrar mi estrella y la pegamos juntos. Las formas distintas también podían estar en un mismo dibujo. Me alegró poder hablar de mi preocupación.",
+       "keys": [
+        "Jun tiene las comisuras de la boca hacia arriba.",
+        "La mano de la maestra toca un corazón rojo."
+       ]
+      }
+     ]
+    },
+    "third": {
+     "narrator": "La maestra",
+     "inline": "la maestra",
+     "pages": [
+      {
+       "title": "Un dibujo de estrellas en equipo",
+       "text": "Dos niños estaban haciendo estrellas uno al lado del otro. Me pregunté qué estrellas saldrían de sus manos tan distintas. Más que las formas terminadas, quería ver primero cómo las hacían.",
+       "keys": [
+        "Harin tiene una estrella azul en la mano.",
+        "Jun tiene una estrella amarilla en la mano."
+       ]
+      },
+      {
+       "title": "Una mano que borra y borra",
+       "text": "El dibujo de Harin estaba tapado bajo su mano. Junto al papel había pedacitos de borrador por todos lados. Pensé que tal vez dudaba un poco antes de mostrarlo.",
+       "keys": [
+        "Harin está borrando su dibujo. Junto al papel también se ven pedacitos de borrador.",
+        "Harin está mirando hacia abajo."
+       ]
+      },
+      {
+       "title": "El papel tapado",
+       "text": "Jun pegó los brazos al cuerpo y Harin bajó la cabeza. Que Harin tapara su dibujo no me decía si quería o no hacerlo con Jun. Primero quería escuchar a los dos.",
+       "keys": [
+        "Harin tiene la cabeza apoyada sobre los brazos."
+       ]
+      },
+      {
+       "title": "La maestra se agacha",
+       "text": "Me agaché cerca de los niños y los escuché. Jun dijo que se había puesto triste porque sentía que lo estaba haciendo solo. A Harin le dije que podía avisarnos cuando estuviera lista para mostrarlo.",
+       "keys": [
+        "Jun tiene la palma de la mano abierta.",
+        "Harin tiene la cabeza apoyada sobre los brazos."
+       ]
+      },
+      {
+       "title": "Una estrella torcida",
+       "text": "Harin mostró una estrella un poco torcida. Dijo que borraba una y otra vez porque quería dibujarla bien. Jun dijo que había pensado que Harin tapaba su dibujo porque no quería hacerlo con él. Al ver a los dos mirándose y conversando, no pude evitar sonreír.",
+       "keys": [
+        "Harin levanta una estrella amarilla un poco torcida para mostrarla.",
+        "Jun tiene la cara girada hacia Harin."
+       ]
+      },
+      {
+       "title": "Estrellas de distintas formas",
+       "text": "Estrellas de formas distintas quedaron pegadas en una misma hoja. Harin puso la mano junto a una estrella y Jun miró un espacio vacío. Les acerqué el pegamento. Los dos seguían conversando sobre dónde pegar la siguiente estrella.",
+       "keys": [
+        "Debajo de la mano de Harin hay una estrella amarilla."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+};
+(()=>{
+ const lang=window.HSB&&window.HSB.lang;if(!lang||lang==='ko')return;
+ const tr=window.HSB_BOOKS_I18N;
+ for(const id of Object.keys(tr)){const b=window.HSB_BOOKS[id],t=tr[id][lang];if(!b||!t)continue;
+  b.title=t.title;b.place=t.place;b.blurb=t.blurb;b.note=t.note;
+  b.people.forEach((p,i)=>{if(t.people[i])p.name=t.people[i];});
+  for(const v of Object.keys(b.views)){const tv=t.views[v];if(!tv)continue;const view=b.views[v];
+   view.narrator=tv.narrator;view.inline=tv.inline;
+   view.pages.forEach((p,i)=>{const tp=tv.pages[i];if(!tp)return;p.title=tp.title;p.text=tp.text;p.keys.forEach((k,j)=>{if(tp.keys[j])k.text=tp.keys[j];});});}
+ }
+ for(const s of window.HSB_CHILD_SHELF){const t=tr[s.id]&&tr[s.id][lang];if(t){s.title=t.title;s.place=t.place;}}
+})();
