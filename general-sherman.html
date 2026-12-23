@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>거인 나무와 떠나는 시간 여행 · 마음동화책방</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hi+Melody&amp;display=swap">
+<html lang="ko"><head><script src="./language-availability.js?v=20261214-pill"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>거인 나무와 떠나는 시간 여행 · 마음동화책방</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hi+Melody&amp;family=Patrick+Hand&amp;display=swap">
 <style>
 :root{color-scheme:light;--ink:#3f5148;--muted:#6f7b6b;--green:#617d67;--paper:#fffaf0;--gold:#e7b75a}
 *{box-sizing:border-box}body{margin:0;background:#f5f0e5;color:var(--ink);font-family:'Hi Melody','Malgun Gothic',system-ui,sans-serif;line-height:1.7}
@@ -64,9 +64,19 @@ main{max-width:1060px;margin:auto;padding:6px 20px 80px}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 
 .kids,.overlay-img,.ring,.ringcount,.dim,.bigline,.packbag,.help{pointer-events:none!important}
+/* 12-23: 영어·스페인어판 */
+.header-right{display:flex;align-items:center;gap:10px}
+html:not([lang=ko]) .help{white-space:normal}
+/* 12-23: 휴대전화처럼 좁은 화면에서는 편지지가 그림 밖으로 잘려서, 편지지를 그림 높이에 맞추고 답장 글을 그림 아래에도 보여 줘요(모든 언어). */
+.fact.reply-fact{display:none}
+@media (max-width:700px){.letter{height:96%;width:auto}.help{top:24%}.float{inset:auto 8% 4% 22%}.float .item{width:24%}.fact.reply-fact{display:block;text-align:left;font-size:15px;line-height:1.7}}
+/* Hi Melody 글꼴에는 á·ñ 같은 글자가 없어서, 영어·스페인어는 Patrick Hand 글꼴로 보여 줘요. */
+html:not([lang=ko]) body,html:not([lang=ko]) .letter h3,html:not([lang=ko]) .bigline{font-family:'Patrick Hand','Hi Melody','Malgun Gothic',system-ui,sans-serif}
+html:not([lang=ko]) .letter h3{font-size:clamp(13px,1.9vw,20px);line-height:1.25;margin-bottom:6px}
+html:not([lang=ko]) .letter p{flex:1 1 auto;min-height:0;font-size:clamp(9px,1.3vw,14px);line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><a class="back" href="./listening-hearts.html?v=3">← 소리로 헤아리는 마음으로</a><button class="bgm" id="bgm" aria-pressed="false" hidden>배경 음악 켜기</button></header>
+<header><a class="back" id="back" href="./listening-hearts.html?v=20261223-trb">← 소리로 헤아리는 마음으로</a><span class="header-right"><label class="language"><span>언어</span><select id="page-language" aria-label="언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></label><button class="bgm" id="bgm" aria-pressed="false" hidden>배경 음악 켜기</button></span></header>
 <main>
 <div class="stage" id="stage"><img class="bg" id="bg" alt=""><div class="layer" id="layer"></div><span class="age" id="age"></span><div class="corner" id="corner"></div></div>
 <div class="text"><h2 id="say"></h2><p class="fact" id="fact" hidden></p><p class="hint" id="hint"></p>
@@ -74,61 +84,141 @@ main{max-width:1060px;margin:auto;padding:6px 20px 80px}
 <p class="progress" id="progress"></p></div>
 </main>
 <script>
+/* 12-23: 영어·스페인어판을 더했어요. 언어는 language-availability.js가 정한 <html lang>을 따라요.
+   배경 음악은 일부러 꺼 두었어요(단추는 숨김). 음악을 다시 넣지 않아요. */
+const L=['en','es'].includes(document.documentElement.lang)?document.documentElement.lang:'ko';
+const W=(ko,en,es)=>L==='en'?en:L==='es'?es:ko;
 const IMG='./images/general-sherman/',AUD='./audio/general-sherman/';
-const ITEMS=[['chocolate','초콜릿','도와준 친구에게 힘을'],['binoculars','쌍안경','멀리 보기'],['branch','마법 나뭇가지','햇살 조금 보내기'],['headphones','자연 헤드폰','나무의 마음 소리 듣기'],['camera','사진기','추억 남기기'],['flashlight','손전등','길 밝히기']];
+const HOME='./listening-hearts.html?v=20261223-trb'+(L==='ko'?'':'&lang='+L);
+const UI={
+ back:W('← 소리로 헤아리는 마음으로','← Back to Listening Hearts','← Volver a Corazones que escuchan'),
+ title:W('거인 나무와 떠나는 시간 여행 · 마음동화책방','A Time Journey with the Giant Tree · Heart Storybook Library','Un viaje en el tiempo con el árbol gigante · Biblioteca de Cuentos del Corazón'),
+ language:W('언어','Language','Idioma'),
+ musicOn:W('배경 음악 켜기','Turn on music','Encender la música'),musicOff:W('배경 음악 끄기','Turn off music','Apagar la música'),
+ prev:W('← 이전','← Back','← Atrás'),next:W('다음 →','Next →','Siguiente →'),
+ together:W('함께 보기 →','See both together →','Ver las dos juntas →'),
+ end:W('소리로 헤아리는 마음으로 돌아가기','Back to Listening Hearts','Volver a Corazones que escuchan'),
+ sound:W('소리','Sound','Sonido'),
+ tapHint:W('그림을 누르면 다음으로 넘어가요.','Tap the picture to go on.','Toca la imagen para continuar.'),
+ talkHint:W('말로 나누거나, 마음속으로 조용히 생각해도 좋아요.','You can talk about it, or think about it quietly in your heart.','Puedes hablar de esto o pensarlo en silencio, en tu corazón.'),
+ animalFriend:W('동물 친구','Animal friend','Amigo animal'),
+ animalPress:W('오른쪽 위 소리 단추를 눌러 봐요.','Press the Sound button at the top right.','Toca el botón de Sonido arriba a la derecha.'),
+ nextStep:W('다음 단계','Next step','Siguiente paso'),
+ picture:W('그림','Picture','Imagen'),
+ ringAlt:W('나이테','Tree rings','Anillos del árbol'),
+ rings:n=>W(`나이테 ${n}개`,n===1?'1 tree ring':`${n} tree rings`,n===1?'1 anillo':`${n} anillos`),
+ kidsWatching:W('통나무 뒤에서 지켜보는 두 아이','Two children watching from behind a log','Dos niños mirando desde detrás de un tronco'),
+ kidsKneeling:W('새싹을 가까이에서 바라보는 두 아이','Two children looking closely at the sprout','Dos niños mirando de cerca el brote'),
+ seedTitle:W('작은 씨앗에게','To the little seed','Para la semillita'),
+ seedPlaceholder:W('작은 씨앗아, 지금은 아주 작지만 네 안에는 커다란 숲의 꿈이 들어 있어. 천천히 자라도 괜찮아. 우리가 곁에서 응원할게.','Little seed, you are very small now, but inside you is a dream of a great big forest. It’s okay to grow slowly. We’ll be right here cheering for you.','Semillita, ahora eres muy pequeña, pero dentro de ti hay un sueño de un bosque enorme. Está bien crecer despacio. Aquí estaremos para animarte.'),
+ seedLabel:W('씨앗에게 쓰는 편지','A letter to the seed','Una carta para la semilla'),
+ seedEnvelope:W('s21-seed-envelope-ko.webp','s21-seed-envelope-en.webp','s21-seed-envelope-es.webp'),
+ seedEnvelopeAlt:W('작은 씨앗에게 보내는 편지','A letter to the little seed','Una carta para la semillita'),
+ replyEnvelope:W('s21-reply-envelope-ko.webp','s21-reply-envelope.webp','s21-reply-envelope-es.webp'),
+ replyTitle:W('시간 여행 친구들에게','To my time-traveling friends','Para mis amigos viajeros del tiempo'),
+ replyBefore:W('나는 오래전 따뜻한 재 위에 내려앉은 아주 작은 씨앗이었어. 불이 지나가고, 세찬 비와 눈이 찾아오는 동안에도 너희가 건네준 말을 마음에 꼭 품고 있었단다.',
+  'Long ago, I was a tiny seed resting on warm ash. When the fire passed, and while heavy rain and snow came and went, I held the words you gave me close to my heart.',
+  'Hace mucho tiempo, yo era una semillita sobre la ceniza tibia. Cuando pasó el fuego, y mientras llegaban lluvias fuertes y nevadas, guardé muy cerca de mi corazón las palabras que ustedes me regalaron.'),
+ replyAfter:W('그 다정한 말은 햇살처럼 나를 비추고, 비처럼 나를 자라게 해 주었어. 어느새 나는 하늘 가까이 큰 나무가 되었고, 이제는 숲의 친구들과 찾아오는 이들에게 시원한 그늘과 포근한 쉼을 나누고 있어.<br>작았던 나를 믿어 주고 오래도록 곁에 있어 줘서 고마워. 너희도 천천히, 너희만의 속도로 자라나길 바랄게. 쉬고 싶은 날에는 언제든 내 그늘을 떠올려 줘.<br><br>― 너희의 친구, 제너럴 셔먼',
+  'Your kind words shone on me like sunshine and helped me grow like rain. Before I knew it, I was a big tree reaching up close to the sky. Now I share cool shade and a cozy place to rest with my forest friends and everyone who comes to visit.<br>Thank you for believing in me when I was small, and for staying by my side for so long. I hope you grow slowly too, at your very own pace. On days when you need a rest, think of my shade anytime.<br><br>― Your friend, General Sherman',
+  'Esas palabras cariñosas me iluminaron como el sol y me hicieron crecer como la lluvia. Sin darme cuenta, me convertí en un árbol grande que casi toca el cielo. Ahora comparto sombra fresca y un lugar acogedor para descansar con mis amigos del bosque y con todos los que vienen a visitarme.<br>Gracias por creer en mí cuando era pequeñito y por acompañarme durante tanto tiempo. Espero que ustedes también crezcan despacio, a su propio ritmo. Los días que quieran descansar, acuérdense de mi sombra.<br><br>― Su amigo, General Sherman'),
+ replyEnvelopeAlt:W('시간 여행 친구들에게 보내는 편지','A letter to the time-traveling friends','Una carta para los amigos viajeros del tiempo'),
+ bagLabel:W('배낭','Backpack','Mochila'),
+ bagEmpty:W('배낭이 비어 있어요','Your backpack is empty','Tu mochila está vacía'),
+ bagFirst:W('먼저 물건을 하나 이상 골라요','Choose at least one thing first','Primero elige al menos un objeto'),
+ portal:W('시간 포털로 들어가기','Go into the time portal','Entrar al portal del tiempo'),
+ walker:W('포털로 걸어가는 두 아이','Two children walking into the portal','Dos niños caminando hacia el portal'),
+ portalSay:W('준비됐나요? 시간 포털 속으로… 슝!','Ready? Into the time portal… whoosh!','¿Todo listo? Entramos al portal del tiempo… ¡zuum!'),
+ portalHint:W('포털 속으로 들어가는 중이에요.','Going into the portal…','Entrando al portal…'),
+ openBag:W('배낭 열기','Open the backpack','Abrir la mochila'),
+ pickHint:W('물건 하나를 골라, 아기 나무를 어떻게 도울지 이야기해 봐요.','Pick one thing and talk about how it could help the baby tree.','Elige un objeto y cuenta cómo podría ayudar al arbolito.'),
+ help:n=>W(`${n}: 이 물건으로 아기 나무를 어떻게 도울까요? 나만의 방법도 좋아요.`,`${n}: How could this help the baby tree? Your own idea is great too.`,`${n}: ¿Cómo podría ayudar al arbolito? Tu propia idea también vale.`)
+};
+document.title=UI.title;
+const back=document.getElementById('back');back.textContent=UI.back;back.href=HOME;
+document.querySelector('.language>span').textContent=UI.language;document.getElementById('page-language').setAttribute('aria-label',UI.language);
+const ITEMS=[
+ ['chocolate',W('초콜릿','Chocolate','Chocolate'),W('도와준 친구에게 힘을','energy for a friend who helped','energía para un amigo que ayudó')],
+ ['binoculars',W('쌍안경','Binoculars','Binoculares'),W('멀리 보기','see far away','ver lejos')],
+ ['branch',W('마법 나뭇가지','Magic branch','Rama mágica'),W('햇살 조금 보내기','send a little sunshine','enviar un poco de sol')],
+ ['headphones',W('자연 헤드폰','Nature headphones','Audífonos de la naturaleza'),W('나무의 마음 소리 듣기','hear the tree’s heart','escuchar el corazón del árbol')],
+ ['camera',W('사진기','Camera','Cámara'),W('추억 남기기','save a memory','guardar un recuerdo')],
+ ['flashlight',W('손전등','Flashlight','Linterna'),W('길 밝히기','light the way','iluminar el camino')]];
 let packed=[];try{packed=JSON.parse(sessionStorage.getItem('gs-pack')||'[]')}catch{}
 const seedWords=()=>{try{return localStorage.getItem('gs-seed-letter')||''}catch{return ''}};
 const $=s=>document.querySelector(s),bg=$('#bg'),layer=$('#layer'),corner=$('#corner');
 const sfx=new Audio(),music=new Audio();music.loop=true;music.volume=.55;sfx.volume=1;sfx.preload='auto';music.preload='auto';
 let musicOn=false,musicTrack='bgm-adventure.mp3';
-function musicLabel(){musicOn=true;$('#bgm').setAttribute('aria-pressed','true');$('#bgm').textContent='배경 음악 끄기'}
-function musicOff(){musicOn=false;music.pause();$('#bgm').setAttribute('aria-pressed','false');$('#bgm').textContent='배경 음악 켜기'}
+$('#bgm').textContent=UI.musicOn;
+function musicLabel(){musicOn=true;$('#bgm').setAttribute('aria-pressed','true');$('#bgm').textContent=UI.musicOff}
+function musicOff(){musicOn=false;music.pause();$('#bgm').setAttribute('aria-pressed','false');$('#bgm').textContent=UI.musicOn}
 function startMusic(){music.src=AUD+musicTrack;music.load();const p=music.play();if(p)p.then(musicLabel).catch(musicOff);else musicLabel()}
 function setMusic(track){musicTrack=track;if(!musicOn)return;music.src=AUD+track;music.load();const p=music.play();if(p)p.catch(musicOff)}
 $('#bgm').onclick=()=>{if(musicOn)musicOff();else startMusic()};
 function play(f){if(!f)return;sfx.pause();sfx.src=AUD+f;sfx.currentTime=0;sfx.load();const p=sfx.play();if(p)p.catch(()=>{sfx.load()})}
 function stopSfx(){sfx.pause()}
 function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs){if(k==='on')for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else e.setAttribute(k,attrs[k])}if(html)e.innerHTML=html;return e}
-function soundBtn(_label,file){const b=el('button',{'aria-pressed':'false'},'소리');b.onclick=e=>{e.stopPropagation();if(!sfx.paused&&sfx.src.endsWith(file)){stopSfx();b.setAttribute('aria-pressed','false');return}play(file);b.setAttribute('aria-pressed','true');sfx.onended=()=>b.setAttribute('aria-pressed','false')};corner.append(b);return b}
-function animalBtn(name,pic,file){let card=null;const b=el('button',{'aria-pressed':'false'},'소리');b.onclick=e=>{e.stopPropagation();if(!card){card=el('div',{class:'portrait'},`<img src="${IMG+pic}" alt="${name}"><span>${name}</span>`);layer.append(card);play(file);b.setAttribute('aria-pressed','true');sfx.onended=()=>b.setAttribute('aria-pressed','false')}else if(!sfx.paused){stopSfx();b.setAttribute('aria-pressed','false')}else{play(file);b.setAttribute('aria-pressed','true')}};corner.append(b)}
-function ring(n){layer.append(el('img',{class:'ring',src:IMG+'s21-tree-ring-2200.webp',alt:'나이테'}));layer.append(el('span',{class:'ringcount'},`나이테 ${n}개`));setTimeout(()=>play('ring.mp3'),900)}
+function soundBtn(_label,file){const b=el('button',{'aria-pressed':'false'},UI.sound);b.onclick=e=>{e.stopPropagation();if(!sfx.paused&&sfx.src.endsWith(file)){stopSfx();b.setAttribute('aria-pressed','false');return}play(file);b.setAttribute('aria-pressed','true');sfx.onended=()=>b.setAttribute('aria-pressed','false')};corner.append(b);return b}
+function animalBtn(name,pic,file){let card=null;const b=el('button',{'aria-pressed':'false'},UI.sound);b.onclick=e=>{e.stopPropagation();if(!card){card=el('div',{class:'portrait'},`<img src="${IMG+pic}" alt="${name}"><span>${name}</span>`);layer.append(card);play(file);b.setAttribute('aria-pressed','true');sfx.onended=()=>b.setAttribute('aria-pressed','false')}else if(!sfx.paused){stopSfx();b.setAttribute('aria-pressed','false')}else{play(file);b.setAttribute('aria-pressed','true')}};corner.append(b)}
+function ring(n){layer.append(el('img',{class:'ring',src:IMG+'s21-tree-ring-2200.webp',alt:UI.ringAlt}));layer.append(el('span',{class:'ringcount'},UI.rings(n)));setTimeout(()=>play('ring.mp3'),900)}
 const ageText=a=>a;
+const FACT=W('숲 해설','Forest fact','Dato del bosque');
+const PICK=W('마음에 드는 쪽을 골라 봐요.','Choose the one you like.','Elige la opción que más te guste.');
+const STILL=W('우리 편지는 아직 뿌리 곁에 있어요.','Our letter is still beside the roots.','Nuestra carta sigue junto a las raíces.');
+const SEE_A=W('A도 보기','See A too','Ver también A'),SEE_B=W('B도 보기','See B too','Ver también B');
+const AGE=n=>W(`나무 나이 ${n}살`,`Tree age: ${n} years`,`Edad del árbol: ${n.replace(',','')} años`);
 /* Scenes. Each: bg, age, say, fact, hint, sound, setup(step), steps */
 const S=[
-{bg:'s01-scene.webp',age:'세쿼이아 국립공원',say:'캘리포니아 세쿼이아 국립공원에 왔어요. 귀를 기울여 봐요. 무슨 소리가 들리나요?',fact:'<b>숲 해설</b> 이 공원은 1890년에 만들어진, 미국의 두 번째 국립공원이에요. 지구에서 가장 큰 나무인 자이언트 세쿼이아를 지켜요. 세쿼이아는 아주 오래 살고, 절대 혼자 자라지 않아요. 동물, 불, 비, 눈이 모두 나무 이야기의 일부예요.',sound:['🔊 숲 소리','forest-steps.mp3']},
-{bg:'s02-scene.webp',age:'시간 여행 준비',say:'오늘은 시간을 거슬러 여행해요! 배낭에 넣을 물건을 세 가지 골라요.',hint:'물건을 누르면 배낭에 들어가요. 다 고르면 반짝이는 포털을 눌러요.',setup:packScene},
-{bg:'s03-scene.webp',age:'2,200년 전 · 나무 나이 0살',music:'bgm-adventure.mp3',steps:[
- {say:'2,200년 전으로 왔어요. 우리 나무는 아직 태어나지 않았어요. 쉿, 통나무 뒤에 숨어서 지켜봐요.',fact:'초록 솔방울은 20년 동안이나 열리지 않고 기다릴 수 있어요.',kids:true},
- {bg:'s03-frame-fire.webp',say:'앗, 불이에요! 불이 땅을 따라 번져요. 큰 나무는 껍질이 두꺼워서 굳건해요.',sfx:'fire.mp3',music:'bgm-fire.mp3',kids:true},
- {bg:'s03-frame-cone.webp',say:'쌍안경으로 봐요. 열기가 솔방울을 말려요. 탁! 솔방울이 열리고 씨앗이 쏟아져요!',sfx:'cone-pop.mp3'},
- {bg:'s03-frame-after-fire.webp',say:'불이 지나갔어요. 작은 씨앗 하나가 재 위에 내려앉았어요. 이 작은 씨앗에게 뭐라고 말해 주고 싶나요?',fact:'세쿼이아 씨앗은 오트밀 한 조각만 해요.',music:'bgm-adventure.mp3'},
- {bg:'s03-frame-after-fire.webp',say:'우리 마음을 편지에 담아요.',hint:'편지지에 직접 써도 되고, 마음속으로 말해도 좋아요.',letter:true},
- {bg:'s03-frame-after-fire.webp',say:'우리 말을 타임캡슐에 담아 뿌리 곁에 묻어요.',sfx:'capsule.mp3',capsule:true},
- {bg:'s03-frame-sprout.webp',say:'햇빛, 비, 그리고 재… 씨앗이 열려요. 작은 뿌리가 내려가고 초록 싹이 올라와요!',sfx:'sprout.mp3',kneeling:true}]},
-{bg:'s04-scene.webp',age:'나무 나이 5살',say:'나무 나이 5살! 씨앗이 아기 나무가 되었어요. 콕콕! 누가 찾아왔을까요?',fact:'<b>숲 해설</b> 불이 햇빛을 가리던 풀과 나무를 치워 줬어요. 아기 세쿼이아는 햇빛이 아주 많이 필요해요.',animal:['큰 딱따구리','s04-animal-portrait.webp','woodpecker.mp3','큰 딱따구리는 이 나라에서 가장 큰 딱따구리예요. 딱따구리가 쓰던 구멍은 부엉이와 박쥐의 집이 돼요.']},
-{bg:'s05-scene.webp',age:'나무 나이 10살',say:'앗! 큰 폭풍이에요. 아기 나무는 아직 아주 작아요. 배낭 속 물건 중 무엇이 도울 수 있을까요?',hint:'배낭을 눌러 열어 봐요.',sound:['🔊 비바람 소리','storm.mp3'],setup:stormScene},
-{bg:'s06-scene.webp',age:'나무 나이 100살',say:'이제 우리 나무는 100살이에요. 앗, 폭풍이 다시 왔어요! 힘든 순간에 곁에 있는 친구는 누구일까요?',sfx:'page.mp3',animal:['더글러스 다람쥐','s06-animal-portrait.webp','squirrel.mp3','더글러스 다람쥐는 세쿼이아 솔방울을 갉아 먹으면서 씨앗이 퍼지게 도와요.']},
-{bg:'s07-scene.webp',age:'나무 나이 100살',say:'나무는 어떻게 튼튼해질까요? 마음에 드는 쪽을 골라 봐요.',choice:[['A 뿌리를 넓게 뻗기','s07-choice-a-picture.webp',7],['B 빗물 마시기','s07-choice-b-picture.webp',8]]},
-{bg:'s08-scene.webp',age:'나무 나이 100살 · A',say:'뿌리가 넓게 퍼져요. 다른 나무들과 손을 잡아요!',fact:'<b>숲 해설</b> 세쿼이아 뿌리는 깊지 않지만, 옆으로 30m 넘게 퍼져요.',sound:['🔊 뿌리 소리','roots.mp3'],pair:[8,9,'B도 보기']},
-{bg:'s09-scene.webp',age:'나무 나이 100살 · B',say:'나무가 빗물을 마셔요. 꿀꺽꿀꺽! 나뭇잎 우산도 보여요.',sound:['🔊 꿀꺽 소리','gulp.mp3'],pair:[7,9,'A도 보기']},
-{bg:'s10-scene.webp',age:'나무 나이 100살',say:'뿌리와 빗물이 함께! 이제 나무가 튼튼해요. 우리 편지는 아직 뿌리 곁에 있어요.',sound:['🔊 환호 소리','cheer-100.mp3'],ring:1,after:6},
-{bg:'s11-scene.webp',age:'나무 나이 500살',say:'이제 우리 나무는 500살이에요. 휘이잉! 거센 바람이 불어요.',sfx:'page.mp3',animal:['큰뿔부엉이','s11-animal-portrait.webp','owl.mp3','큰뿔부엉이는 밤에 사냥하고, 딱따구리가 만든 구멍에서 사는 일도 많아요. 숲 친구들은 이렇게 서로 이어져 있어요.']},
-{bg:'s12-scene.webp',age:'나무 나이 500살',say:'나무는 무엇을 할 수 있을까요? 마음에 드는 쪽을 골라 봐요.',choice:[['A 바람과 춤추기','s12-choice-a-picture.webp',12],['B 숲의 선물','s12-choice-b-picture.webp',13]]},
-{bg:'s13-scene.webp',age:'나무 나이 500살 · A',say:'가지가 바람과 춤을 춰요. 휘어지지만 부러지지 않아요! 누가 날고 있나요?',sound:['🔊 바람 소리','wind.mp3'],pair:[13,14,'B도 보기']},
-{bg:'s14-scene.webp',age:'나무 나이 500살 · B',say:'낙엽, 씨앗… 그리고 동물 똥까지! 모두 나무의 먹이가 돼요. 숲에서는 버려지는 게 없어요.',sound:['소리','forest-ambience.mp3'],pair:[12,14,'A도 보기']},
-{bg:'s15-scene.webp',age:'나무 나이 500살',say:'숲속 모두가 도왔어요! 우리 편지는 아직 뿌리 곁에 있어요.',sound:['소리','forest-ambience.mp3'],ring:2,after:11},
-{bg:'s16-scene.webp',age:'나무 나이 1,000살',say:'이제 우리 나무는 1,000살이에요. 으으, 눈보라가 몰아쳐요! 너무 추워요.',sfx:'page.mp3',animal:['아메리카흑곰','s16-animal-portrait.webp','bear.mp3','흑곰이라고 해도 털 색은 검은색, 갈색, 계피색, 금색까지 다양해요.']},
-{bg:'s17-scene.webp',age:'나무 나이 1,000살',say:'추위 속에서 나무는 어떻게 안전할까요? 마음에 드는 쪽을 골라 봐요.',choice:[['A 두꺼운 껍질 키우기','s17-choice-a-picture.webp',17],['B 따뜻한 집 되기','s17-choice-b-picture.webp',18]]},
-{bg:'s18-scene.webp',age:'나무 나이 1,000살 · A',say:'껍질이 갑옷처럼 두꺼워요. 처음에 만났던 불, 기억나요?',fact:'<b>숲 해설</b> 세쿼이아 껍질은 60cm까지 두꺼워져서 불과 벌레를 막아 줘요.',sound:['🔊 딱따구리 소리','woodpecker.mp3'],pair:[18,19,'B도 보기']},
-{bg:'s19-scene.webp',age:'나무 나이 1,000살 · B',say:'모두 꼭 붙어서 따뜻해요. 쉿… 곰이 자고 있어요.',sound:['🔊 곰 코 고는 소리','snore.mp3'],pair:[17,19,'A도 보기']},
-{bg:'s20-scene.webp',age:'나무 나이 1,000살',say:'눈 속에서도 튼튼하고 따뜻해요! 우리 편지는 아직 뿌리 곁에 있어요.',sound:['소리','snore.mp3'],ring:3,after:16},
-{bg:'s21-scene.webp',age:'오늘 · 나무 나이 2,200살',steps:[
- {say:'돌아왔어요! 이 나무가 바로 제너럴셔먼 나무예요.',fact:'<b>숲 해설</b> 나무 나이 2,200살, 높이 84m로 자유의 여신상 거의 두 개만큼 커요. 줄기에 이만큼 많은 나무를 품은 나무는 지구에 없어요.',sfx:'page.mp3',bigring:true},
- {say:'누구지? 다람쥐가 타임캡슐을 찾았어요!',over:['s21-squirrel-capsule.webp','34%']},
- {say:'편지가… 우리에게 왔어요!',over:['s21-reply-envelope-ko.webp','44%','시간 여행 친구들에게 보내는 편지'],sfx:'page.mp3'},
- {say:'나무가 답장을 보냈어요. 천천히 읽어 봐요. 기분이 어때요?',reply:true}]},
-{bg:'s21-scene.webp',age:'함께 돌아온 우리',lines:['아기 씨앗이 큰 나무가 되기까지 많은 일이 있었듯,','여러분들에게도 어른으로 성장하기 전까지 많은 일들이 있을거에요.','아기 씨앗이 고난도 시련도 자기 것으로 소화해 큰 나무가 되었듯,','그리고 모든 것을 수용하고 감사하며 멋진 나무가 되어','우리에게 맑은 공기, 쉼터를 주었듯, 우리도 함께 나아가 보아요.','이 나무에게 감사합니다.','이 나무를 성장하게 한 비와 흙, 바람과 햇빛, 동물과 자연의 모든 것, 만상 만물에 감사합니다.','이 모든 감사를 우주에게 돌립니다.']},
-{bg:'s21-scene.webp',age:'이야기를 마치며',say:'함께 시간 여행해 줘서 고마워요. 오늘 이야기 중 어떤 장면이 마음에 남았나요?',hint:'말로 나누어도, 조용히 떠올려도 좋아요.',end:true}
+{bg:'s01-scene.webp',age:W('세쿼이아 국립공원','Sequoia National Park','Parque Nacional Sequoia'),say:W('캘리포니아 세쿼이아 국립공원에 왔어요. 귀를 기울여 봐요. 무슨 소리가 들리나요?','We’ve come to Sequoia National Park in California. Listen closely. What do you hear?','Llegamos al Parque Nacional Sequoia, en California. Escucha con atención. ¿Qué oyes?'),fact:W('<b>숲 해설</b> 이 공원은 1890년에 만들어진, 미국의 두 번째 국립공원이에요. 지구에서 가장 큰 나무인 자이언트 세쿼이아를 지켜요. 세쿼이아는 아주 오래 살고, 절대 혼자 자라지 않아요. 동물, 불, 비, 눈이 모두 나무 이야기의 일부예요.','<b>Forest fact</b> This park was made in 1890. It is the second national park in the United States. It protects giant sequoias, the biggest trees on Earth. Sequoias live a very long time, and they never grow alone. Animals, fire, rain, and snow are all part of a tree’s story.','<b>Dato del bosque</b> Este parque se creó en 1890 y es el segundo parque nacional de Estados Unidos. Protege a las secuoyas gigantes, los árboles más grandes de la Tierra. Las secuoyas viven muchísimo tiempo y nunca crecen solas. Los animales, el fuego, la lluvia y la nieve son parte de la historia de cada árbol.'),sound:['🔊 숲 소리','forest-steps.mp3']},
+{bg:'s02-scene.webp',age:W('시간 여행 준비','Getting ready to time travel','Preparándonos para viajar en el tiempo'),say:W('오늘은 시간을 거슬러 여행해요! 배낭에 넣을 물건을 세 가지 골라요.','Today we’re traveling back in time! Choose three things to put in your backpack.','¡Hoy vamos a viajar al pasado! Elige tres cosas para llevar en tu mochila.'),hint:W('물건을 누르면 배낭에 들어가요. 다 고르면 반짝이는 포털을 눌러요.','Tap a thing to put it in your backpack. When you’re done, tap the sparkly portal.','Toca un objeto para meterlo en la mochila. Cuando termines, toca el portal brillante.'),setup:packScene},
+{bg:'s03-scene.webp',age:W('2,200년 전 · 나무 나이 0살','2,200 years ago · Tree age: 0','Hace 2200 años · Edad del árbol: 0'),music:'bgm-adventure.mp3',steps:[
+ {say:W('2,200년 전으로 왔어요. 우리 나무는 아직 태어나지 않았어요. 쉿, 통나무 뒤에 숨어서 지켜봐요.','We’ve gone back 2,200 years. Our tree hasn’t been born yet. Shh, let’s hide behind a log and watch.','Viajamos 2200 años al pasado. Nuestro árbol todavía no ha nacido. Shh, escondámonos detrás de un tronco y miremos.'),fact:W('초록 솔방울은 20년 동안이나 열리지 않고 기다릴 수 있어요.','A green sequoia cone can stay closed and wait for as long as 20 years.','Una piña verde de secuoya puede quedarse cerrada, esperando, hasta 20 años.'),kids:true},
+ {bg:'s03-frame-fire.webp',say:W('앗, 불이에요! 불이 땅을 따라 번져요. 큰 나무는 껍질이 두꺼워서 굳건해요.','Oh! A fire! It spreads along the ground. The big trees have thick bark, so they stand strong.','¡Ay, un incendio! El fuego avanza por el suelo. Los árboles grandes tienen la corteza gruesa, así que se mantienen firmes.'),sfx:'fire.mp3',music:'bgm-fire.mp3',kids:true},
+ {bg:'s03-frame-cone.webp',say:W('쌍안경으로 봐요. 열기가 솔방울을 말려요. 탁! 솔방울이 열리고 씨앗이 쏟아져요!','Look through the binoculars. The heat dries out a cone. Pop! The cone opens, and seeds pour out!','Mira con los binoculares. El calor seca una piña. ¡Crac! La piña se abre y caen montones de semillas.'),sfx:'cone-pop.mp3'},
+ {bg:'s03-frame-after-fire.webp',say:W('불이 지나갔어요. 작은 씨앗 하나가 재 위에 내려앉았어요. 이 작은 씨앗에게 뭐라고 말해 주고 싶나요?','The fire has passed. One little seed has landed on the ash. What would you like to say to this little seed?','El fuego ya pasó. Una semillita cayó sobre la ceniza. ¿Qué te gustaría decirle a esta semillita?'),fact:W('세쿼이아 씨앗은 오트밀 한 조각만 해요.','A sequoia seed is only about as big as one flake of oatmeal.','Una semilla de secuoya es del tamaño de una hojuela de avena.'),music:'bgm-adventure.mp3'},
+ {bg:'s03-frame-after-fire.webp',say:W('우리 마음을 편지에 담아요.','Let’s put our feelings into a letter.','Pongamos lo que sentimos en una carta.'),hint:W('편지지에 직접 써도 되고, 마음속으로 말해도 좋아요.','You can write on the letter paper, or just say it in your heart.','Puedes escribir en la hoja o decirlo en silencio, en tu corazón.'),letter:true},
+ {bg:'s03-frame-after-fire.webp',say:W('우리 말을 타임캡슐에 담아 뿌리 곁에 묻어요.','We put our words in a time capsule and bury it beside the roots.','Guardamos nuestras palabras en una cápsula del tiempo y la enterramos junto a las raíces.'),sfx:'capsule.mp3',capsule:true},
+ {bg:'s03-frame-sprout.webp',say:W('햇빛, 비, 그리고 재… 씨앗이 열려요. 작은 뿌리가 내려가고 초록 싹이 올라와요!','Sunlight, rain, and ash… the seed opens. A tiny root grows down, and a green sprout comes up!','Sol, lluvia y ceniza… la semilla se abre. Una raíz pequeñita crece hacia abajo y un brote verde sale hacia arriba.'),sfx:'sprout.mp3',kneeling:true}]},
+{bg:'s04-scene.webp',age:AGE('5'),say:W('나무 나이 5살! 씨앗이 아기 나무가 되었어요. 콕콕! 누가 찾아왔을까요?','The tree is 5 years old! The seed has become a baby tree. Tap, tap! Who has come to visit?','¡El árbol tiene 5 años! La semilla se convirtió en un arbolito. ¡Toc, toc! ¿Quién vino de visita?'),fact:W('<b>숲 해설</b> 불이 햇빛을 가리던 풀과 나무를 치워 줬어요. 아기 세쿼이아는 햇빛이 아주 많이 필요해요.','<b>Forest fact</b> The fire cleared away the grass and plants that were blocking the sunlight. Baby sequoias need lots and lots of sunlight.','<b>Dato del bosque</b> El fuego quitó las hierbas y las plantas que tapaban la luz del sol. Las secuoyas pequeñas necesitan muchísima luz.'),animal:[W('큰 딱따구리','Pileated woodpecker','Carpintero crestado'),'s04-animal-portrait.webp','woodpecker.mp3',W('큰 딱따구리는 이 나라에서 가장 큰 딱따구리예요. 딱따구리가 쓰던 구멍은 부엉이와 박쥐의 집이 돼요.','The pileated woodpecker is the biggest woodpecker in this country. Old woodpecker holes become homes for owls and bats.','El carpintero crestado es el pájaro carpintero más grande de este país. Los huecos que dejan los carpinteros se convierten en casas para búhos y murciélagos.')]},
+{bg:'s05-scene.webp',age:AGE('10'),say:W('앗! 큰 폭풍이에요. 아기 나무는 아직 아주 작아요. 배낭 속 물건 중 무엇이 도울 수 있을까요?','Oh no! A big storm! The baby tree is still very small. Which thing in your backpack could help?','¡Oh, no! ¡Una gran tormenta! El arbolito todavía es muy pequeño. ¿Qué objeto de tu mochila podría ayudar?'),hint:W('배낭을 눌러 열어 봐요.','Tap the backpack to open it.','Toca la mochila para abrirla.'),sound:['🔊 비바람 소리','storm.mp3'],setup:stormScene},
+{bg:'s06-scene.webp',age:AGE('100'),say:W('이제 우리 나무는 100살이에요. 앗, 폭풍이 다시 왔어요! 힘든 순간에 곁에 있는 친구는 누구일까요?','Now our tree is 100 years old. Oh! Another storm has come! Who is the friend that stays close in a hard moment?','Ahora nuestro árbol tiene 100 años. ¡Ay, volvió la tormenta! ¿Quién es el amigo que lo acompaña en este momento difícil?'),sfx:'page.mp3',animal:[W('더글러스 다람쥐','Douglas squirrel','Ardilla de Douglas'),'s06-animal-portrait.webp','squirrel.mp3',W('더글러스 다람쥐는 세쿼이아 솔방울을 갉아 먹으면서 씨앗이 퍼지게 도와요.','Douglas squirrels nibble on sequoia cones, and that helps the seeds spread.','La ardilla de Douglas mordisquea las piñas de secuoya y así ayuda a que las semillas se esparzan.')]},
+{bg:'s07-scene.webp',age:AGE('100'),say:W('나무는 어떻게 튼튼해질까요? ','How does the tree grow strong? ','¿Cómo se hace fuerte el árbol? ')+PICK,choice:[[W('A 뿌리를 넓게 뻗기','A: Spread roots wide','A: Extender las raíces'),'s07-choice-a-picture.webp',7],[W('B 빗물 마시기','B: Drink the rain','B: Beber agua de lluvia'),'s07-choice-b-picture.webp',8]]},
+{bg:'s08-scene.webp',age:AGE('100')+' · A',say:W('뿌리가 넓게 퍼져요. 다른 나무들과 손을 잡아요!','The roots spread out wide. They hold hands with the other trees!','Las raíces se extienden a lo ancho. ¡Se toman de la mano con otros árboles!'),fact:W('<b>숲 해설</b> 세쿼이아 뿌리는 깊지 않지만, 옆으로 30m 넘게 퍼져요.','<b>Forest fact</b> Sequoia roots are not deep, but they spread out sideways more than 30 meters (100 feet).','<b>Dato del bosque</b> Las raíces de la secuoya no son profundas, pero se extienden hacia los lados más de 30 metros.'),sound:['🔊 뿌리 소리','roots.mp3'],pair:[8,9,SEE_B]},
+{bg:'s09-scene.webp',age:AGE('100')+' · B',say:W('나무가 빗물을 마셔요. 꿀꺽꿀꺽! 나뭇잎 우산도 보여요.','The tree drinks the rain. Gulp, gulp! You can see a leaf umbrella, too.','El árbol bebe agua de lluvia. ¡Glu, glu! También se ve un paraguas de hojas.'),sound:['🔊 꿀꺽 소리','gulp.mp3'],pair:[7,9,SEE_A]},
+{bg:'s10-scene.webp',age:AGE('100'),say:W('뿌리와 빗물이 함께! 이제 나무가 튼튼해요. ','Roots and rain together! Now the tree is strong. ','¡Raíces y lluvia, juntas! Ahora el árbol es fuerte. ')+STILL,sound:['🔊 환호 소리','cheer-100.mp3'],ring:1,after:6},
+{bg:'s11-scene.webp',age:AGE('500'),say:W('이제 우리 나무는 500살이에요. 휘이잉! 거센 바람이 불어요.','Now our tree is 500 years old. Whoooosh! A strong wind is blowing.','Ahora nuestro árbol tiene 500 años. ¡Fiuuu! Sopla un viento muy fuerte.'),sfx:'page.mp3',animal:[W('큰뿔부엉이','Great horned owl','Búho cornudo'),'s11-animal-portrait.webp','owl.mp3',W('큰뿔부엉이는 밤에 사냥하고, 딱따구리가 만든 구멍에서 사는 일도 많아요. 숲 친구들은 이렇게 서로 이어져 있어요.','Great horned owls hunt at night, and they often live in holes that woodpeckers made. That’s how forest friends are all connected.','El búho cornudo caza de noche y muchas veces vive en huecos que hicieron los pájaros carpinteros. Así están conectados los amigos del bosque.')]},
+{bg:'s12-scene.webp',age:AGE('500'),say:W('나무는 무엇을 할 수 있을까요? ','What can the tree do? ','¿Qué puede hacer el árbol? ')+PICK,choice:[[W('A 바람과 춤추기','A: Dance with the wind','A: Bailar con el viento'),'s12-choice-a-picture.webp',12],[W('B 숲의 선물','B: Gifts of the forest','B: Regalos del bosque'),'s12-choice-b-picture.webp',13]]},
+{bg:'s13-scene.webp',age:AGE('500')+' · A',say:W('가지가 바람과 춤을 춰요. 휘어지지만 부러지지 않아요! 누가 날고 있나요?','The branches dance with the wind. They bend, but they don’t break! Who is flying?','Las ramas bailan con el viento. ¡Se doblan, pero no se rompen! ¿Quién está volando?'),sound:['🔊 바람 소리','wind.mp3'],pair:[13,14,SEE_B]},
+{bg:'s14-scene.webp',age:AGE('500')+' · B',say:W('낙엽, 씨앗… 그리고 동물 똥까지! 모두 나무의 먹이가 돼요. 숲에서는 버려지는 게 없어요.','Fallen leaves, seeds… and even animal poop! It all becomes food for the tree. In the forest, nothing goes to waste.','Hojas secas, semillas… ¡y hasta popó de animales! Todo se convierte en alimento para el árbol. En el bosque no se desperdicia nada.'),sound:['소리','forest-ambience.mp3'],pair:[12,14,SEE_A]},
+{bg:'s15-scene.webp',age:AGE('500'),say:W('숲속 모두가 도왔어요! ','Everyone in the forest helped! ','¡Todos en el bosque ayudaron! ')+STILL,sound:['소리','forest-ambience.mp3'],ring:2,after:11},
+{bg:'s16-scene.webp',age:AGE('1,000'),say:W('이제 우리 나무는 1,000살이에요. 으으, 눈보라가 몰아쳐요! 너무 추워요.','Now our tree is 1,000 years old. Brrr, a snowstorm is blowing in! It’s so cold.','Ahora nuestro árbol tiene 1000 años. ¡Brrr, llega una tormenta de nieve! Hace muchísimo frío.'),sfx:'page.mp3',animal:[W('아메리카흑곰','American black bear','Oso negro americano'),'s16-animal-portrait.webp','bear.mp3',W('흑곰이라고 해도 털 색은 검은색, 갈색, 계피색, 금색까지 다양해요.','They’re called black bears, but their fur can be black, brown, cinnamon, or even golden.','Se llaman osos negros, pero su pelaje puede ser negro, café, color canela o hasta dorado.')]},
+{bg:'s17-scene.webp',age:AGE('1,000'),say:W('추위 속에서 나무는 어떻게 안전할까요? ','How does the tree stay safe in the cold? ','¿Cómo se mantiene a salvo el árbol con este frío? ')+PICK,choice:[[W('A 두꺼운 껍질 키우기','A: Grow thick bark','A: Hacer crecer una corteza gruesa'),'s17-choice-a-picture.webp',17],[W('B 따뜻한 집 되기','B: Become a warm home','B: Ser un hogar calentito'),'s17-choice-b-picture.webp',18]]},
+{bg:'s18-scene.webp',age:AGE('1,000')+' · A',say:W('껍질이 갑옷처럼 두꺼워요. 처음에 만났던 불, 기억나요?','The bark is as thick as armor. Do you remember the fire we saw at the beginning?','La corteza es gruesa como una armadura. ¿Te acuerdas del fuego que vimos al principio?'),fact:W('<b>숲 해설</b> 세쿼이아 껍질은 60cm까지 두꺼워져서 불과 벌레를 막아 줘요.','<b>Forest fact</b> Sequoia bark can grow up to 60 centimeters (2 feet) thick. It protects the tree from fire and bugs.','<b>Dato del bosque</b> La corteza de la secuoya puede llegar a tener 60 centímetros de grosor y protege al árbol del fuego y de los insectos.'),sound:['🔊 딱따구리 소리','woodpecker.mp3'],pair:[18,19,SEE_B]},
+{bg:'s19-scene.webp',age:AGE('1,000')+' · B',say:W('모두 꼭 붙어서 따뜻해요. 쉿… 곰이 자고 있어요.','Everyone snuggles close and stays warm. Shh… the bear is sleeping.','Todos se acurrucan juntitos y están calentitos. Shh… el oso está durmiendo.'),sound:['🔊 곰 코 고는 소리','snore.mp3'],pair:[17,19,SEE_A]},
+{bg:'s20-scene.webp',age:AGE('1,000'),say:W('눈 속에서도 튼튼하고 따뜻해요! ','Strong and warm, even in the snow! ','¡Fuerte y calentito, incluso en la nieve! ')+STILL,sound:['소리','snore.mp3'],ring:3,after:16},
+{bg:'s21-scene.webp',age:W('오늘 · 나무 나이 2,200살','Today · Tree age: 2,200 years','Hoy · Edad del árbol: 2200 años'),steps:[
+ {say:W('돌아왔어요! 이 나무가 바로 제너럴셔먼 나무예요.','We’re back! This is the General Sherman Tree.','¡Regresamos! Este es el árbol General Sherman.'),fact:W('<b>숲 해설</b> 나무 나이 2,200살, 높이 84m로 자유의 여신상 거의 두 개만큼 커요. 줄기에 이만큼 많은 나무를 품은 나무는 지구에 없어요.','<b>Forest fact</b> This tree is 2,200 years old and 84 meters (275 feet) tall. That’s almost as tall as two Statues of Liberty! No other tree on Earth has this much wood in its trunk.','<b>Dato del bosque</b> Este árbol tiene 2200 años y mide 84 metros: ¡casi lo mismo que dos Estatuas de la Libertad! Ningún otro árbol de la Tierra tiene tanta madera en su tronco.'),sfx:'page.mp3',bigring:true},
+ {say:W('누구지? 다람쥐가 타임캡슐을 찾았어요!','Who’s that? A squirrel found the time capsule!','¿Quién es? ¡Una ardilla encontró la cápsula del tiempo!'),over:['s21-squirrel-capsule.webp','34%']},
+ {say:W('편지가… 우리에게 왔어요!','A letter… came for us!','Una carta… ¡llegó para nosotros!'),over:[UI.replyEnvelope,'44%',UI.replyEnvelopeAlt],sfx:'page.mp3'},
+ {say:W('나무가 답장을 보냈어요. 천천히 읽어 봐요. 기분이 어때요?','The tree wrote back to us. Read it slowly. How do you feel?','El árbol nos respondió. Léelo despacio. ¿Cómo te sientes?'),reply:true}]},
+{bg:'s21-scene.webp',age:W('함께 돌아온 우리','Back home together','De vuelta, todos juntos'),lines:L==='en'?[
+ 'Just as many things happened before the little seed became a big tree,',
+ 'many things will happen to you, too, before you grow up.',
+ 'Just as the little seed took in every hard time and every trial and grew into a big tree,',
+ 'and just as it welcomed everything with thanks and became a wonderful tree',
+ 'that gives us fresh air and a place to rest, let’s keep moving forward together.',
+ 'Thank you, tree.',
+ 'Thank you to the rain and soil, the wind and sunlight, the animals and everything in nature — to all things everywhere — for helping this tree grow.',
+ 'We send all of this thanks out to the universe.']:L==='es'?[
+ 'Así como pasaron muchas cosas antes de que la semillita se convirtiera en un árbol grande,',
+ 'a ti también te pasarán muchas cosas antes de que crezcas.',
+ 'Así como la semillita hizo suyas las dificultades y las pruebas, y se convirtió en un gran árbol,',
+ 'y así como lo recibió todo con gratitud y llegó a ser un árbol maravilloso',
+ 'que nos regala aire limpio y un lugar para descansar, sigamos adelante juntos.',
+ 'Gracias, árbol.',
+ 'Gracias a la lluvia y a la tierra, al viento y al sol, a los animales y a toda la naturaleza, a todas las cosas del mundo, por ayudar a crecer a este árbol.',
+ 'Enviamos toda esta gratitud al universo.']:['아기 씨앗이 큰 나무가 되기까지 많은 일이 있었듯,','여러분들에게도 어른으로 성장하기 전까지 많은 일들이 있을거에요.','아기 씨앗이 고난도 시련도 자기 것으로 소화해 큰 나무가 되었듯,','그리고 모든 것을 수용하고 감사하며 멋진 나무가 되어','우리에게 맑은 공기, 쉼터를 주었듯, 우리도 함께 나아가 보아요.','이 나무에게 감사합니다.','이 나무를 성장하게 한 비와 흙, 바람과 햇빛, 동물과 자연의 모든 것, 만상 만물에 감사합니다.','이 모든 감사를 우주에게 돌립니다.']},
+{bg:'s21-scene.webp',age:W('이야기를 마치며','The end of our journey','Al final del viaje'),say:W('함께 시간 여행해 줘서 고마워요. 오늘 이야기 중 어떤 장면이 마음에 남았나요?','Thank you for time traveling with us. Which part of today’s story stayed in your heart?','Gracias por viajar en el tiempo con nosotros. ¿Qué parte de la historia de hoy se quedó en tu corazón?'),hint:W('말로 나누어도, 조용히 떠올려도 좋아요.','You can talk about it, or just think about it quietly.','Puedes contarlo o solo pensarlo en silencio.'),end:true}
 ];
 let cur=0,step=0;const history=[];
 function render(){
@@ -138,57 +228,59 @@ function render(){
  $('#age').textContent=sc.age;
  $('#say').textContent=st.say||'';
  const f=$('#fact');f.hidden=!st.fact;f.innerHTML=st.fact||'';
- $('#hint').textContent=st.hint||(sc.steps||lines?'그림을 누르면 다음으로 넘어가요.':'말로 나누거나, 마음속으로 조용히 생각해도 좋아요.');
+ $('#hint').textContent=st.hint||(sc.steps||lines?UI.tapHint:UI.talkHint);
  if(st.music||sc.music)setMusic(st.music||sc.music);
  if(st.sfx)play(st.sfx);
  if(sc.sound)soundBtn(...sc.sound);
- if(sc.animal){animalBtn(sc.animal[0],sc.animal[1],sc.animal[2]);f.hidden=false;f.innerHTML=(sc.fact?sc.fact+'<br>':'')+'<b>동물 친구</b> 오른쪽 위 소리 단추를 눌러 봐요.';corner.lastChild.addEventListener('click',()=>{f.innerHTML=(sc.fact?sc.fact+'<br>':'')+'<b>'+sc.animal[0]+'</b> '+sc.animal[3]},{once:true})}
- if(st.kids)layer.append(el('img',{class:'kids',src:IMG+'s03-kids-watching.webp',alt:'통나무 뒤에서 지켜보는 두 아이'}));
- if(st.kneeling)layer.append(el('img',{class:'kids kneeling',src:IMG+'s03-kids-kneeling.webp',alt:'새싹을 가까이에서 바라보는 두 아이'}));
- if(st.letter){const box=el('div',{class:'letter'},'<h3>작은 씨앗에게</h3>');const ta=el('textarea',{placeholder:'작은 씨앗아, 지금은 아주 작지만 네 안에는 커다란 숲의 꿈이 들어 있어. 천천히 자라도 괜찮아. 우리가 곁에서 응원할게.','aria-label':'씨앗에게 쓰는 편지'});ta.value=seedWords();ta.oninput=()=>{try{localStorage.setItem('gs-seed-letter',ta.value.slice(0,300))}catch{}};ta.onclick=e=>e.stopPropagation();box.append(ta);layer.append(box)}
- if(st.capsule){const i=el('img',{class:'overlay-img',src:IMG+'s21-seed-envelope-ko.webp',alt:'작은 씨앗에게 보내는 편지',style:'width:30%;transition:all 1.4s ease-in'});layer.append(i);setTimeout(()=>{i.style.top='88%';i.style.width='6%';i.style.opacity='.2'},400)}
+ if(sc.animal){animalBtn(sc.animal[0],sc.animal[1],sc.animal[2]);f.hidden=false;f.innerHTML=(sc.fact?sc.fact+'<br>':'')+'<b>'+UI.animalFriend+'</b> '+UI.animalPress;corner.lastChild.addEventListener('click',()=>{f.innerHTML=(sc.fact?sc.fact+'<br>':'')+'<b>'+sc.animal[0]+'</b> '+sc.animal[3]},{once:true})}
+ if(st.kids)layer.append(el('img',{class:'kids',src:IMG+'s03-kids-watching.webp',alt:UI.kidsWatching}));
+ if(st.kneeling)layer.append(el('img',{class:'kids kneeling',src:IMG+'s03-kids-kneeling.webp',alt:UI.kidsKneeling}));
+ if(st.letter){const box=el('div',{class:'letter'},'<h3>'+UI.seedTitle+'</h3>');const ta=el('textarea',{placeholder:UI.seedPlaceholder,'aria-label':UI.seedLabel});ta.value=seedWords();ta.oninput=()=>{try{localStorage.setItem('gs-seed-letter',ta.value.slice(0,300))}catch{}};ta.onclick=e=>e.stopPropagation();box.append(ta);layer.append(box)}
+ if(st.capsule){const i=el('img',{class:'overlay-img',src:IMG+UI.seedEnvelope,alt:UI.seedEnvelopeAlt,style:'width:30%;transition:all 1.4s ease-in'});layer.append(i);setTimeout(()=>{i.style.top='88%';i.style.width='6%';i.style.opacity='.2'},400)}
  if(st.over)layer.append(el('img',{class:'overlay-img',src:IMG+st.over[0],alt:st.over[2]||'',style:'width:'+st.over[1]}));
- if(st.bigring){layer.append(el('img',{class:'ring',src:IMG+'s21-tree-ring-2200.webp',alt:'나이테',style:'width:16%;left:84%;top:70%'}))}
- if(st.reply){const w=seedWords().trim();layer.append(el('div',{class:'letter',on:{click:()=>next()}},`<h3>시간 여행 친구들에게</h3><p>나는 오래전 따뜻한 재 위에 내려앉은 아주 작은 씨앗이었어. 불이 지나가고, 세찬 비와 눈이 찾아오는 동안에도 너희가 건네준 말을 마음에 꼭 품고 있었단다.${w?` <br><span class="mine">“${w.replace(/[<>&]/g,'')}”</span>`:''}<br>그 다정한 말은 햇살처럼 나를 비추고, 비처럼 나를 자라게 해 주었어. 어느새 나는 하늘 가까이 큰 나무가 되었고, 이제는 숲의 친구들과 찾아오는 이들에게 시원한 그늘과 포근한 쉼을 나누고 있어.<br>작았던 나를 믿어 주고 오래도록 곁에 있어 줘서 고마워. 너희도 천천히, 너희만의 속도로 자라나길 바랄게. 쉬고 싶은 날에는 언제든 내 그늘을 떠올려 줘.<br><br>― 너희의 친구, 제너럴 셔먼</p>`))}
+ if(st.bigring){layer.append(el('img',{class:'ring',src:IMG+'s21-tree-ring-2200.webp',alt:UI.ringAlt,style:'width:16%;left:84%;top:70%'}))}
+ f.classList.toggle('reply-fact',!!st.reply);
+ if(st.reply){const w=seedWords().trim();f.hidden=false;f.innerHTML=`<b>${UI.replyTitle}</b><br>${UI.replyBefore}${w?` <br><i>“${w.replace(/[<>&]/g,'')}”</i>`:''}<br>${UI.replyAfter}`;layer.append(el('div',{class:'letter',on:{click:()=>next()}},`<h3>${UI.replyTitle}</h3><p>${UI.replyBefore}${w?` <br><span class="mine">“${w.replace(/[<>&]/g,'')}”</span>`:''}<br>${UI.replyAfter}</p>`))}
  if(sc.ring)ring(sc.ring);
  if(sc.dim)layer.append(el('div',{class:'dim'}));
  if(lines){layer.append(el('p',{class:'bigline'},lines[step]));$('#say').textContent=`${step+1} / ${lines.length}`}
  if(sc.choice){const c=el('div',{class:'choices'});sc.choice.forEach(([label,pic,to])=>{const b=el('button',{class:'choice'},`<img src="${IMG+pic}" alt=""><span>${label}</span>`);b.onclick=()=>go(to);c.append(b)});layer.append(c)}
  if(sc.setup)sc.setup();
- if(sc.steps||lines){const t=el('button',{class:'tap','aria-label':'다음 단계'});t.onclick=()=>next();layer.prepend(t)}
+ if(sc.steps||lines){const t=el('button',{class:'tap','aria-label':UI.nextStep});t.onclick=()=>next();layer.prepend(t)}
  // controls
- const nb=$('#next');nb.textContent=sc.end?'소리로 헤아리는 마음으로 돌아가기':'다음 →';
- if(sc.pair){nb.textContent='함께 보기 →'}
+ $('#prev').textContent=UI.prev;
+ const nb=$('#next');nb.textContent=sc.end?UI.end:UI.next;
+ if(sc.pair){nb.textContent=UI.together}
  const alt=$('#alt');if(alt)alt.remove();
  if(sc.pair){const a=el('button',{class:'secondary',id:'alt'},sc.pair[2]);a.onclick=()=>go(sc.pair[0]);nb.before(a)}
  nb.disabled=!!sc.choice||(cur===1&&packed.length===0&&!portalDone);
  $('#prev').disabled=cur===0&&step===0;
  // 12-14: 한 장 안에 그림이 여러 개면 몇 번째 그림인지도 보여 줘요.
- $('#progress').textContent=`${cur+1} / ${S.length}`+(sc.steps?` · 그림 ${step+1} / ${sc.steps.length}`:'');
+ $('#progress').textContent=`${cur+1} / ${S.length}`+(sc.steps?` · ${UI.picture} ${step+1} / ${sc.steps.length}`:'');
 }
 function go(i,s=0){history.push([cur,step]);cur=i;step=s;render();window.scrollTo({top:0,behavior:'smooth'})}
 function next(){const sc=S[cur];
  if(sc.steps&&step<sc.steps.length-1){step++;render();return}
  if(sc.lines&&step<sc.lines.length-1){step++;render();return}
- if(sc.end){location.href='./listening-hearts.html?v=3';return}
+ if(sc.end){location.href=HOME;return}
  if(sc.pair){go(sc.pair[1]);return}
  go(cur+1)}
 $('#next').onclick=next;
 $('#prev').onclick=()=>{const sc=S[cur];if((sc.steps||sc.lines)&&step>0){step--;render();return}const h=history.pop();if(h){[cur,step]=h;render()}else if(cur>0){cur--;step=0;render()}};
 let portalDone=false;
 function packScene(){
- const bag=el('div',{class:'packbag'});const upd=()=>{bag.textContent=packed.length?`배낭: ${packed.map(k=>ITEMS.find(i=>i[0]===k)[1]).join(', ')}`:'배낭이 비어 있어요';sessionStorage.setItem('gs-pack',JSON.stringify(packed));grid.querySelectorAll('.item').forEach(b=>{const on=packed.includes(b.dataset.k);b.setAttribute('aria-pressed',on);b.disabled=!on&&packed.length>=3})};
+ const bag=el('div',{class:'packbag'});const upd=()=>{bag.textContent=packed.length?`${UI.bagLabel}: ${packed.map(k=>ITEMS.find(i=>i[0]===k)[1]).join(', ')}`:UI.bagEmpty;sessionStorage.setItem('gs-pack',JSON.stringify(packed));grid.querySelectorAll('.item').forEach(b=>{const on=packed.includes(b.dataset.k);b.setAttribute('aria-pressed',on);b.disabled=!on&&packed.length>=3})};
  const grid=el('div',{class:'pack'});
  ITEMS.forEach(([k,n,d])=>{const b=el('button',{class:'item','data-k':k},`<img src="${IMG}pack-${k}.webp" alt=""><b>${n}</b>${d}`);b.onclick=()=>{packed=packed.includes(k)?packed.filter(x=>x!==k):[...packed,k];play('backpack.mp3');upd()};grid.append(b)});
- const portal=el('button',{class:'portal','aria-label':'시간 포털로 들어가기'});
- portal.onclick=()=>{if(!packed.length){bag.textContent='먼저 물건을 하나 이상 골라요';return}play('whoosh.mp3');grid.remove();const w=el('img',{class:'walker',src:IMG+'s02-kids-walking.webp',alt:'포털로 걸어가는 두 아이'});layer.append(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('go')));portalDone=true;$('#next').disabled=false;$('#say').textContent='준비됐나요? 시간 포털 속으로… 슝!';$('#hint').textContent='포털 속으로 들어가는 중이에요.';setTimeout(()=>{if(cur===1)go(2)},2600)};
+ const portal=el('button',{class:'portal','aria-label':UI.portal});
+ portal.onclick=()=>{if(!packed.length){bag.textContent=UI.bagFirst;return}play('whoosh.mp3');grid.remove();const w=el('img',{class:'walker',src:IMG+'s02-kids-walking.webp',alt:UI.walker});layer.append(w);requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('go')));portalDone=true;$('#next').disabled=false;$('#say').textContent=UI.portalSay;$('#hint').textContent=UI.portalHint;setTimeout(()=>{if(cur===1)go(2)},2600)};
  layer.append(portal,grid,bag);upd();
 }
 function stormScene(){
  const list=packed.length?packed:ITEMS.map(i=>i[0]);
- const bag=el('button',{class:'bagopen','aria-label':'배낭 열기'},`<img src="${IMG}s05-backpack-open.webp" alt="">`);
- bag.onclick=()=>{bag.disabled=true;play('backpack.mp3');$('#hint').textContent='물건 하나를 골라, 아기 나무를 어떻게 도울지 이야기해 봐요.';const fl=el('div',{class:'float'});list.forEach((k,i)=>{const it=ITEMS.find(x=>x[0]===k);const b=el('button',{class:'item',style:`animation-delay:${i*.12}s`},`<img src="${IMG}pack-${k}.webp" alt=""><b>${it[1]}</b>`);b.onclick=()=>{fl.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const h=layer.querySelector('.help')||el('div',{class:'help'});h.textContent=`${it[1]}: 이 물건으로 아기 나무를 어떻게 도울까요? 나만의 방법도 좋아요.`;layer.append(h)};fl.append(b)});layer.append(fl)};
+ const bag=el('button',{class:'bagopen','aria-label':UI.openBag},`<img src="${IMG}s05-backpack-open.webp" alt="">`);
+ bag.onclick=()=>{bag.disabled=true;play('backpack.mp3');$('#hint').textContent=UI.pickHint;const fl=el('div',{class:'float'});list.forEach((k,i)=>{const it=ITEMS.find(x=>x[0]===k);const b=el('button',{class:'item',style:`animation-delay:${i*.12}s`},`<img src="${IMG}pack-${k}.webp" alt=""><b>${it[1]}</b>`);b.onclick=()=>{fl.querySelectorAll('.item').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');const h=layer.querySelector('.help')||el('div',{class:'help'});h.textContent=UI.help(it[1]);layer.append(h)};fl.append(b)});layer.append(fl)};
  layer.append(bag);
 }
 render();
-</script></body></html>
+</script><script src="./language-flags.js?v=20261214-pill"></script></body></html>
