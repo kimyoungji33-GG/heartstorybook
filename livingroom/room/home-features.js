@@ -10,7 +10,8 @@
   };
   const params = new URLSearchParams(location.search);
   const local = ['127.0.0.1', 'localhost'].includes(location.hostname) || !/github\.io$/.test(location.hostname);
-  for (const name of Object.keys(features)) {
+  // 12-23: 부엌은 공개 홈페이지에서 내렸어요. 주소를 붙여도 켜지지 않아요(원본은 따로 보관).
+  for (const name of ['garden']) {
     const value = params.get(name);
     if (local && (value === '1' || value === '0')) features[name] = value === '1';
   }

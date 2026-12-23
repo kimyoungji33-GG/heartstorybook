@@ -203,7 +203,9 @@
   }
 
   // ---------- 메뉴 불러오기 ----------
-  fetch('kitchen-menu.json?v=' + Date.now())
+  // 12-23: 부엌을 공개판에서 내려서 메뉴 파일이 없어요. 꺼져 있으면 메뉴를 부르지 않아요.
+  if (window.homeFeatures?.kitchen === false) collectReading();
+  else fetch('kitchen-menu.json?v=' + Date.now())
     .then(response => response.ok ? response.json() : Promise.reject(new Error('메뉴를 열 수 없어요.')))
     .then(data => {
       menuData = localize(data);

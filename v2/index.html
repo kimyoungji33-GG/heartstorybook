@@ -53,7 +53,7 @@
  <img class="room-art" src="img/door-sound.webp" width="1400" height="933" alt="할아버지와 아이들이 따뜻한 방에서 라디오 음악을 함께 듣는 그림">
  <h2 id="heart-sound-title">마음의 소리</h2>
  <p class="intro">오늘은 어떤 소리를 만나볼까요?</p>
- <div class="wall" id="story-sound">
+ <div class="wall" id="story-sound" hidden>
   <h3 id="story-sound-shelf">이야기 속 소리 탐험</h3>
   <p class="sub">잠깐 듣고, 상상하고, 그림을 펼쳐요. 정답이나 점수는 없어요.</p>
   <div class="shelf" id="sound-stories"></div>
@@ -116,9 +116,6 @@
  const soundCard=([t,d,p,img,pos])=>`<a class="book" href="${esc(live(p))}"><span class="cover" style="background-image:url('${esc(img)}');background-position:${pos}"></span><span class="name">${esc(t)}</span><span class="place">${esc(d)}</span></a>`;
  const stories=document.getElementById('sound-stories');
  stories.innerHTML=[
-  ['헨젤과 그레텔, 마녀의 집에서 들리는 소리','할로윈 특집 · 소리 놀이','story-sounds.html#cover','img/covers/s-hansel.webp','62% center'],
-  ['행복한 하루의 비밀','추수감사절 특집 · 탐정 놀이','thanksgiving.html?lang=ko','img/covers/s-thanks.webp','center'],
-  ['스크루지와 마음이 보이는 안경','크리스마스 특집 · 시뮬레이션 게임','scrooge.html?lang=ko','img/covers/s-scrooge.webp','40% center']
  ].map(soundCard).join('');
  const listens=document.getElementById('listen-books');
  listens.innerHTML=[

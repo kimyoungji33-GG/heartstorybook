@@ -16,7 +16,6 @@
     { id: 'grandpa', name: '할아버지', img: 'images/grandpa_chair.webp', x: 32.5, y: 57.1, w: 17.4,
       say: '마음의 소리, 같이 들어 볼까?',
       links: [{ label: '소리로 떠올리는 풍경', url: 'https://kimyoungji33-gg.github.io/heartstorybook/perspective-games.html#landscapes' },
-              { label: '이야기 속 소리 탐험', url: 'https://kimyoungji33-gg.github.io/heartstorybook/story-sounds.html' },
               { label: '소리로 헤아리는 마음', url: 'https://kimyoungji33-gg.github.io/heartstorybook/listening-hearts.html?v=3' }] },
     { id: 'grandma', name: '할머니', img: 'images/grandma_chair.webp', x: 45.7, y: 56.7, w: 15.5,
       say: '왔니. 이야기 하나 같이 볼까?',
