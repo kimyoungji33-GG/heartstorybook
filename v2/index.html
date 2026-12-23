@@ -8,7 +8,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&family=Nunito:wght@400;600&family=Patrick+Hand&display=swap">
-<link rel="stylesheet" href="style.css?v=20261223-tr1">
+<link rel="stylesheet" href="style.css?v=20261223-play1">
 </head>
 <body>
 <div class="opening" aria-hidden="true"><span data-t="opening">책방 문을 열고 있어요</span></div>
@@ -20,7 +20,9 @@
   <a href="#same-day"><span class="half left" role="img" aria-label="할머니가 아이들에게 그림책을 읽어 주는 그림" data-t-aria="gateGrandmaArt"></span><strong data-t="sameDay">같은 하루, 다른 마음</strong><small data-t="sameDaySub">할머니가 읽어 주는 이야기</small></a>
   <a href="#heart-sound"><span class="half right" role="img" aria-label="할아버지가 라디오 곁에서 아이들과 소리를 듣는 그림" data-t-aria="gateGrandpaArt"></span><strong data-t="heartSound">마음의 소리</strong><small data-t="heartSoundSub">할아버지와 듣는 소리</small></a>
  </nav>
- <p class="gate-hint" data-t="gateHint">할머니나 할아버지 쪽을 눌러 들어가요</p>
+ <a class="gate-wide" href="#playground"><span class="wide-art" role="img" aria-label="할머니와 할아버지가 소파에 나란히 앉아 웃고, 아이들이 공, 왕관, 하키 스틱, 손거울을 들고 노는 그림" data-t-aria="playgroundGateArt"></span><strong data-t="playground">마음 놀이터</strong><small data-t="playgroundSub">할머니·할아버지와 함께 하는 놀이</small></a>
+ </nav>
+ <p class="gate-hint" data-t="gateHint">할머니, 할아버지, 놀이터 중 하나를 눌러 들어가요</p>
 </header>
 
 <section class="room" id="same-day" aria-labelledby="same-day-title" hidden>
@@ -66,7 +68,20 @@
  <a class="taste-card" id="taste-landscape" href="#"><small data-t="taste">맛보기</small><strong data-t="landscapeTaste">소리로 떠올리는 풍경</strong><span data-t="landscapeTasteSub">눈을 감고 들으며 어떤 풍경인지 떠올려 봐요</span><i aria-hidden="true">→</i></a>
 </section>
 
-<script src="common.js?v=20261223-tr1"></script>
+<section class="room" id="playground" aria-labelledby="playground-title" hidden>
+ <a class="gate-back" href="#" data-t="gateBack">← 대문으로</a>
+ <img class="room-art" src="img/door-playground.webp" width="1400" height="933" alt="할머니와 할아버지가 지켜보는 가운데 아이들이 둥근 탁자에 둘러앉아 그림 카드를 고르는 놀이방 그림" data-t-alt="playgroundArt">
+ <h2 id="playground-title" data-t="playground">마음 놀이터</h2>
+ <p class="intro" data-t="playgroundIntro">오늘은 어떤 하루를 살아 볼까요?</p>
+ <div class="wall" id="game-room">
+  <h3 id="game-shelf" data-t="playgroundShelf">놀이 책장</h3>
+  <p class="sub" data-t="playgroundShelfSub">내가 주인공이 되어 고르고, 말하고, 고마운 마음을 나눠요</p>
+  <div class="shelf" id="games"></div>
+  <p class="soon" id="games-soon" data-t="playgroundSoon" hidden>새 놀이들이 곧 이 책장에 찾아올 거예요. 조금만 기다려 주세요!</p>
+ </div>
+</section>
+
+<script src="common.js?v=20261223-play1"></script>
 <script src="books.js?v=20261223-tr1"></script>
 <script>
 {
@@ -124,9 +139,18 @@
  listens.innerHTML=[
   [t('shermanTitle'),t('shermanPlace'),'general-sherman.html?v=2','img/covers/s-sherman.webp','72% center']
  ].map(soundCard).join('');
+ /* 마음 놀이터 놀이 책장: 놀이가 준비되면 아래 목록에 한 줄씩 넣어요.
+    [제목(한·영·스), 작은 글(한·영·스), 주소, 표지 그림, 표지 위치]
+    예) [['하키 결승전','Ice Cup Final','Final de hockey'],['운동 놀이','Sports game','Juego de deportes'],'games/hockey.html','img/covers/g-hockey.webp','center'] */
+ const GAMES=[];
+ const games=document.getElementById('games');
+ const L=HSB.lang==='en'?1:HSB.lang==='es'?2:0;
+ games.innerHTML=GAMES.map(([ti,de,p,img,pos])=>soundCard([ti[L]||ti[0],de[L]||de[0],p,img,pos])).join('');
+ document.getElementById('games-soon').hidden=GAMES.length>0;
+ if(GAMES.length)pager(games,t('playgroundShelf'));
  pager(stories,t('storySound'));pager(listens,t('listening'));
  document.getElementById('taste-landscape').href=live('perspective-games.html?from=v2#landscapes');document.getElementById('taste-keys').href=live('heart-keys.html');
- const rooms={'same-day':'same-day','child-shelf':'same-day','child-room':'same-day','adult-shelf':'same-day','shelf-room':'same-day','what-if':'same-day','tale-shelf':'same-day','heart-sound':'heart-sound','story-sound':'heart-sound','story-sound-shelf':'heart-sound','listening':'heart-sound','listening-shelf':'heart-sound'};
+ const rooms={'same-day':'same-day','child-shelf':'same-day','child-room':'same-day','adult-shelf':'same-day','shelf-room':'same-day','what-if':'same-day','tale-shelf':'same-day','heart-sound':'heart-sound','story-sound':'heart-sound','story-sound-shelf':'heart-sound','listening':'heart-sound','listening-shelf':'heart-sound','playground':'playground','game-room':'playground','game-shelf':'playground'};
  const hello=document.querySelector('.hello');
  function show(){const h=decodeURIComponent(location.hash.slice(1));const r=rooms[h];
   hello.hidden=!!r;document.querySelectorAll('section.room').forEach(sec=>sec.hidden=(sec.id!==r));
