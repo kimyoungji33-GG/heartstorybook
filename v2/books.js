@@ -2678,7 +2678,7 @@ window.HSB_BOOKS={
      },
      {
       "title": "굴리지 않는 공",
-      "text": "공을 든 루카의 손이 멈춰 있었다. 지아는 공을 바라보며 눈을 동그랗게 떴다. 지아가 왜 공을 굴리지 않는지 궁금해하는 것 같았다.",
+      "text": "공을 든 루카의 손이 멈춰 있었다. 지아는 공을 바라보며 눈을 동그랗게 떴다. 루카가 왜 공을 굴리지 않는지 궁금해하는 것 같았다.",
       "img": "img/books/ball/third-2.webp",
       "keys": [
        {
@@ -4651,7 +4651,7 @@ window.HSB_BOOKS_I18N={
       },
       {
        "title": "The ball that stays still",
-       "text": "Luca’s hand holding the ball was still. Gia looked at the ball with big, round eyes. She seemed to be wondering why the ball wasn’t being rolled.",
+       "text": "Luca’s hand holding the ball was still. Gia looked at the ball with big, round eyes. She seemed to be wondering why Luca wasn’t rolling the ball.",
        "keys": [
         "Gia’s mouth is a little open.",
         "Luca is holding the yellow ball in his hands."
@@ -4827,7 +4827,7 @@ window.HSB_BOOKS_I18N={
       },
       {
        "title": "La pelota que no rueda",
-       "text": "La mano de Luca, con la pelota, estaba quieta. Gia miraba la pelota con los ojos grandes y redondos. Parecía preguntarse por qué nadie hacía rodar la pelota.",
+       "text": "La mano de Luca, con la pelota, estaba quieta. Gia miraba la pelota con los ojos grandes y redondos. Parecía preguntarse por qué Luca no hacía rodar la pelota.",
        "keys": [
         "Gia tiene la boca un poco abierta.",
         "Luca tiene la pelota amarilla en las manos."

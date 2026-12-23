@@ -1,0 +1,54 @@
+/* 12-23: 영어·스페인어 화면에서는 손글씨 글꼴을 Patrick Hand로 바꿔요.
+   한국어 손글씨 글꼴(Hi Melody 등)에는 á é í ó ú ñ ¿ ¡ 글자가 없어서 섞여 보였어요. 한국어 화면은 그대로예요. */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Patrick+Hand&display=swap');
+/* livingroom/room/style.css */
+html:not([lang="ko"]) .top h1{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .weather-dialog{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* library.css */
+html:not([lang="ko"]) body[data-audience=child]{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body[data-audience=child] .library h1,html:not([lang="ko"]) body[data-audience=child] .story-page h1{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .entry h1{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .welcome{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .brand{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .entrance-card strong{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body[data-audience=adult] .library h1,html:not([lang="ko"]) body[data-audience=adult] .cover-title,html:not([lang="ko"]) body[data-audience=adult] .story-page h1,html:not([lang="ko"]) body[data-audience=adult] .story-page h2,html:not([lang="ko"]) body[data-audience=adult] .story-text,html:not([lang="ko"]) body[data-audience=adult] .reveal p{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body[data-audience=adult] .mind-card h2,html:not([lang="ko"]) body[data-audience=adult] .mind-card span{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body[data-audience=adult] .speech-bubble p{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body[data-audience=adult] .story-page h1,html:not([lang="ko"]) body[data-audience=adult] .story-page h2{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body[data-audience=adult] .story-text{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body[data-audience=adult] .speech-bubble p{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .frog-reading .story-page h1,html:not([lang="ko"]) .frog-reading .story-page h2{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .tale-library .library-heading h1{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* library-local-visual.css */
+html:not([lang="ko"]) #welcome-guide h2{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .tale-introduction{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .coming-soon-shelf h2{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* storybook-titles.css */
+html:not([lang="ko"]) 500;600;700&display=swap');
+600&display=swap');
+
+body h1,html:not([lang="ko"]) body h2,html:not([lang="ko"]) body h3,html:not([lang="ko"]) body .cover-title,html:not([lang="ko"]) body .cover-bottom,html:not([lang="ko"]) body .tale-book-title,html:not([lang="ko"]) body .entrance-card strong,html:not([lang="ko"]) body .book-paths strong,html:not([lang="ko"]) body .role-card b,html:not([lang="ko"]) body .kicker,html:not([lang="ko"]) body .guide-eyebrow,html:not([lang="ko"]) body .menu-section,html:not([lang="ko"]) body :is(#menu-frog,html:not([lang="ko"]) #menu-hansel),html:not([lang="ko"]) body #book-menu>[data-menu-book]>span,html:not([lang="ko"]) body .standalone-book-link>span,html:not([lang="ko"]) body .simple-menu-dialog .simple-nav-item,html:not([lang="ko"]) body .standalone-menu-category,html:not([lang="ko"]) body .menu-group-heading,html:not([lang="ko"]) body .menu-before-reading h3{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body .menu-before-reading a,html:not([lang="ko"]) body.heart-tools-page h1,html:not([lang="ko"]) body.heart-tools-page h2,html:not([lang="ko"]) body.heart-tools-page h3{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body .key-help-button,html:not([lang="ko"]) body .paths button,html:not([lang="ko"]) body .experience-tabs button,html:not([lang="ko"]) body .book-paths strong{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) body .navigation-lettering,html:not([lang="ko"]) body .navigation-lettering span,html:not([lang="ko"]) body .navigation-lettering strong,html:not([lang="ko"]) body .navigation-lettering small,html:not([lang="ko"]) body .navigation-lettering b,html:not([lang="ko"]) body .menu-group-heading,html:not([lang="ko"]) body .standalone-menu-category{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"])[lang=ko] body :is(.story p,html:not([lang="ko"]) .story-text p,html:not([lang="ko"]) .frog-voice p){font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"])[lang=ko] body{--story-font:'Patrick Hand','Nunito',system-ui,sans-serif !important;--menu-font:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* simple-navigation.css */
+html:not([lang="ko"]) .menu-before-reading h3{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) dialog nav h3.menu-group-heading,html:not([lang="ko"]) dialog nav>#menu-tales,html:not([lang="ko"]) .simple-menu-dialog nav>.standalone-menu-category{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) dialog nav>a[data-nature-link]{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* visual-reader.css */
+html:not([lang="ko"])[lang=ko] body[data-audience=child] .story{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"])[lang=ko] body[data-audience=child] .reading h1{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .clue-question{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"])[lang=ko] body[data-audience=adult] .story{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"])[lang=ko] body[data-audience=adult] .reading h1{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* story-audio.css */
+html:not([lang="ko"]) .story-audio button{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* heart-journal.css */
+html:not([lang="ko"]) .journal-note summary{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .journal-note button{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .optional-postcard>summary{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+/* gentle-art-motion.css */
+html:not([lang="ko"]) .sound-motion-control{font-family:'Patrick Hand','Nunito',system-ui,sans-serif !important}
+html:not([lang="ko"]) .sl-root{--sl-hm:'Patrick Hand','Nunito',system-ui,sans-serif}
