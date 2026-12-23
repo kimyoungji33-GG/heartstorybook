@@ -443,7 +443,7 @@ function start() {
       other.avatar = data.avatar;
       other.facing = data.facing === 1 ? 1 : -1;
       other.walking = walking;
-      other.tag.name.textContent = cleanText(data.name, config.nameLimit) || '손님';
+      other.tag.name.textContent = cleanText(data.name, config.nameLimit) || mt('손님');
       const said = data.say;
       if (said && typeof said.text === 'string' && said.at !== other.sayAt) {
         other.sayAt = said.at;

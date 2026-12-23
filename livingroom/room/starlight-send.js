@@ -207,6 +207,11 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const fmt = at => {
     const d = new Date(at);
+    // 12-23: 영어·스페인어 화면에서는 그 나라 방식으로 날짜를 보여 줘요(예: Dec 23, 2026, 2:05 PM).
+    const lang = document.documentElement.lang;
+    if (lang === 'en' || lang === 'es') {
+      try { return d.toLocaleString(lang === 'en' ? 'en-US' : 'es-419', { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch {}
+    }
     return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   };
 
