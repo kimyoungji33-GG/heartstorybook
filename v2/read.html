@@ -12,7 +12,7 @@
 </head>
 <body class="reading">
 <header class="top">
- <a class="back" href="index.html#adult-shelf">← 책장</a>
+ <a class="back" href="index.html#child-shelf">← 책장</a>
  <div class="booktitle" id="booktitle">책 읽기</div>
  <button class="tool" id="size" aria-label="글자 크기 바꾸기">가<small>가</small></button>
  <button class="tool" id="sound" aria-pressed="false" aria-label="책장 넘기는 소리">
@@ -48,8 +48,8 @@
  let book,viewId,view,pageNo=0;
 
  function route(){
-  const [id,v]=(decodeURIComponent(location.hash.slice(1))||'station').split('-');
-  book=HSB_BOOKS[id]||HSB_BOOKS.station;viewId=(v&&book.views[v])?v:'main';view=book.views[viewId];
+  const [id,v]=(decodeURIComponent(location.hash.slice(1))||'errand').split('-');
+  book=HSB_BOOKS[id];if(!book||book.shelf==='adult-shelf')book=HSB_BOOKS.errand;viewId=(v&&book.views[v])?v:'main';view=book.views[viewId];
   $('booktitle').textContent=book.title;document.querySelector('.back').setAttribute('href','index.html#'+(book.shelf||'adult-shelf'));document.title=book.title+' · 마음동화책방';
   $('dots').innerHTML=view.pages.map(()=>'<i></i>').join('');
   show(0,false);
